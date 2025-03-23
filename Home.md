@@ -1,14 +1,19 @@
-# Stationeers Dedicated Server Control
+![Go](https://img.shields.io/badge/Go-1.22.1-blue?logo=go&logoColor=white)
+![Version](https://img.shields.io/github/v/release/jacksonthemaster/StationeersServerUI?logo=github&logoColor=white)
+![Issues](https://img.shields.io/github/issues/jacksonthemaster/StationeersServerUI?logo=github&logoColor=white)
+![Stars](https://img.shields.io/github/stars/jacksonthemaster/StationeersServerUI?style=social&logo=github)
+![License](https://img.shields.io/github/license/jacksonthemaster/StationeersServerUI?logo=github&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-supported-blue?logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-supported-green?logo=linux&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-available-blue?logo=docker&logoColor=white)
+![Downloads](https://img.shields.io/github/downloads/jacksonthemaster/StationeersServerUI/total?logo=github&logoColor=white)
+![Last Commit](https://img.shields.io/github/last-commit/jacksonthemaster/StationeersServerUI?logo=git&logoColor=white)
+![Stationeers](https://img.shields.io/badge/Game-Stationeers-orange?logo=steam&logoColor=white)
 
-![Go](https://img.shields.io/badge/Go-1.22.1-blue)
-![License](https://img.shields.io/github/license/jacksonthemaster/StationeersServerUI)
-![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)
-![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey)
-![Docker](https://img.shields.io/badge/Docker-available-lightgrey)
 
 ## Introduction
 
-Stationeers Dedicated Server Control is a user-friendly, web-based tool for managing a Stationeers dedicated server. It features an intuitive retro computer-themed interface, allowing you to easily start and stop the server, view real-time server output, manage configurations, and handle backups—all from your web browser.
+_StationeersServerUI_, or, previously, _Stationeers Dedicated Server Control_ is a user-friendly, web-based tool for managing a Stationeers dedicated server. It features an intuitive retro computer-themed interface, allowing you to easily start and stop the server, view real-time server output, manage configurations, and handle backups—all from your web browser.
 
 Additionally, it offers full Discord integration, enabling you and your community to monitor and manage the server directly from a Discord server. Features include real-time server status updates, console output, and the ability to start, stop, and restore backups via Discord commands.
 
