@@ -6,10 +6,6 @@
 ![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey)
 ![Docker](https://img.shields.io/badge/Docker-available-lightgrey)
 
-| UI Overview | Configuration | Backup Management |
-|:-----------:|:-------------:|:-----------------:|
-| ![UI Overview](media/UI-1.png) | ![Configuration](media/UI-2.png) | ![Backup Management](media/UI-3.png) |
-
 ## Introduction
 
 Stationeers Dedicated Server Control is a user-friendly, web-based tool for managing a Stationeers dedicated server. It features an intuitive retro computer-themed interface, allowing you to easily start and stop the server, view real-time server output, manage configurations, and handle backups—all from your web browser.
