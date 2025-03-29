@@ -11,7 +11,8 @@ _Use the Discord Integration to share Server access where possible - Exposing th
 
 2. **JSON**
    - In the UIMod folder, open config.json and add the following values as strings:
-   - Username Password JwtKey AuthTokenLifetime ("Password": "password")
+   - Username Password JwtKey AuthTokenLifetime 
+   - ("Password": "password")
 
 3. **Enviornment Variables**
    - Use the following enviornment Variables:
