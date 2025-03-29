@@ -17,11 +17,7 @@ The main page provides these core functions:
 
 ## Managing Configurations
 
-Click on the **Game Server Config** button to access server settings:
-
-- **Save File Name**: Set the name of your save folder
-- **Additional Parameters**: Customize server behavior with additional parameters
-- **Apply Changes**: Save your configuration settings
+See [Configuration](Configuration)
 
 ## Backup Management
 
