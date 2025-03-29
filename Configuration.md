@@ -150,3 +150,4 @@ For a typical multiplayer server, consider the following parameters:
 - `SaveInterval`: Set the interval between automatic saves, eg. 300.
 
 
+## Configuration File (config.json)
