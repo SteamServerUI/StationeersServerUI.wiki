@@ -1,20 +1,21 @@
-# Features
+## Features
 
-StationeersServerUI provides a comprehensive suite of tools to make server management as simple as possible:
+StationeersServerUI v4.X delivers a modernized, secure, and scalable toolset for effortless server management:
 
-- **Zero-Config Setup**: Place executable in an empty folder and run it - Stationeers Server is ready to go
-- **Automatic Updates**: Auto-update gameserver at software startup
-- **SteamCMD Management**: Automatic SteamCMD setup
-- **Server Control**: Start and stop the Stationeers server with ease
-- **Real-time Monitoring**: View server console output in real-time
-- **Configuration Management**: Manage server configurations through a user-friendly interface
-- **Backup System**: List and restore backups, with enhanced backup management features
-- **Auto-Cleanup**: Automatic deletion of backups older than 2 days
-- **API Support**: Fully functional REST API for advanced operations (optional)
-- **Discord Integration**: Complete Discord integration for server monitoring and management
+- **Zero-Config Setup**: Drop the executable in an empty folder of an OS of your choise and run—Stationeers server ready to spin up with defaults that can be changed from the UI or a config file.
+- **Automatic Updates**: Game server auto-updates on software startup, leveraging streamlined SteamCMD integration.
+- **SteamCMD Management**: Fully automated SteamCMD setup with improved permission handling for Windows and Linux.
+- **Server Control**: Start, stop, and manage the Stationeers server via an intuitive UI or REST API.
+- **Real-time Monitoring**: Stream server console output live with HTTP/2-powered SSE, supporting tons of streams!
+- **Configuration Management**: Edit server settings through a sleek UI or JSON config files.
+- **Backup System**: List and restore backups from a Safebackups directory where your saves are safe from the games quirks - auto-duplicated on demand.
+- **Auto-Cleanup**: Deletes backups older than 2 days by default. Not configurable (still, even in 4.x? Sorry!)
+- **API Support**: Robust REST API over HTTPS (port 443) for advanced control, secured with TLS and HTTP/2.
+- **Security**: TLS encryption and JWT-based authentication with a polished login flow
+- **Discord Integration**: Server monitoring and management via Discord [untested in v4.X currently, but should just work!].
+- **Cross-Platform**: Full Linux and Windows support!
 
 ## Next Steps
 
-- [Requirements](Requirements) - Check what you need to run the server
-- [Installation](Installation) - Learn how to install the server control
-- [First-Time Setup](First-Time-Setup) - Configure your server for first use
+- [Installation](Installation) - Install the latest server control package.
+- [First-Time Setup](First-Time-Setup) - Configure JSON settings and secure your server.
