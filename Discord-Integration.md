@@ -45,7 +45,7 @@ The bot can send notifications for the following events:
 
 3. **Configure the Bot in the Server Control UI**
 
-   - In the web interface, click on the **Further Setup** button
+   - In the web interface, click on the **Config** button
    - Enter the bot's token in the **Discord Token** field
    - Create a Discord Server if not already done
    - Create the following Discord channels:
@@ -61,6 +61,9 @@ The bot can send notifications for the following events:
      - **Server Log Channel ID**: For viewing real-time console output
      - **Control Panel Channel ID**: For the Control Panel
      - **Error Channel ID**: For the Error Channel
+     - **Same Channel**: While you could use the same channel for all streams, I highly discourage you to do so.
+
+
 
    > **Note:** To get a channel's ID, right-click on the channel in Discord and select **Copy ID**
 
