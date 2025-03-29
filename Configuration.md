@@ -1,7 +1,18 @@
+## Configuration UI
 
-## Additional Parameters
+### Configuring the Server
 
-You can customize your server by adding parameters in the **Additional Parameters** field. These parameters allow you to control even more aspects of the game, from weird graphics settings to experimental unity server configuration.
+On the UI, you will find a *Config* Button. Pressing it opens a screen where you can edit the Gameserver Parameters to your liking.
+
+<details>
+<summary>Click to view the full list of available parameters</summary>
+- `placeholder`
+- `placeholder`
+</details>
+
+### Additional Parameters
+
+You can also customize your server even further by adding parameters in the **Additional Parameters** field. These parameters allow you to control even more aspects of the game, from weird graphics settings to experimental unity server configuration.
 
 <details>
 <summary>Click to view the full list of available parameters</summary>
@@ -137,3 +148,5 @@ For a typical multiplayer server, consider the following parameters:
 - `ServerMaxPlayers`: Set the maximum number of concurrent players
 - `AutoSave`: Enable automatic saving
 - `SaveInterval`: Set the interval between automatic saves, eg. 300.
+
+
