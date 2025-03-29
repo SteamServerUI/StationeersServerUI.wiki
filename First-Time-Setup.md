@@ -9,7 +9,7 @@ To successfully run the server for the first time, follow these steps after comp
 
 ### Accessing The WebUI
 
-   - Log in to the WebUI on https://<server-ip>:8443. For the default credentials and how to change them, check [Security Considerations](Security-Considerations)
+   - Log in to the WebUI on https://[server-ip]:8443. For the default credentials and how to change them, check [Security Considerations](Security-Considerations)
    - Once connected, follow these steps:
    - In the web interface, click on the **Config** button.
    - Enter the name of your desired save **folder** in the **Save File Name** field.
