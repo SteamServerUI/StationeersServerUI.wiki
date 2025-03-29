@@ -11,15 +11,16 @@ _Use the Discord Integration to share Server access where possible - Exposing th
 
 2. **JSON**
    - In the UIMod folder, open config.json and add the following values as strings:
-   - `Username Password JwtKey AuthTokenLifetime `
+   - Username Password JwtKey AuthTokenLifetime
    - _("Password": "password")_
 
 3. **Enviornment Variables**
    - Use the following enviornment Variables:
-   - `SSUI_USERNAME, SSUI_PASSWORD, SSUI_JWT_KEY, AUTH_TOKEN_LIFETIME `
+   - `SSUI_USERNAME`, `SSUI_PASSWORD`, `SSUI_JWT_KEY`, `SSUI_AUTH_TOKEN_LIFETIME`
 
 4. **Mixing**
-   - If you want to provide your username from json or use the fallback default (admin) while specifying a password in an ENV Var, sure, no problem. The hirachy is Json -> ENV -> fallback to admin:password.
+   - If you want to provide your username from json or use the fallback default (admin) while specifying a password in an ENV Var, sure, no problem. 
+   - The hirachy is Json -> ENV -> fallback to admin:password.
 
 ### Network Security
 
