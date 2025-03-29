@@ -7,7 +7,7 @@ To successfully run the server for the first time, follow these steps after comp
    - Copy an existing Stationeers save folder into the `/saves` directory created during the installation.
    - **Alternatively, use the Save File Name field on the Config Page to Create a world on the server.**
 
-2. **The WebUI**
+2. **Accessing The WebUI**
 
    - Log in to the WebUI on https://<<server-ip>>:8443. For the default credentials and how to change them, check [Security Considerations](Security-Considerations)
    - Once connected, follow these steps:
