@@ -7,11 +7,13 @@ To successfully run the server for the first time, follow these steps after comp
 1. **Prepare Your Save File**
 
    - Copy an existing Stationeers save folder into the `/saves` directory created during the installation.
+   - **Alternatively, use the Save File Name field on the Config Page to Create a world on the server.**
 
-2. **Configure the Save File Name**
+2. **Configure the Startup Parameters**
 
-   - In the web interface, click on the **Game Server Config** button.
-   - Enter the name of your save **folder** in the **Save File Name** field.
+   - In the web interface, click on the **Config** button.
+   - Enter the name of your desired save **folder** in the **Save File Name** field.
+   - Fill or changes other fields as you need.
    - More parameters can be added in the **Additional Parameters** field (see section below).
    - Click on the **Save Configuration** button.
    - It's **not** necessary to restart the Software to apply those changes.
@@ -24,7 +26,7 @@ To successfully run the server for the first time, follow these steps after comp
 
 ## Additional Parameters
 
-You can customize your server by adding parameters in the **Additional Parameters** field. These parameters allow you to control various aspects of the game, from graphics settings to server configuration.
+You can customize your server by adding parameters in the **Additional Parameters** field. These parameters allow you to control even more aspects of the game, from weird graphics settings to experimental unity server configuration.
 
 <details>
 <summary>Click to view the full list of available parameters</summary>
@@ -159,7 +161,7 @@ For a typical multiplayer server, consider the following parameters:
 - `AdminPassword`: Set an admin password for server management
 - `ServerMaxPlayers`: Set the maximum number of concurrent players
 - `AutoSave`: Enable automatic saving
-- `SaveInterval`: Set the interval between automatic saves
+- `SaveInterval`: Set the interval between automatic saves, eg. 300.
 
 ## Next Steps
 
