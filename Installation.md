@@ -35,7 +35,7 @@ Setting up Stationeers Dedicated Server Control is designed to be straightforwar
 
 ## Linux Installation
 
-For Linux users, the installation process is similar but requires additional prerequisites for SteamCMD. Please note that Linux support is currently experimental, and there may be issues with the Stationeers Server Linux builds. 
+For Linux users, the installation process is similar:
 
 1. **Clone the Repository**
 
@@ -44,7 +44,13 @@ For Linux users, the installation process is similar but requires additional pre
    cd StationeersServerUI
    ```
 
-2. **Run the Server**
+2. **Chmod the Executable**
+_**Your version might differ**_
+   ```sh
+   chmod +x StationeersServerControl1.2.3_release
+   ```
+
+3. **Run the Server**
 _**Your version might differ**_
    ```sh
    ./StationeersServerControl1.2.3_release
