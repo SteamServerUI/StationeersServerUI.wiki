@@ -66,5 +66,5 @@ If using Docker:
 
 ## Next Steps
 
-- [Installation](Installation) - Review proper installation procedures
+- [Configuration](Configuration) - Review proper Configuration procedures
 - [Docker Guide](Docker-Guide) - Secure containerized deployment
