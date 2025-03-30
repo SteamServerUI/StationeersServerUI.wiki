@@ -56,6 +56,12 @@ _**Your version might differ**_
    ./StationeersServerControl1.2.3_release
    ```
 
+4. **OPTIONAL Check and Install all sorts of possible dependencies I found experimenting**
+_**If you run into weird issues, try this:**_
+   ```sh
+   sudo dpkg --add-architecture i386; sudo apt update; sudo apt install bsdmainutils bzip2 jq lib32gcc-s1 lib32stdc++6 libsdl2-2.0-0:i386 libxml2-utils netcat pigz steamcmd unzip
+   ```
+
 
 ## Next Steps
 
