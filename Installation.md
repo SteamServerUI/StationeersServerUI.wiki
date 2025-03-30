@@ -10,12 +10,12 @@ Setting up Stationeers Dedicated Server Control is designed to be straightforwar
 
    - Download the latest release executable file from the [releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases).
    - Place it in an empty folder of your choice.
-   - Run the executable. A console window will open, displaying output. Read it and Navigate to `http://<IP-OF-YOUR-SERVER>:8080`.
+   - Run the executable. A console window will open, displaying output. Read it and Navigate to `https://<IP-OF-YOUR-SERVER>:8443`.
 
 2. **Access the Web Interface**
 
    - Open your web browser.
-   - Navigate to `http://<IP-OF-YOUR-SERVER>:8080`.
+   - Navigate to `https://<IP-OF-YOUR-SERVER>:8443`.
      - Replace `<IP-OF-YOUR-SERVER>` with the local IP address of your server. You can find this by opening Command Prompt and typing `ipconfig`.
 
 ## Linux Installation
