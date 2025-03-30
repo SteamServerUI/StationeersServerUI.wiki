@@ -14,8 +14,8 @@ _Use the Discord Integration to share Server access where possible - Exposing th
    - `Username ``Password ``JwtKey ``AuthTokenLifetime`
    - Format: _("Password": "password")_
 
-3. **Enviornment Variables**
-   - Use the following enviornment Variables:
+3. **Environment Variables**
+   - Use the following Environment Variables:
    - `SSUI_USERNAME`, `SSUI_PASSWORD`, `SSUI_JWT_KEY`, `SSUI_AUTH_TOKEN_LIFETIME`
 
 4. **Mixing**
