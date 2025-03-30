@@ -123,8 +123,4 @@ If you already have a Stationeers world you want to use:
 
 After completing your initial setup, consider exploring these additional features:
 
-- [Web Interface Guide](Web-Interface) - Learn all the features of the web control panel
-- [Discord Integration](Discord-Integration) - Set up Discord notifications and remote control
-- [Server Backup](Server-Backup) - Configure automated backups of your world
-- [Mod Support](Mod-Support) - Learn how to add and manage mods on your server
-- [Advanced Configuration](Advanced-Configuration) - Fine-tune your server for optimal performance
+
