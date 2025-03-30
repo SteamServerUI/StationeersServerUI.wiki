@@ -82,6 +82,18 @@ If you already have a Stationeers world you want to use:
 
 2. **From Outside Your Network**:
    - Make sure you've set up port forwarding on your router for selected ports (TCP)
+     - If you want others to access the server UI or the gameserver, you'll need to adjust your Windows Firewall settings as well:
+     - Go to **Control Panel > System and Security > Windows Defender Firewall**.
+     - Click on **Advanced settings**.
+     - Select **Inbound Rules** and click on **New Rule...**.
+     - Choose **Port** and click **Next**.
+     - For the gameserver, select **TCP** and enter `27016, 27017` or the ports you configured in the **Specific local ports** field.
+     - For the WebUI (This Software), select **TCP** and enter `8443` in the **Specific local ports** field.
+     - Click **Next**.
+     - Choose **Allow the connection** and click **Next**.
+     - Select the network profiles of your choice (Domain, Private, Public) and click **Next**.
+     - Name the rule (e.g., "Stationeers Server Ports") and click **Finish**.
+   - **Note:** Depending on your network setup, you may need to configure port forwarding on your router to allow external connections. Please refer to your router's documentation for instructions.
 
 ## Troubleshooting Common Issues
 
