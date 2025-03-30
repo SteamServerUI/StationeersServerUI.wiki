@@ -26,11 +26,6 @@ The **Backups** section provides tools for managing your server backups:
 - **Restore Backup**: Select and restore a specific backup
 - **Auto-Cleanup**: System automatically deletes backups older than 2 days _(more functionality here was planned, but halted. This should be optional or atleast properly documented)_
 
-## Tips for Effective Use
-
-- **Monitor Console**: Keep an eye on the console output for errors or player activity
-- **Configuration Changes**: Most configuration changes require a gameserver restart to take effect
-- **Resource Monitoring**: Watch your system resources, especially with larger server instances
 
 ## Next Steps
 
