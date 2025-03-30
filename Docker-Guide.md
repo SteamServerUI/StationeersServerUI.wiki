@@ -34,7 +34,7 @@ To build the Docker image locally:
 3. **Run the Image**
 
    ```sh
-   docker run -d --name stationeers-ui -p 8080:8080 -p 27016:27016 -v ./config:/app/config -v ./saves:/app/saves stationeers-server-ui:latest
+   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016 -v ./config:/app/config -v ./saves:/app/saves stationeers-server-ui:latest
    ```
 
    - Check if the container is running:
@@ -75,7 +75,7 @@ To build the Docker image locally:
              cpus: '2'
              memory: 4G
        ports:
-         - "8080:8080"
+         - "8443:8443"
          - "27016:27016"
        volumes:
          - ./saves:/app/saves
