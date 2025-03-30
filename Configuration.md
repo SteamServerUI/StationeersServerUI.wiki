@@ -2,14 +2,20 @@
 
 ### Configuring the Server
 
-On the UI, you will find a *Config* Button. Pressing it opens a screen where you can edit the Gameserver Parameters to your liking. The Config File Section explains the values, if in question about them!
+The server's user interface (UI) provides an intuitive way to adjust settings without directly editing the configuration file. To access it:
+
+1. Launch the server application.
+2. Locate and click the **Config** button on the main screen.
+3. A configuration window will appear, allowing you to modify key server parameters.
+
+For detailed explanations of each parameter, refer to the **Configuration File (config.json)** section below. If you're unsure about a setting, the UI includes tooltips or descriptions for most fields.
 
 ## Recommended Server Parameters
 
 For a typical multiplayer server, consider the following parameters from the UI:
 
 - `ServerName`: Set your server's name
-- `Save File Name`: Your Save Name, optionally with a World name to generate
+- `Save File Name / Save Info`: Your Save Name, optionally with a World name to generate (field was renamed from `Save File Name` to `Save Info` in v4.1.12)
 - `ServerPassword`: Set a password if you want a private server
 - `ServerMaxPlayers`: Set the maximum number of concurrent players
 - `AutoSave`: Enable automatic saving
@@ -21,36 +27,51 @@ For a typical multiplayer server, consider the following parameters from the UI:
 ### Structure
 The `config.json` file is the backbone of the server configuration, storing all settings in a JSON format. Below is a detailed breakdown of its fields:
 
-- **discordToken**: Discord bot token for integration.
-- **controlChannelID**: Discord channel ID for control commands.
-- **statusChannelID**: Discord channel ID for server status updates.
-- **connectionListChannelID**: Discord channel ID for connection logs.
-- **logChannelID**: Discord channel ID for general logs.
-- **saveChannelID**: Discord channel ID for save notifications.
-- **controlPanelChannelID**: Discord channel ID for control panel.
-- **DiscordCharBufferSize**: Buffer size for Discord messages, in Characters (e.g., `1000`).
-- **blackListFilePath**: Path to banlist (blacklist) file (e.g., `./Blacklist.txt`).
-- **isDiscordEnabled**: Enables Discord integration (`true`/`false`).
-- **errorChannelID**: Discord channel ID for error logs.
-- **gameBranch**: Game branch to use (e.g., `public`).
-- **ServerName**: Name displayed in server list.
-- **SaveInfo**: Save folder name and optional world type (e.g., `Moon Moon`).
-- **ServerMaxPlayers**: Maximum number of players (e.g., `2`).
-- **ServerPassword**: Password for server access (empty for none).
-- **ServerAuthSecret**: Authentication secret (optional).
-- **AdminPassword**: Admin password (currently non-functional).
-- **GamePort**: Port for gameplay (default: `27500`).
-- **UpdatePort**: Port for updates (default: `27015`).
-- **UPNPEnabled**: Enables UPNP port forwarding (`true`/`false`).
-- **AutoSave**: Enables autosaving (`true`/`false`).
-- **SaveInterval**: Autosave interval in seconds (e.g., `300`).
-- **AutoPauseServer**: Pauses server when empty (`true`/`false`).
-- **LocalIpAddress**: IP to bind to (e.g., `0.0.0.0`).
-- **StartLocalHost**: Limits to local network (`true`/`false`).
-- **ServerVisible**: Makes server public (`true`/`false`).
-- **UseSteamP2P**: Enables Steam P2P (`true`/`false`).
-- **ExePath**: Path to server executable (not editable in UI).
-- **AdditionalParams**: Extra parameters in key-value format.
+| Field Name              | Type   | Description                                      | Example Value              | JSON Field Must Exist | Value Required | Default Value          |
+|-------------------------|--------|--------------------------------------------------|----------------------------|-----------------------|----------------|-----------------------|
+| **Discord Integration** |        |                                                  |                            |                       |                |                       |
+| discordToken            | string | Bot token for Discord integration.               | "123456789012345678"      | Yes                   | No             | ""                    |
+| controlChannelID        | string | Discord channel ID for control commands.         | "123456789012345678"      | Yes                   | No             | ""                    |
+| statusChannelID         | string | Channel ID for server status updates.            | "123456789012345678"      | Yes                   | No             | ""                    |
+| connectionListChannelID | string | Channel ID for player connection logs.           | "123456789012345678"      | Yes                   | No             | ""                    |
+| logChannelID            | string | Channel ID for general server logs.              | "123456789012345678"      | Yes                   | No             | ""                    |
+| saveChannelID           | string | Channel ID for save notifications.               | "123456789012345678"      | Yes                   | No             | ""                    |
+| controlPanelChannelID   | string | Channel ID for interactive control panel.        | "123456789012345678"      | Yes                   | No             | ""                    |
+| DiscordCharBufferSize   | int    | Buffer size (characters) for Discord messages.   | 1000                      | Yes                   | No             | 1000                  |
+| blackListFilePath       | string | File path to the banlist (blacklist).            | "./Blacklist.txt"         | Yes                   | Yes            | "./Blacklist.txt"     |
+| isDiscordEnabled        | bool   | Enables/disables Discord integration.            | false                     | Yes                   | No (fallback)  | false                 |
+| errorChannelID          | string | Channel ID for error logs.                       | "123456789012345678"      | Yes                   | No             | ""                    |
+| **Game Settings**       |        |                                                  |                            |                       |                |                       |
+| gameBranch              | string | Game branch to run (e.g., "public" or "beta").   | "public"                  | Yes                   | No (fallback)  | "public"              |
+| ServerName              | string | Name displayed in server list.                   | "StationeersServerWithUI" | Yes                   | No (default)   | "StationeersServerWithUI" |
+| SaveInfo                | string | Save folder name, optionally with world type.    | "Moon Moon" or "Moon"     | Yes                   | No (default)   | "Moon Moon"                    |
+| ServerMaxPlayers        | string | Maximum number of players allowed.               | "2"                       | Yes                   | No (default)   | "2"                   |
+| ServerPassword          | string | Password for server access (empty for none).     | ""                        | Yes                   | No (default)   | ""                    |
+| ServerAuthSecret        | string | Secret key for server authentication (optional). | ""                        | Yes                   | No (default)   | ""                    |
+| AdminPassword           | string | Admin password (currently non-functional).       | ""                        | Yes                   | No (default)   | ""                    |
+| GamePort                | string | Port for gameplay traffic.                       | "27016"                   | Yes                   | No (default)   | "27016"               |
+| UpdatePort              | string | Port for server updates.                         | "27017"                   | Yes                   | No (default)   | "27017"               |
+| UPNPEnabled             | bool   | Enables UPNP for automatic port forwarding.      | false                     | Yes                   | No (default)   | false                 |
+| LocalIpAddress          | string | IP address to bind server to. Required on Linux. | "0.0.0.0"                 | Yes                   | On Linux Yes   | "0.0.0.0"             |
+| StartLocalHost          | bool   | Restricts server to local network.               | true                      | Yes                   | No (default)   | true                  |
+| ServerVisible           | bool   | Makes server visible in public listings.         | true                      | Yes                   | No (default)   | true                  |
+| UseSteamP2P             | bool   | Enables Steam Peer-to-Peer networking.           | true                      | Yes                   | No (default)   | true                  |
+| AutoSave                | bool   | Enables automatic saving.                        | true                      | Yes                   | No (default)   | true                  |
+| SaveInterval            | string | Interval between autosaves in seconds.           | "300"                     | Yes                   | No (default)   | "300"                 |
+| AutoPauseServer         | bool   | Pauses server when no players are connected.     | true                      | Yes                   | No (default)   | true                  |
+| **Miscellaneous**       |        |                                                  |                            |                       |                |                       |
+| ExePath                 | string | Path to server executable (not editable in UI).  | ""                        | Yes                   | No (automatically set) | ""            |
+| AdditionalParams        | string | Extra command-line parameters (key-value).       | ""                        | Yes                   | No             | ""                    |
+| Username                | string | Username for authentication (optional).          | ""                        | No                    | No (fallback)  | ""                    |
+| Password                | string | Password for authentication (optional).          | ""                        | No                    | No (fallback)  | ""                    |
+| JwtKey                  | string | JWT key for authentication (optional).           | ""                        | No                    | No (fallback -> generate) | ""         |
+| AuthTokenLifetime       | int    | Lifetime of auth token in Minutes (optional).    | 0                         | No                    | No (fallback)  | 1440 (24h)                     |
+| Debug                   | bool   | Enables debug mode (optional, default false).    | false                     | No                    | No             | false                 |
+
+No (fallback) means the value will be set automatically if not specified in the config.json file.
+No (default) means **Stationeers** will use the default value if not specified in the config.json file.
+
+
 
 ### Example
 Below is a sample `config.json` file:
@@ -81,7 +102,7 @@ Below is a sample `config.json` file:
   "AutoSave": true,
   "SaveInterval": "300",
   "AutoPauseServer": true,
-  "LocalIpAddress": "0.0.0.0",
+  "LocalIpAddress": "",
   "StartLocalHost": true,
   "ServerVisible": true,
   "UseSteamP2P": true,
@@ -216,3 +237,4 @@ You can also customize your server even further by adding parameters in the **Ad
 - `ConsoleBufferSize`
 - `LegacyCpu`
 </details>
+
