@@ -1,3 +1,5 @@
+# Security Considerations
+
 Securing your installation is crucial, especially if you plan to make it accessible beyond your local network.
 
 ## Best Practices
@@ -5,14 +7,23 @@ Securing your installation is crucial, especially if you plan to make it accessi
 _Use the Discord Integration to share Server access where possible - Exposing the UI is only an option._
 
 ## Credentials
-1. **Defaults**
+
+Choose one of these methods to set secure credentials:
+
+1. **Default Fallback (Not Recommended)**
    - The default Credentials are `admin:password`
-   - The default JWT key is rotated at each startup if not provided
+   - JWT key: Automatically rotated at each startup if not provided
 
 2. **JSON**
-   - In the UIMod folder, open config.json and add the following values as strings:
-   - `Username ``Password ``JwtKey ``AuthTokenLifetime`
-   - Format: _("Password": "password")_
+   In the UIMod folder, edit `config.json` to add:
+   ```json
+   {
+   "Username": "your_secure_username",
+   "Password": "your_strong_password",
+   "JwtKey": "your_random_jwt_key",
+   "AuthTokenLifetime": 1440
+   }
+   ```
 
 3. **Environment Variables**
    - Use the following Environment Variables:
