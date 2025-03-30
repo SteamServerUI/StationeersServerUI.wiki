@@ -1,6 +1,6 @@
 ## Configuration UI
 
-### Configuring the Server
+### Configuring the Interface & Gameserver
 
 The server's user interface (UI) provides an intuitive way to adjust settings without directly editing the configuration file. To access it:
 
