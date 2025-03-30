@@ -29,6 +29,14 @@ If you plan to host the server for others to connect:
 - Ability to configure port forwarding on your router (for the game server and optionally for the web UI)
 - Stable internet connection with sufficient upload bandwidth
 
+## Linux Edge case dependencies:
+
+1. **VERY OPTIONAL If you run into weird issues, try this:**
+_**Check and Install all sorts of possible dependencies I found while experimenting**_
+   ```sh
+   sudo dpkg --add-architecture i386; sudo apt update; sudo apt install bsdmainutils bzip2 jq lib32gcc-s1 lib32stdc++6 libsdl2-2.0-0:i386 libxml2-utils netcat pigz steamcmd unzip
+   ```
+
 ## Next Steps
 
 - [Installation](Installation) - Learn how to install the server control
