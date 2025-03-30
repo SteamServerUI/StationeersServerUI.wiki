@@ -123,4 +123,7 @@ If you already have a Stationeers world you want to use:
 
 After completing your initial setup, consider exploring these additional features:
 
+- [Security Considerations](Security-Considerations)
+- [Docker Guide](Docker-Guide) - For containerized deployment options
+
 
