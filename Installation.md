@@ -8,9 +8,9 @@ Setting up Stationeers Dedicated Server Control is designed to be straightforwar
 
 1. **Download and Run the Application**
 
-   - Download the latest release executable file (`.exe`) from the [releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases).
+   - Download the latest release executable file from the [releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases).
    - Place it in an empty folder of your choice.
-   - Run the executable. A console window will open, displaying output.
+   - Run the executable. A console window will open, displaying output. Read it and Navigate to `http://<IP-OF-YOUR-SERVER>:8080`.
 
 2. **Access the Web Interface**
 
