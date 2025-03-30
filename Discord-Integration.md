@@ -55,7 +55,7 @@ The bot can send notifications for the following events:
      - Control Panel Channel
      - Error Channel
 
-   - Input the **Channel IDs** on the Further Setup Page:
+   - Input the **Channel IDs** on the Config Page:
      - **Server Control Channel ID**: For sending commands to the bot
      - **Server Status Channel ID**: For receiving server status notifications
      - **Server Log Channel ID**: For viewing real-time console output
