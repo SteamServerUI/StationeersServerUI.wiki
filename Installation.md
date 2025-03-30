@@ -18,21 +18,6 @@ Setting up Stationeers Dedicated Server Control is designed to be straightforwar
    - Navigate to `http://<IP-OF-YOUR-SERVER>:8080`.
      - Replace `<IP-OF-YOUR-SERVER>` with the local IP address of your server. You can find this by opening Command Prompt and typing `ipconfig`.
 
-3. **Allow External Connections (Optional)**
-
-   - If you want others on your network to access the server UI or the gameserver, you'll need to adjust your Windows Firewall settings:
-     - Go to **Control Panel > System and Security > Windows Defender Firewall**.
-     - Click on **Advanced settings**.
-     - Select **Inbound Rules** and click on **New Rule...**.
-     - Choose **Port** and click **Next**.
-     - For the gameserver, select **TCP** and enter `27015, 27016` in the **Specific local ports** field.
-     - For the WebUI (This Software), select **TCP** and enter `8080` in the **Specific local ports** field.
-     - Click **Next**.
-     - Choose **Allow the connection** and click **Next**.
-     - Select the network profiles of your choice (Domain, Private, Public) and click **Next**.
-     - Name the rule (e.g., "Stationeers Server Ports") and click **Finish**.
-   - **Note:** Depending on your network setup, you may need to configure port forwarding on your router to allow external connections. Please refer to your router's documentation for instructions.
-
 ## Linux Installation
 
 For Linux users, the installation process is similar:
