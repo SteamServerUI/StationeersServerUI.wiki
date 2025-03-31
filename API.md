@@ -48,6 +48,7 @@ Manage server configuration settings through this API.
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/saveconfigasjson` | POST | Update and save server configuration |
+| `none` | none| There is NO endpoint to GET the current config |
 
 ### Configuration Parameters
 
