@@ -1,4 +1,4 @@
-# Game Server API Documentation
+# API Documentation
 
 This documentation provides a comprehensive overview of the Game Server API endpoints for server management, authentication, configuration, and monitoring. 
 
