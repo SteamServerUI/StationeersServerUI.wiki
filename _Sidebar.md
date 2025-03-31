@@ -21,3 +21,5 @@
 - [Acknowledgments](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Acknowledgments)
 
 - [Contributing](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Contributing)
+
+- [API](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
