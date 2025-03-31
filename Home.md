@@ -48,3 +48,5 @@ Special thanks to @mitoskalandiel for adding Linux and Docker support!
 
 - [Contributing](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Contributing)
 
+- [API](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
+
