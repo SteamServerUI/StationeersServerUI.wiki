@@ -4,6 +4,8 @@
 
 - [Log Detection System](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Log-Detection-System)
 
+- [Custom Detection System](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Custom-Detections-&-The-Custom-Detections-Manager)
+
 - [API](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
 
 - [Requirements](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Requirements)
