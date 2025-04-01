@@ -1,5 +1,7 @@
 # Custom Detections
 
+Custom Detections are in Development and only available on [its development branch](https://github.com/JacksonTheMaster/StationeersServerUI/tree/nightly-custom-detections)
+
 Custom Detections allow you to create even more powerful monitoring patterns that trigger notifications when specific events occur in your Stationeers server logs. This feature helps server administrators identify issues, track important events, and automate responses to common scenarios.
 
 ## The Custom Detections Manager
