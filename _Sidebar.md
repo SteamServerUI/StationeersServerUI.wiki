@@ -2,6 +2,10 @@
 
 - [Features](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Features)
 
+- [Log Detection System](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Log-Detection-System)
+
+- [API](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
+
 - [Requirements](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Requirements)
 
 - [Installation](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Installation)
@@ -21,5 +25,3 @@
 - [Acknowledgments](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Acknowledgments)
 
 - [Contributing](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Contributing)
-
-- [API](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
