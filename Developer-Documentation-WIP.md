@@ -20,7 +20,7 @@ flowchart LR
     %% Real-time Systems
     subgraph "Real-time Systems"
         Det["Detection Module<br>• Log Analysis<br>• Event Classification<br>• Pattern Management"]:::detector
-        SSE["SSE Module<br>• Event Streaming<br>• Connection Management"]:::sse
+        SSE["SSE Module<br>• Log Stream<br>• Event Stream<br>• Connection Management"]:::sse
     end
 
     %% Integration Systems
@@ -49,16 +49,19 @@ flowchart LR
     Config -->|"Provides Secrets"| Sec
     Config -->|"Loads Configuration"| Core
     
-    %% Core & Log Flow - CORRECTED
+    %% Core & Log Flow
     Core -->|"Manages"| GS
     GS -->|"Produces Logs"| Core
     Core -->|"Broadcasts Logs"| SSE
     SSE -->|"Forwards Logs"| Det
     SSE -->|"Forwards Logs if Enabled"| Disc
     
+    %% Event Flow
+    Det -->|"Publishes Events"| SSE
+    
     %% User Interface Flows
     Core -->|"Provides API"| UI
-    SSE -->|"Real-time Updates"| UI
+    SSE -->|"Streams (Logs & Events)"| UI
     
     %% Security & Authentication
     Sec -->|"Secures"| Core
@@ -92,10 +95,10 @@ flowchart LR
     click Config "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/config/config.go" "Configuration code"
     click Core "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/core/index.go" "Core operations code"
     click Det "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/detection/detector.go" "Detection module code"
+    click SSE "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/ssestream/ssemanager.go" "SSE manager code"
     click Disc "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/discord/discord.go" "Discord integration code"
     click Install "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/install/install.go" "Installation code"
     click Sec "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/security/auth.go" "Security module code"
-    click SSE "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/ssestream/ssemanager.go" "SSE manager code"
     click Deploy "https://github.com/jacksonthemaster/stationeersserverui/tree/main/Dockerfile" "Deployment files"
 ```
 
