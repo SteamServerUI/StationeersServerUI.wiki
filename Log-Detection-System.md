@@ -41,7 +41,7 @@ More complex patterns that use regular expressions to capture detailed informati
 
 ## Custom Detections
 
-Refer to [Custom Detections](Custom-Detections)
+Refer to [Custom Detections](Custom-Detections-&-The-Custom-Detections-Manager)
 #### Features
 
 - **Easy-to-use interface**: Toggle between Keyword and Regex detection modes
