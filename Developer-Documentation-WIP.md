@@ -9,27 +9,35 @@ The Stationeers Server UI provides comprehensive management for Stationeers dedi
 The system employs a layered architecture with clear separation of concerns:
 
 ```mermaid
-flowchart TD
-    %% Frontend Layer
-    subgraph "Frontend Layer"
-        UI["Web UI (UIMod)"]:::frontend
+flowchart LR
+    %% Core Systems
+    subgraph "Core Systems"
+        Config["Configuration Manager<br>• Config & Secrets<br>• Environment Integration"]:::config
+        Core["Core Operations<br>• Process Management<br>• Backup Handling<br>• API Endpoints<br>• Log Collection (serverlog.go)"]:::core
+        Sec["Security Module<br>• Authentication<br>• Authorization<br>• TLS Management"]:::security
     end
 
-    %% Backend Services
-    subgraph "Backend Services"
-        Config["Configuration Manager"]:::backend
-        Core["Core Operations Module"]:::backend
-        Det["Detection Module"]:::backend
-        Disc["Discord Integration Module"]:::backend
-        Install["Installation & Auto-Updater"]:::backend
-        Sec["Security Module"]:::backend
-        SSE["Server-Sent Events (SSE) Module"]:::backend
+    %% Real-time Systems
+    subgraph "Real-time Systems"
+        Det["Detection Module<br>• Log Analysis<br>• Event Classification<br>• Pattern Management"]:::detector
+        SSE["SSE Module<br>• Event Streaming<br>• Connection Management"]:::sse
+    end
+
+    %% Integration Systems
+    subgraph "Integration Systems"
+        Disc["Discord Integration<br>• Bot Management<br>• Commands & Status<br>• Internal Log Detection (Legacy)"]:::discord
+        Install["Installation & Auto-Updater<br>• SteamCMD Integration<br>• Updates"]:::installer
+    end
+
+    %% Frontend Layer
+    subgraph "Frontend Layer"
+        UI["Web UI (UIMod)<br>• Admin Interface<br>• Real-time Console"]:::frontend
     end
 
     %% External Systems
     subgraph "External Systems"
         DS["Discord Service"]:::external
-        GS["Game Server"]:::external
+        GS["Game Server<br>(Stationeers)"]:::external
     end
 
     %% Deployment Layer
@@ -37,35 +45,58 @@ flowchart TD
         Deploy["Containerization & Deployment"]:::deployment
     end
 
-    %% Connections between layers
-    UI -->|"sendsCommands"| Core
-    Core -->|"loadsConfig"| Config
-    Config -->|"providesSecrets"| Sec
-    Core -->|"monitorsEvents"| Det
-    Core -->|"executesUpdates"| Install
-    Core -->|"enforcesSecurity"| Sec
-    Core -->|"managesProcesses"| GS
-    Core -->|"pushesStreams"| SSE
-    SSE -->|"realTimeUpdates"| UI
-    Disc <-->|"botCommands"| DS
-    Deploy -->|"runsServices"| Core
-
-    %% Styling classes
-    classDef frontend fill:#f9e6ff,stroke:#8a2be2,stroke-width:2px;
-    classDef backend fill:#cce5ff,stroke:#00509e,stroke-width:2px;
-    classDef external fill:#d4edda,stroke:#1b5e20,stroke-width:2px;
-    classDef deployment fill:#fff3cd,stroke:#856404,stroke-width:2px;
-
+    %% Primary Data Flows
+    Config -->|"Provides Secrets"| Sec
+    Config -->|"Loads Configuration"| Core
+    
+    %% Core & Log Flow - CORRECTED
+    Core -->|"Manages"| GS
+    GS -->|"Produces Logs"| Core
+    Core -->|"Broadcasts Logs"| SSE
+    SSE -->|"Forwards Logs"| Det
+    SSE -->|"Forwards Logs if Enabled"| Disc
+    
+    %% User Interface Flows
+    Core -->|"Provides API"| UI
+    SSE -->|"Real-time Updates"| UI
+    
+    %% Security & Authentication
+    Sec -->|"Secures"| Core
+    UI -->|"Authenticates via"| Sec
+    
+    %% Discord Integration
+    Disc <-->|"Bot Commands"| DS
+    Core -->|"Status Updates"| Disc
+    
+    %% Installation & Updates
+    Install -->|"Updates"| GS
+    Core -->|"Triggers"| Install
+    
+    %% Deployment
+    Deploy -->|"Runs Services"| Core
+    
+    %% Styling classes - Dark mode friendly colors
+    classDef config fill:#3a506b,stroke:#5bc0be,stroke-width:2px,color:#ffffff;
+    classDef core fill:#1b263b,stroke:#778da9,stroke-width:2px,color:#ffffff;
+    classDef detector fill:#415a77,stroke:#0d1b2a,stroke-width:2px,color:#ffffff;
+    classDef discord fill:#7209b7,stroke:#f72585,stroke-width:2px,color:#ffffff;
+    classDef installer fill:#4361ee,stroke:#4cc9f0,stroke-width:2px,color:#ffffff;
+    classDef security fill:#7b2cbf,stroke:#c77dff,stroke-width:2px,color:#ffffff;
+    classDef sse fill:#560bad,stroke:#f72585,stroke-width:2px,color:#ffffff;
+    classDef frontend fill:#4d194d,stroke:#ff758f,stroke-width:2px,color:#ffffff;
+    classDef external fill:#006400,stroke:#90ee90,stroke-width:2px,color:#ffffff;
+    classDef deployment fill:#774936,stroke:#e09f3e,stroke-width:2px,color:#ffffff;
+    
     %% Click Events for Component Mapping
-    click UI "https://github.com/jacksonthemaster/stationeersserverui/blob/main/UIMod/index.html"
-    click Config "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/config/config.go"
-    click Core "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/core/index.go"
-    click Det "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/detection/detector.go"
-    click Disc "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/discord/discord.go"
-    click Install "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/install/install.go"
-    click Sec "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/security/auth.go"
-    click SSE "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/ssestream/ssemanager.go"
-    click Deploy "https://github.com/jacksonthemaster/stationeersserverui/tree/main/Dockerfile"
+    click UI "https://github.com/jacksonthemaster/stationeersserverui/blob/main/UIMod/index.html" "Web UI code"
+    click Config "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/config/config.go" "Configuration code"
+    click Core "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/core/index.go" "Core operations code"
+    click Det "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/detection/detector.go" "Detection module code"
+    click Disc "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/discord/discord.go" "Discord integration code"
+    click Install "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/install/install.go" "Installation code"
+    click Sec "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/security/auth.go" "Security module code"
+    click SSE "https://github.com/jacksonthemaster/stationeersserverui/blob/main/src/ssestream/ssemanager.go" "SSE manager code"
+    click Deploy "https://github.com/jacksonthemaster/stationeersserverui/tree/main/Dockerfile" "Deployment files"
 ```
 
 ## 🧩 Core Modules
