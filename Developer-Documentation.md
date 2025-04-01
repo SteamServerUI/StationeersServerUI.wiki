@@ -1,5 +1,3 @@
-# Work in Progresss
-
 ## 📋 Overview
 
 The Stationeers Server UI provides comprehensive management for Stationeers dedicated servers through both web and Discord interfaces. This documentation outlines the codebase architecture, components, and integration points for developers.
