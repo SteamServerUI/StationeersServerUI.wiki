@@ -139,7 +139,7 @@ Monitor server events in real-time using Server-Sent Events.
 | 500 | Internal Server Error |
 
 ## Postman
-
+Here you can download Postman collections for all API Endpoints.
 
 [1- Login](https://github.com/user-attachments/files/19542755/1-.Login.postman_collection.json)
 
