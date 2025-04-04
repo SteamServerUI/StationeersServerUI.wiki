@@ -35,13 +35,28 @@ The bot can send notifications for the following events:
 
 1. **Create a Discord Bot**
 
-   - Follow the instructions on [Discord's Developer Portal](https://discord.com/developers/applications) to create a new bot
-   - Add the bot to your Discord server
+   - Head to the [Discord Developer Portal](https://discord.com/developers/applications) and log in with your Discord account.
+   - Click **New Application**, give it a name (e.g., "MyStationeersBot"), and hit **Create**.
+   - Go to the **Bot** tab, click **Add Bot**, and confirm with **Yes, do it!**.
+   - Customize your bot’s name or icon if you want (optional).
+   - **Important**: Under **Privileged Gateway Intents**, enable **Message Content Intent** (toggle it ON and save). This is required for the bot to read commands like `!start`.
 
 2. **Obtain the Bot Token**
 
-   - In the bot settings, under the **Bot** tab, copy the **Token**
-   - Keep this token secure
+   - In the **Bot** tab, find the **Token** section and click **Copy**.
+   - Paste it somewhere secure (like a private text file)—never share this, as it’s your bot’s key to Discord.
+
+3. **Invite the Bot to Your Server**
+
+   - Go to the **OAuth2** tab, then **URL Generator**.
+   - Under **Scopes**, check **bot**.
+   - Under **Bot Permissions**, select at least:
+     - **View Channels**
+     - **Send Messages**
+     - **Read Message History**
+     - **Use Slash Commands** (for `/start`, `/stop`, etc.)
+   - Copy the generated URL, paste it in a browser, pick your server (you need “Manage Server” perms), and click **Authorize**.
+   - Your bot should now appear in your server’s member list (offline until you run it).
 
 3. **Configure the Bot in the Server Control UI**
 
