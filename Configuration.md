@@ -76,24 +76,20 @@ No (default) means **Stationeers** will use the default value if not specified i
 
 #### Logging Configuration
 
-- **LogLevel:** Sets the logging severity level. Options: Debug, Info, Error. Default: Info.
-- **CreateSSUILogFile:** Enables logging to a file located at `./UIMod/ssui.log`. Default: false.
+- **LogLevel:** Sets the logging severity level. Options: 10 Debug, 20 Info, 30 Warn, 40 Error. Default: 20 Info.
+- **CreateSSUILogFile:** Enables logging SSUI Log (not gameserver log) to a file located at `./UIMod/ssui.log`. Default: false.
+
+**Saving the Gameserver log to a logfile is currently only supported on Linux, where debug.log is written by the Gameserver **
 
 #### Backup Configuration
 
-- **BackupRetention:** Specifies the number of backups to retain.
-- **BackupDirectory:** Sets the directory where backups are stored.
-- **BackupDirectory:** Sets the directory where backups are stored.
-- **BackupDirectory:** Sets the directory where backups are stored.
-- **BackupDirectory:** Sets the directory where backups are stored.
-
-	BackupKeepLastN         int    `json:"backupKeepLastN"`
-	IsCleanupEnabled        bool   `json:"isCleanupEnabled"`
-	BackupKeepDailyFor      int    `json:"backupKeepDailyFor"`
-	BackupKeepWeeklyFor     int    `json:"backupKeepWeeklyFor"`
-	BackupKeepMonthlyFor    int    `json:"backupKeepMonthlyFor"`
-	BackupCleanupInterval   int    `json:"backupCleanupInterval"`
-	BackupWaitTime          int    `json:"backupWaitTime"`
+- **BackupKeepLastN:** Specifies the number of last backups to retain.
+- **IsCleanupEnabled:** Enables or disables cleanup of Backups and Safebackups folder
+- **BackupKeepDailyFor:** TODO, hour value
+- **BackupKeepWeeklyFor:** TODO, hour value
+- **BackupKeepMonthlyFor:** TODO, hour value
+- **BackupCleanupInterval:** TODO, hour value
+- **BackupWaitTime:** Time that is spent waiting before a backup group is copies to Safebackups
 
 #### Update Configuration
 
