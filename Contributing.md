@@ -1,6 +1,14 @@
 Thanks for your interest in contributing! StationeersServerUI is a passion project that’s grown from a niche tool into something with big potential. Whether you’re a coder, designer, or just have ideas, there’s a place for you.
 
-## 🔴 UI Development Help Needed! 🔴
+## Project Background & Current Status
+
+StationeersServerUI began as my seccond go project and has grown into something with significant potential. However, the reality is that maintaining and expanding this project alone has become increasingly challenging while I write new code and features. Just recently in V4, I ripped out probably 60% of the Code and rewrote it.
+
+The project is at a juncture - with proper collaborative development, it could evolve into the envisioned RetroCmd platform that serves a much broader gaming community. Without additional contributors, progress will inevitably be slower and more limited in scope.
+
+If you're interested in joining a project with real-world utility, visible impact, and exciting technical challenges, this is an excellent opportunity to make a difference. Even a few hours of your time could significantly move this project forward.
+
+### 🔴 UI Development Help Needed! 🔴
 
 **I urgently need UI/UX developers!** The current interface _works_ but is cobbled together with my minimal JavaScript and HTML skills plus some AI-generated CSS. While it looks _actually_ decent, the functionality and user experience could be vastly improved by someone with proper frontend development expertise.
 
