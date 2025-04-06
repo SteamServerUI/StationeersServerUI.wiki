@@ -24,12 +24,20 @@ For Linux users, the installation process is similar:
 
 _(use some base image of your choise, Ubuntu and Debian have been tested)_
 
+0. **Install Dependencies**
+
+   ```sh
+   sudo apt-get update && sudo apt-get install -y lib32gcc-s1
+   ```
+
+
 1. **Clone the Repository**
 
    ```sh
    git clone https://github.com/jacksonthemaster/StationeersServerUI.git
    cd StationeersServerUI
    ```
+**1.1 **Or just download the latest release with wget****
 
 2. **Chmod the Executable**
 _**Your version might differ**_
