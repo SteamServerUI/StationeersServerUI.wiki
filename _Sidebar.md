@@ -13,7 +13,6 @@
 - [Web Interface](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Web-Interface)
 - [Log Detection System](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Log-Detection-System)
 - [Custom Detections](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Custom-Detections-&-The-Custom-Detections-Manager)
-- [Backup System v2](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Backup-System-v2)
 
 ### Configuration
 - [Configuration Guide](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration)
@@ -27,3 +26,4 @@
 ## Developer Documentation
 - [Developer Overview](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Developer-Documentation)
 - [API Reference](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
+- [Backup System v2](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Backup-System-v2)
