@@ -62,7 +62,7 @@ _**Check and Install all sorts of possible dependencies I found while experiment
 To update to the latest version, you can use the built-in update system if enabled in the configuration (see [Configuration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration) for `IsUpdateEnabled`).
 
 Alternatively, download the latest release from the [GitHub releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases) and read the release notes. 
-Generally, a MAJOR.minonr.patch release with a MAJOR increase indicates breaking changes that require migration of some sort.
+Generally, a MAJOR.minor.patch release with a MAJOR increase indicates breaking changes that require migration of some sort.
 
 
 ## Next Steps
