@@ -67,6 +67,9 @@ The `config.json` file is the backbone of the server configuration, storing all 
 | JwtKey                  | string | JWT key for authentication (optional).           | ""                        | No                    | No (fallback -> generate) | ""         |
 | AuthTokenLifetime       | int    | Lifetime of auth token in Minutes (optional).    | 0                         | No                    | No (fallback)  | 1440 (24h)                     |
 | Debug                   | bool   | Enables debug mode (optional, default false).    | false                     | No                    | No             | false                 |
+| IsUpdateEnabled       | bool   | Enables Auto Updater (optional, default false).    | false                     | No                    | No             | false                 |
+| CreateSSUILogFile     | bool   | Enables log file writing (optional, default false).    | false                     | No                    | No             | false                 |
+| LogLevel     | int | Sets the log level.    | 20   | No                    | No             | 20 (INFO) |
 
 No (fallback) means the value will be set automatically if not specified in the config.json file.
 No (default) means **Stationeers** will use the default value if not specified in the config.json file.
