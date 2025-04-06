@@ -9,10 +9,10 @@ StationeersServerUI v4.X delivers a modernized, secure, and scalable toolset for
 - **Real-time Monitoring**: Stream server console output live with HTTP/2-powered SSE, supporting tons of streams!
 - **Configuration Management**: Edit server settings through a sleek UI or JSON config files.
 - **Backup System**: List and restore backups from a Safebackups directory where your saves are safe from the games quirks - auto-duplicated on demand.
-- **Auto-Cleanup**: Deletes backups older than 2 days by default. Not configurable (still, even in 4.x? Sorry!)
+- **Backup System** In v4.6, I Improved backup architecture with proper retention settings and thread safety.
 - **API Support**: Robust REST API over HTTPS (port 443) for advanced control, secured with TLS and HTTP/2.
 - **Security**: TLS encryption and JWT-based authentication with a polished login flow
-- **Discord Integration**: Server monitoring and management via Discord [untested in v4.X currently, but should just work!].
+- **Modern Discord Integration:** Server monitoring and management via Discord, Slash commands, embedded responses, and server status displays.
 - **Cross-Platform**: Full Linux and Windows support!
 
 ## Next Steps
