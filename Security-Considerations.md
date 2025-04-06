@@ -4,8 +4,6 @@ Securing your installation is crucial, especially if you plan to make it accessi
 
 ## Best Practices
 
-_Use the Discord Integration to share Server access where possible - Exposing the UI is only an option._
-
 ## Credentials
 
 Choose one of these methods to set secure credentials:
