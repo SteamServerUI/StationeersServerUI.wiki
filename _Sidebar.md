@@ -31,3 +31,5 @@
 - [Developer Documentation](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Developer-Documentation)
 
 - [BackupSystemv2](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Backup-System-v2)
+
+- [Quick Start Guide](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Quick-Start-Guide)
