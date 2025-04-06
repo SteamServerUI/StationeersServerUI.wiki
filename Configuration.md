@@ -110,12 +110,12 @@ Below is a sample `config.json` file:
   "ServerVisible": true,
   "UseSteamP2P": true,
   "ExePath": "",
-  ""
 }
 ```
-### Additional Parameters
 
-You can also customize your server even further by adding parameters in the **Additional Parameters** field, both from the Json or the UI. These parameters allow you to control even more aspects of the game, from weird graphics stuff to experimental unity server configuration.
+### Additional Parameters (Gameserver)
+
+You can also customize your gameserver even further by adding parameters in the **Additional Parameters** field, both from the Json or the UI. These parameters allow you to control even more aspects of the game, from weird graphics stuff to experimental unity server configuration.
 
 <details>
 <summary>Click to view the full list of available parameters</summary>
