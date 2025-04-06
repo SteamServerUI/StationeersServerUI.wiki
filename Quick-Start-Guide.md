@@ -4,6 +4,7 @@ This guide provides the quickest way to get your Stationeers server up and runni
 (like me)
 Download executable from [GitHub](https://github.com/JacksonTheMaster/StationeersServerUI/releases), run it, login with `admin/password` at `https://[your-ip]:8443`, hit Start. Functioning Stationeers Moon Server on Localhost. But seriously, read a bit.. :)
 
+Or check out the [Preview](https://jacksonthemaster.github.io/StationeersServerUI/) without installing or running anything!
 
 ## 📋 Quick Installation
 
