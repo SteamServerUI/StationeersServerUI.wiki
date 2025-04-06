@@ -74,7 +74,30 @@ The `config.json` file is the backbone of the server configuration, storing all 
 No (fallback) means the value will be set automatically if not specified in the config.json file.
 No (default) means **Stationeers** will use the default value if not specified in the config.json file.
 
+#### Logging Configuration
 
+- **LogLevel:** Sets the logging severity level. Options: Debug, Info, Error. Default: Info.
+- **CreateSSUILogFile:** Enables logging to a file located at `./UIMod/ssui.log`. Default: false.
+
+#### Backup Configuration
+
+- **BackupRetention:** Specifies the number of backups to retain.
+- **BackupDirectory:** Sets the directory where backups are stored.
+- **BackupDirectory:** Sets the directory where backups are stored.
+- **BackupDirectory:** Sets the directory where backups are stored.
+- **BackupDirectory:** Sets the directory where backups are stored.
+
+	BackupKeepLastN         int    `json:"backupKeepLastN"`
+	IsCleanupEnabled        bool   `json:"isCleanupEnabled"`
+	BackupKeepDailyFor      int    `json:"backupKeepDailyFor"`
+	BackupKeepWeeklyFor     int    `json:"backupKeepWeeklyFor"`
+	BackupKeepMonthlyFor    int    `json:"backupKeepMonthlyFor"`
+	BackupCleanupInterval   int    `json:"backupCleanupInterval"`
+	BackupWaitTime          int    `json:"backupWaitTime"`
+
+#### Update Configuration
+
+- **IsUpdateEnabled:** Enables or disables automatic executable update checks. If enabled, this downloads a newer release from GitHub if there is one. Default: false.
 
 ### Example
 Below is a sample `config.json` file:
