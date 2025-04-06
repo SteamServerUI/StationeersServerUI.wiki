@@ -4,7 +4,7 @@
 
 - [Log Detection System](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Log-Detection-System)
 
-- [Custom Detection System(PREVIEW ONLY)](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Custom-Detections-&-The-Custom-Detections-Manager)
+- [Custom Detection System](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Custom-Detections-&-The-Custom-Detections-Manager)
 
 - [API](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
 
@@ -28,6 +28,6 @@
 
 - [Contributing](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Contributing)
 
-- [Developer Documentation](Developer-Documentation)
+- [Developer Documentation](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Developer-Documentation)
 
-- [BackupSystemv2](Backup-System-v2)
+- [BackupSystemv2](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Backup-System-v2)
