@@ -49,6 +49,13 @@ _**Check and Install all sorts of possible dependencies I found while experiment
    sudo dpkg --add-architecture i386; sudo apt update; sudo apt install bsdmainutils bzip2 jq lib32gcc-s1 lib32stdc++6 libsdl2-2.0-0:i386 libxml2-utils netcat pigz steamcmd unzip
    ```
 
+## Updating StationeersServerUI
+
+To update to the latest version, you can use the built-in update system if enabled in the configuration (see [Configuration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration) for `IsUpdateEnabled`).
+
+Alternatively, download the latest release from the [GitHub releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases) and read the release notes. 
+Generally, a MAJOR.minonr.patch release with a MAJOR increase indicates breaking changes that require migration of some sort.
+
 
 ## Next Steps
 
