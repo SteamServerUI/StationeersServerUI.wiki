@@ -2,8 +2,6 @@
 
 Securing your installation is crucial, especially if you plan to make it accessible beyond your local network.
 
-## Best Practices
-
 ## Credentials
 
 Choose one of these methods to set secure credentials:
