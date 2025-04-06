@@ -1,6 +1,7 @@
 # Stationeers Server UI - Backup System v2 Documentation
 
-This document provides a comprehensive overview of the Backup System v2 implementation in the Stationeers Server UI. This system is designed to manage game save backups with advanced retention policies and secure storage.
+The Backup System has been completely overhauled in version 4.x, introducing "Backup System v2", or, just "Backup system" now. This new system offers improved performance, a cleaner architecture, and enhanced features.
+This system is designed to manage game save backups with advanced retention policies and secure storage.
 
 ## Table of Contents
 
@@ -63,6 +64,8 @@ func (m *BackupManager) watchBackups() {
 ```
 
 ### Retention Policy
+
+For configuration details, see the [Configuration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration) page.
 
 The retention policy is highly configurable and follows industry best practices:
 
