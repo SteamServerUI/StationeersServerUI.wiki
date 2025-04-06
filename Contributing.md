@@ -3,7 +3,7 @@ Thanks for your interest in contributing! StationeersServerUI is a passion proje
 
 ## Future Vision: RetroCmd
 
-![image](https://github.com/user-attachments/assets/bfbb47c4-9cb2-4cff-a18f-81962f9e9ca9)
+![RetroCmd](https://github.com/user-attachments/assets/bfbb47c4-9cb2-4cff-a18f-81962f9e9ca9)
 
 What’s next? Picture this: a sleek, retro-styled tool that manages *any* SteamCMD-based game server—not just Stationeers. Think real-time control, Discord integration, and a setup so smooth it doesn’t make you want to pull your hair out. We’re calling it **RetroCmd** (working title!), and it’s on the horizon—maybe a year out while life stuff (like me moving to Sweden!) settles. Want to help shape it? Jump in now—StationeersServerUI is the foundation, and RetroCmd will build on it. Ideas, code, or feedback welcome!
 
