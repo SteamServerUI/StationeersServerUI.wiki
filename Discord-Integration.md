@@ -95,8 +95,8 @@ The bot can send notifications for the following events:
 | `/stop`                       | Stops the server                                                   |
 | `/restore <index>`            | Restores a backup at the specified index                           |
 | `/list [limit]`          | Lists recent backups (defaults to 5 if number not specified)       |
-| `!ban:<SteamID>`              | Bans a player by their SteamID                                     |
-| `!unban:<SteamID>`            | Unbans a player by their SteamID                                   |
+| `/ban <SteamID>`              | Bans a player by their SteamID                                     |
+| `/unban <SteamID>`            | Unbans a player by their SteamID                                   |
 | `/help`                       | Displays help information for the bot commands                     |
 
 ## Next Steps
