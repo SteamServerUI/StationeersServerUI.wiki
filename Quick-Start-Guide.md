@@ -1,8 +1,6 @@
-# 🚀 StationeersServerUI Fast Track Start Guide
-
 This guide provides the quickest way to get your Stationeers server up and running. Follow these straightforward steps for a minimal, working setup.
 
-## TL;DR FOR THE IMPATIENT
+## 🚀 TL;DR FOR THE IMPATIENT
 (like me)
 Download executable from [GitHub](https://github.com/JacksonTheMaster/StationeersServerUI/releases), run it, login with `admin/password` at `https://[your-ip]:8443`, hit Start. Functioning Stationeers Server on Localhost.
 
