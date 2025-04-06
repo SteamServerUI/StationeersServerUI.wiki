@@ -1,5 +1,3 @@
-# Log Detection System
-
 The Log Detection System monitors and analyzes your server logs in real-time, identifying important events.
 
 ## Built-in Detection Patterns
