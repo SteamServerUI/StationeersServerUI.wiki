@@ -1,10 +1,10 @@
-Custom Detections are in Development and only available on [its development branch](https://github.com/JacksonTheMaster/StationeersServerUI/tree/nightly-custom-detections)
+_The Custom Detection System is now fully stable and integrated, allowing users to define and manage custom detection patterns for log processing._
 
-Custom Detections allow you to create even more powerful monitoring patterns that trigger notifications when specific events occur in your Stationeers server logs. This feature helps server administrators identify issues, track important events, and automate responses to common scenarios.
+The Custom Detections allow you to create even more powerful monitoring patterns that trigger notifications when specific events occur in your Stationeers server logs. This feature helps server administrators identify issues, track important events, and automate responses to common scenarios.
 
 ## The Custom Detections Manager
 
-The Custom Detection Manager provides an intuitive interface for creating, viewing, and managing your detection patterns. 
+The Custom Detection Manager on `/detectionmanager` provides an intuitive interface for creating, viewing, and managing your detection patterns. 
 
 ### Features
 
@@ -12,6 +12,11 @@ The Custom Detection Manager provides an intuitive interface for creating, viewi
 - **Real-time feedback**: Instant validation of your detection patterns
 - **Centralized management**: View all your custom detections in one place
 - **Quick**: Add and Remove unwanted detections with a single click while the server is running
+- **User-Defined Detections:** Create custom patterns using keywords or regex.
+- **UI Management:** Manage detections through a dedicated tab in the web interface.
+- **REST API:** Programmatically interact with detections via RESTful endpoints.
+- **Thread Safety:** Ensures safe concurrent access to detection configurations.
+- **Real-Time Events:** Detection events are broadcasted via Server-Sent Events (SSE).
 
 ### Detection Types
 
