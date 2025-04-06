@@ -21,8 +21,6 @@ Additionally, it offers full Discord integration, enabling you and your communit
 
 Special thanks to @mitoskalandiel for adding Linux and Docker support!
 
-
-## Wiki Navigation
 ## User Documentation
 - [Home](https://github.com/JacksonTheMaster/StationeersServerUI/wiki)
 - [Quick Start Guide](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Quick-Start-Guide)
