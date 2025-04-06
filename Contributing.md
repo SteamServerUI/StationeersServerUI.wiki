@@ -1,11 +1,25 @@
 Thanks for your interest in contributing! StationeersServerUI is a passion project that’s grown from a niche tool into something with big potential. Whether you’re a coder, designer, or just have ideas, there’s a place for you.
 
+## 🔴 UI Development Help Needed! 🔴
+
+**I urgently need UI/UX developers!** The current interface _works_ but is cobbled together with my minimal JavaScript and HTML skills plus some AI-generated CSS. While it looks _actually_ decent, the functionality and user experience could be vastly improved by someone with proper frontend development expertise.
+
+If you have experience with:
+- Modern JavaScript frameworks (React, Vue, etc.)
+- Responsive design
+- User experience design
+- Frontend optimization
+- API Based Frontends
+
+Please consider contributing! The project would benefit enormously from a thoughtful UI redesign that maintains the retro aesthetic while improving usability and performance.
 
 ## Future Vision: RetroCmd
 
-![RetroCmd](https://github.com/user-attachments/assets/bfbb47c4-9cb2-4cff-a18f-81962f9e9ca9)
+<div style="text-align: center;">
+  <img src="https://github.com/user-attachments/assets/bfbb47c4-9cb2-4cff-a18f-81962f9e9ca9" width="300" height="auto" alt="RetroCmd">
 
-What’s next? Picture this: a sleek, retro-styled tool that manages *any* SteamCMD-based game server—not just Stationeers. Think real-time control, Discord integration, and a setup so smooth it doesn’t make you want to pull your hair out. We’re calling it **RetroCmd** (working title!), and it’s on the horizon—maybe a year out while life stuff (like me moving to Sweden!) settles. Want to help shape it? Jump in now—StationeersServerUI is the foundation, and RetroCmd will build on it. Ideas, code, or feedback welcome!
+  What’s next? Picture this: a sleek, retro-styled tool that manages *any* SteamCMD-based game server—not just Stationeers. Think real-time control, Discord integration, and a setup so smooth it doesn’t make you want to pull your hair out. I`m calling it **RetroCmd** (working title!), and it’s on the horizon—maybe a year out while life stuff settles. Want to help shape it? Jump in now—StationeersServerUI is the foundation, and RetroCmd will build on it. Ideas, code, or feedback welcome!
+</div>
 
 Let’s make server management suck less, together!
 
