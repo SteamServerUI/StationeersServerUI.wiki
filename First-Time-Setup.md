@@ -6,7 +6,20 @@ This guide walks you through configuring and launching your Stationeers Server U
 
 - You've downloaded and installed the Stationeers Dedicated Server Control software
 - You can access the WebUI at `https://[server-ip]:8443`
-- (If you're having trouble with the login credentials, check the [Security Considerations](Security-Considerations) page)
+
+## 🧙‍♂️ First-Time Setup Wizard
+
+The Stationeers Server UI now features a sleek guided setup wizard that helps you configure your server quickly and easily. When you first access the WebUI, you'll be automatically directed to the setup process.
+
+### Setup Wizard Features
+
+- **User-friendly interface** with helpful placeholders at each step
+- **Guided configuration** with clear instructions
+- **Optional steps** - skip anything you want to configure later
+- **Automatic configuration saving** as you progress through each step
+- **Discord integration setup** with channel configuration
+- **Network configuration** optimized for both Windows and Linux environments
+- **Admin account creation** for secure server management
 
 ## Detailed Setup Process
 
@@ -30,50 +43,124 @@ If you already have a Stationeers world you want to use:
 - Make sure the first letter of your Save foler name is capitalized and **has no spaces** (`MyBase` instead of `mybase` or `stationeers euroa base`)
 - Make note of the exact folder name as you'll need it in the configuration step
 
-### 2. Configure Your Server Through the WebUI
+### 1. Accessing the Setup Wizard
 
-1. **Access the WebUI**
-   - Open your web browser and navigate to `https://[server-ip]:8443`
-   - Enter your credentials or the defaults (found on the [Security Considerations](Security-Considerations) page)
-   - After Successfull login, you'll see the main dashboard. Get used to the layout, have a look around.
+When you first access the WebUI at `https://[server-ip]:8443`, you'll automatically be directed to the setup wizard. If you need to re-open the wizard, go to `/setup`, click the Wizard button on the config page or use the logout button If authentication is not yet configured, and you'll go straight to the setup process.
 
-2. **Navigate to Configuration**
-   - Click on the **Config** button in the navigation menu
-   - This opens the server configuration page with multiple settings and options.
+### 2. Welcome Screen
 
-3. **Essential Configuration Settings**
-   - **Required fields** Generally, all fields are optional, but some are required to start the server and be able to connect to it successfully.
-   - **Save File Name**: Enter the exact name of your save folder (case-sensitive)
+The wizard begins with a welcome screen. Click **Start Setup** to begin the configuration process.
+
+### 3. Basic Server Configuration
+> [!TIP]
+> You do not have to configure all fields. You can skip any that you don't need, or skip the wizard entirely and configure later through the Config page.
+
+1. **Server Name**
+   - Enter a descriptive name for your server as it will appear in the server browser
+   - Spaces are allowed (e.g., "Space Station 13")
+
+2. - **Save Identifier**: 
+      - Enter the exact name of your save folder (e.g., `MyBase`)
      - If using an existing save, this must match your folder name exactly
-     - The first letter of your Save foler name must be capitalized and **have no spaces** (`MyBase` instead of `mybase` or `stationeers euroa base`) for Stationeers to recognize it.
+     - The first letter of your Save foler name MUST be capitalized and **have no spaces** (`MyBase` instead of `mybase` or `stationeers euroa base`) for Stationeers to recognize it.
      - If creating a new world, enter your desired world type after the save name (e.g., `MyBase Moon`)
      - Choose from Moon, Mars, Europa, etc. [About World Types (Stationeers Wiki)](https://stationeers-wiki.com/Dedicated_Server_Guide)
-   - **Server Name**: Set a name for your server as it will appear in the server browser. Accepts Spaces.
-   - **Max Players**: Set the maximum number of concurrent players allowed
-   - **Server Password**: Optional password protection for your server
-   - **Local IP Address**: Set the IP address to bind to.(e.g `192.168.10.10`) REQUIRED for Linux, recommended for Windows.
-   - See [Configuration](Configuration) for more information.
 
-5. **Save Your Configuration**
-   - After making your changes, click the **Save** button
-   - Your settings will be applied without requiring a restart of the control software. 
-   - If you enabled Discord, you will need to restart the software to establish the connection.
+> [!IMPORTANT]  
+>The first letter of your Save foler name MUST be capitalized and **have no spaces** (`MyBase` instead of >`mybase` or `stationeers euroa base`) for Stationeers to recognize it.
 
-### 3. Start Your Server
+3. **Player Limit**
+   - Set the maximum number of concurrent players allowed
+   - Default suggestion is 8 players
 
-1. **Return to Dashboard**
-   - Click the **Back** button to return to the main interface
+4. **Server Password**
+   - Set an optional password to restrict access to your server
+   - Leave blank for a public server
+
+5. **Game Branch**
+   - Enter a beta branch name or skip to use the release version
+   - Remember to restart SSUI after completing the wizard if changing branches
+
+### 4. Discord Integration (Optional)
+
+See [Discord Integration](Discord-Integration) for more information.
+
+1. **Enable Discord**
+   - Type 'yes' to enable Discord integration or skip to disable
+   
+2. **Discord Bot Token**
+   - Enter your Discord bot token for server integration
+   
+3. **Discord Channel Setup**
+   - Configure up to 6 different channel IDs for various functions:
+     - Control Panel Channel
+     - Save Channel
+     - Log Channel
+     - Connection List Channel
+     - Status Channel
+     - Control Channel
+
+### 5. Network Configuration
+
+> [!CAUTION]
+> Local IP Address is required for Linux servers.
+
+1. **Network Configuration Choice**
+   - Choose whether to configure network settings or use defaults
+   - Network configuration is especially important for Linux servers
+   
+2. **Game Port**
+   - Set the port for game connections (default: 27016)
+   
+3. **Update Port**
+   - Set the port for update connections (default: 27015)
+   
+4. **UPnP Configuration**
+   - Enable or disable UPnP for automatic port forwarding
+   
+5. **Server Visibility**
+   - Choose whether your server appears in the public server list
+   
+6. **Steam P2P Configuration**
+   - Enable or disable Steam P2P networking
+   
+7. **Local IP Address**
+   - Set the server's local IP address (format: 0.0.0.0, no CIDR notation)
+   - **REQUIRED** for Linux, recommended for Windows
+
+### 6. Admin Account Setup
+
+1. **Create Admin Credentials**
+   - Set up a username and password for administrative access
+   - This secures your server from unauthorized access
+   - You can add additional user accounts later through `/adduser`
+      - There is no real button besides the link on the APIinfo page for this, but it exists. :)
+
+### 7. Finalize Setup
+
+Once you've completed all the steps (or skipped those you don't need), you'll reach the finalization screen. Your configuration has been saved throughout the process.
+
+- Click **Return to Start** if you want to revisit any settings
+- All options can be changed later through the Config tab in the WebUI
+
+## Starting Your Server
+
+After completing the setup wizard:
+
+1. **Access the Dashboard**
+   - You'll be directed to the main dashboard after setup completion
+   - Get familiar with the layout and available options
 
 2. **Launch the Server**
-   - Click the **Start Server** button
+   - Click the **Start Server** button on the dashboard
    - The server will initialize and load your world
-   - You can monitor startup progress in the real-time console output display or event steam console.
+   - Monitor startup progress in the real-time console output display
 
 3. **Verify Server Status**
    - Watch for the "Server started successfully" message in the console
    - The server should now be visible in the Stationeers server browser in-game
 
-### 4. Connect to Your Server
+## Connect to Your Server
 
 1. **From the Same Network**:
    - Launch Stationeers
@@ -95,6 +182,20 @@ If you already have a Stationeers world you want to use:
      - Name the rule (e.g., "Stationeers Server Ports") and click **Finish**.
    - **Note:** Depending on your network setup, you may need to configure port forwarding on your router to allow external connections. Please refer to your router's documentation for instructions.
 
+## 🔐 Authentication & Multi-User Support
+
+The Stationeers Server UI now supports multiple user accounts for better security and team management:
+
+- **Admin Account Creation** during first-time setup
+- **Add Additional Users** through the WebUI on the `/adduser` page
+- **User Management** for updating passwords or removing accounts is also done on the `/adduser` page
+- **Secure Access Control** to protect your server from unauthorized access
+
+To manage users after initial setup:
+1. Navigate to the user management section in the WebUI
+2. Add new users or update existing credentials
+3. Assign appropriate permissions as needed
+
 ## Troubleshooting Common Issues
 
 ### Server Won't Start
@@ -102,7 +203,7 @@ If you already have a Stationeers world you want to use:
 - Check the console output on the UI and the CLI for error messages
 - Verify the save file name matches exactly (including capitalization)
 - Ensure you have sufficient disk space, CPU power, and RAM available
-- Try deleting the UIMod folder andrestarting the control software, enabling a redownload of the UIMod files.
+- Try deleting the UIMod folder and restarting the control software, enabling a redownload of the UIMod files.
 
 ### Can't Connect to Server
 
@@ -125,5 +226,3 @@ After completing your initial setup, consider exploring these additional feature
 
 - [Security Considerations](Security-Considerations)
 - [Docker Guide](Docker-Guide) - For containerized deployment options
-
-
