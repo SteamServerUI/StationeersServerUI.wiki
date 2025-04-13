@@ -29,6 +29,23 @@ Authentication is required for most API endpoints. Use the login endpoint to obt
 }
 ```
 
+## Authentication
+
+> [!IMPORTANT] 
+>If auth is enabled, an access token cookie is required for most API endpoints. Only the login endpoint is public. Use the >login endpoint to obtain an authentication token. If auth is disabled, the Middleware skip the cookie check and the whole API will be public.
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/auth/login` | POST | Authenticate and obtain an access token cookie |
+
+
+### Example Request
+```json
+{
+  "username": "admin",
+  "password": "password"
+}
+
 ## Server Management
 
 Control the game server status with these endpoints.
@@ -37,9 +54,10 @@ Control the game server status with these endpoints.
 |----------|--------|-------------|
 | `/api/v2/server/start` | GET | Start the game server |
 | `/api/v2/server/stop` | GET | Stop the game server |
+| `/api/v2/server/status` | GET | Gets the server status in a structured Json format |
 | `/start` | GET | (Legacy) Start the game server |
 | `/stop` | GET | (Legacy) Stop the game server |
-| `/` | GET | Access the server's HTML interface (requires authentication) |
+| `/` | GET | Access the server's HTML interface |
 
 ## Configuration
 
@@ -47,14 +65,17 @@ Manage server configuration settings through this API.
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/saveconfigasjson` | POST | Update and save server configuration |
+| `/setup` | Access the setup wizard HTML interface |
+| `/saveconfigasjson` | POST form data | (Legacy) Update and save server configuration |
+| `/api/v2/saveconfig` | POST JSON| Update and save server configuration |
 | `none` | none| There is NO endpoint to GET the current config |
+
+> [!IMPORTANT]  
+> _The /saveconfigasjson endpoint only allows config values present on the config page. (Technically it allows any sting value, but just use the /api/v2/saveconfig endpoint please_
 
 ### Configuration Parameters
 
 See [Configuration](Configuration)
-
-_Only the fields from the UI are Supported via API!_
 
 ## Backups
 
