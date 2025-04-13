@@ -45,6 +45,7 @@ Authentication is required for most API endpoints. Use the login endpoint to obt
   "username": "admin",
   "password": "password"
 }
+```
 
 ## Server Management
 
