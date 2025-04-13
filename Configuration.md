@@ -39,7 +39,7 @@ Environment variable names are uppercase with underscores separating words, corr
 
 ### Configuration File (config.json)
 
-The `config.json` file stores all settings in JSON format and is located at `./UIMod/config.json`. Changes to this file will be applied upon server restart.
+The `config.json` file stores all settings in JSON format and is located at `./UIMod/config/config.json`. Changes to this file will be applied upon server restart.
 
 ### Default Values
 
@@ -60,11 +60,11 @@ The following table provides a detailed breakdown of all available configuration
 | saveChannelID | SAVE_CHANNEL_ID | string | Channel ID for save notifications | "" |
 | controlPanelChannelID | CONTROL_PANEL_CHANNEL_ID | string | Channel ID for interactive control panel | "" |
 | DiscordCharBufferSize | DISCORD_CHAR_BUFFER_SIZE | int | Buffer size (characters) for Discord messages | 1000 |
-| blackListFilePath | BLACKLIST_FILE_PATH | string | File path to the banlist | "" |
+| blackListFilePath | BLACKLIST_FILE_PATH | string | File path to the banlist | "./Blacklist.txt" |
 | isDiscordEnabled | IS_DISCORD_ENABLED | bool | Enables/disables Discord integration | false |
 | errorChannelID | ERROR_CHANNEL_ID | string | Channel ID for error logs | "" |
 | **Backup Configuration** ||||
-| backupKeepLastN | BACKUP_KEEP_LAST_N | int | Number of last backups to retain | 0 |
+| backupKeepLastN | BACKUP_KEEP_LAST_N | int | Number of last backups to retain | 2000 |
 | isCleanupEnabled | IS_CLEANUP_ENABLED | bool | Enables cleanup of backups | false |
 | backupKeepDailyFor | BACKUP_KEEP_DAILY_FOR | int | Hours to keep daily backups | 24 |
 | backupKeepWeeklyFor | BACKUP_KEEP_WEEKLY_FOR | int | Hours to keep weekly backups | 168 |
@@ -73,33 +73,37 @@ The following table provides a detailed breakdown of all available configuration
 | backupWaitTime | BACKUP_WAIT_TIME | int | Seconds to wait before copying backups to Safebackups | 30 |
 | **Game Settings** ||||
 | gameBranch | GAME_BRANCH | string | Game branch to run (e.g., "public" or "beta") | "public" |
-| ServerName | SERVER_NAME | string | Name displayed in server list | "" |
+| ServerName | SERVER_NAME | string | Name displayed in server list | "Stationeers Server UI" |
 | SaveInfo | SAVE_INFO | string | Save folder name, optionally with world type | "Moon Moon" |
-| ServerMaxPlayers | SERVER_MAX_PLAYERS | string | Maximum number of players allowed | "" |
+| ServerMaxPlayers | SERVER_MAX_PLAYERS | string | Maximum number of players allowed | "6" |
 | ServerPassword | SERVER_PASSWORD | string | Password for server access | "" |
 | ServerAuthSecret | SERVER_AUTH_SECRET | string | Secret key for server authentication | "" |
 | AdminPassword | ADMIN_PASSWORD | string | Admin password | "" |
-| GamePort | GAME_PORT | string | Port for gameplay traffic | "" |
-| UpdatePort | UPDATE_PORT | string | Port for server updates | "" |
+| GamePort | GAME_PORT | string | Port for gameplay traffic | "27016" |
+| UpdatePort | UPDATE_PORT | string | Port for server updates | "27015" |
 | UPNPEnabled | UPNP_ENABLED | bool | Enables UPNP for automatic port forwarding | false |
-| AutoSave | AUTO_SAVE | bool | Enables automatic saving | false |
-| SaveInterval | SAVE_INTERVAL | string | Interval between autosaves in seconds | "" |
-| AutoPauseServer | AUTO_PAUSE_SERVER | bool | Pauses server when no players are connected | false |
+| AutoSave | AUTO_SAVE | bool | Enables automatic saving | true |
+| SaveInterval | SAVE_INTERVAL | string | Interval between autosaves in seconds | "300" |
+| AutoPauseServer | AUTO_PAUSE_SERVER | bool | Pauses server when no players are connected | true |
 | LocalIpAddress | LOCAL_IP_ADDRESS | string | IP address to bind server to (required on Linux) | "" |
-| StartLocalHost | START_LOCAL_HOST | bool | Restricts server to local network | false |
-| ServerVisible | SERVER_VISIBLE | bool | Makes server visible in public listings | false |
-| UseSteamP2P | USE_STEAM_P2P | bool | Enables Steam Peer-to-Peer networking | false |
+| StartLocalHost | START_LOCAL_HOST | bool | Restricts server to local network | true |
+| ServerVisible | SERVER_VISIBLE | bool | Makes server visible in public listings | true |
+| UseSteamP2P | USE_STEAM_P2P | bool | Enables Steam Peer-to-Peer networking | true |
 | **Server UI Settings** ||||
 | ExePath | EXE_PATH | string | Path to server executable | (platform-dependent) |
 | AdditionalParams | ADDITIONAL_PARAMS | string | Extra command-line parameters | "" |
-| Username | SSUI_USERNAME | string | Username for UI authentication | "admin" |
-| Password | SSUI_PASSWORD | string | Password for UI authentication | "password" |
+| users | SSUI_USERS | map[string]string | Map of usernames to hashed passwords | {} |
+| authEnabled | SSUI_AUTH_ENABLED | bool | Enables authentication for UI access | false |
 | JwtKey | SSUI_JWT_KEY | string | JWT key for authentication | (auto-generated) |
 | AuthTokenLifetime | SSUI_AUTH_TOKEN_LIFETIME | int | Lifetime of auth token in minutes | 1440 |
 | Debug | DEBUG | bool | Enables debug mode | false |
 | CreateSSUILogFile | CREATE_SSUI_LOGFILE | bool | Enables log file writing | false |
 | LogLevel | LOG_LEVEL | int | Sets the log level | 20 |
-| IsUpdateEnabled | IS_UPDATE_ENABLED | bool | Enables Auto Updater | false |
+| subsystemFilters | SUBSYSTEM_FILTERS | []string | Filters for specific subsystem logs | [] |
+| **Update Settings** ||||
+| isUpdateEnabled | IS_UPDATE_ENABLED | bool | Enables Auto Updater | true |
+| allowPrereleaseUpdates | ALLOW_PRERELEASE_UPDATES | bool | Allows installation of prerelease updates | false |
+| allowMajorUpdates | ALLOW_MAJOR_UPDATES | bool | Allows installation of major version updates | false |
 
 ### Field Details
 
@@ -111,14 +115,22 @@ The following table provides a detailed breakdown of all available configuration
   - 30: Warn
   - 40: Error
 
-- **CreateSSUILogFile:** When enabled, logs UI operations to `./UIMod/ssui.log`. Default: false.
+- **CreateSSUILogFile:** When enabled, logs operations to `./UIMod/logs/`. Default: false.
 
-**Note:** Gameserver logs are only saved to a file on Linux systems, where `debug.log` is written by the gameserver.
+- **SubsystemFilters:** Array of subsystem names to filter logs, allowing you to focus on specific parts of the application.
+
+**Note:** Gameserver logs are only saved to a file on Linux systems, where `debug.log` is written by the gameserver and are not included in the SSUI log files.
+#### Authentication Configuration
+
+- **Users:** Map of usernames to hashed passwords for UI authentication.
+- **AuthEnabled:** When true, requires authentication to access the UI.
+- **JwtKey:** Secret key used for JWT token generation.
+- **AuthTokenLifetime:** Duration in minutes that authentication tokens remain valid.
 
 #### Backup Configuration
 
-- **BackupKeepLastN:** Specifies the number of most recent backups to keep.
-- **IsCleanupEnabled:** When true, enables automatic cleanup of the Backups and Safebackups folders.
+- **BackupKeepLastN:** Specifies the number of most recent backups to keep (default: 2000).
+- **IsCleanupEnabled:** When true, enables automatic cleanup of the Backups and Safebackups folders. Default: false.
 - **BackupKeepDailyFor:** Retention period in hours for daily backups.
 - **BackupKeepWeeklyFor:** Retention period in hours for weekly backups.
 - **BackupKeepMonthlyFor:** Retention period in hours for monthly backups.
@@ -127,7 +139,9 @@ The following table provides a detailed breakdown of all available configuration
 
 #### Update Configuration
 
-- **IsUpdateEnabled:** When true, automatically checks for and downloads new executable updates from GitHub. Default: false.
+- **IsUpdateEnabled:** When true, automatically checks for and downloads new executable updates from GitHub. Default: true.
+- **AllowPrereleaseUpdates:** When true, includes prerelease versions in update checks. Default: false.
+- **AllowMajorUpdates:** When true, allows installation of major version updates that might include breaking changes. Default: false.
 
 ### Save Info Format
 
@@ -156,7 +170,7 @@ When this parameter is processed, the system automatically sets:
   "blackListFilePath": "./Blacklist.txt",
   "isDiscordEnabled": false,
   "errorChannelID": "",
-  "backupKeepLastN": 5,
+  "backupKeepLastN": 2000,
   "isCleanupEnabled": true,
   "backupKeepDailyFor": 24,
   "backupKeepWeeklyFor": 168,
@@ -171,7 +185,7 @@ When this parameter is processed, the system automatically sets:
   "ServerAuthSecret": "",
   "AdminPassword": "",
   "GamePort": "27016",
-  "UpdatePort": "27017",
+  "UpdatePort": "27015",
   "UPNPEnabled": false,
   "AutoSave": true,
   "SaveInterval": "300",
@@ -182,14 +196,17 @@ When this parameter is processed, the system automatically sets:
   "UseSteamP2P": true,
   "ExePath": "",
   "AdditionalParams": "",
-  "Username": "admin",
-  "Password": "password",
+  "users": null,
+  "authEnabled": false,
   "JwtKey": "",
   "AuthTokenLifetime": 1440,
   "Debug": false,
   "CreateSSUILogFile": true,
   "LogLevel": 20,
-  "IsUpdateEnabled": false
+  "subsystemFilters": [],
+  "isUpdateEnabled": true,
+  "allowPrereleaseUpdates": false,
+  "allowMajorUpdates": false
 }
 ```
 
@@ -208,27 +225,33 @@ export SERVER_MAX_PLAYERS="10"
 export SERVER_PASSWORD="mysecretpassword"
 
 # Backup Configuration
-export BACKUP_KEEP_LAST_N=10
+export BACKUP_KEEP_LAST_N=500
 export IS_CLEANUP_ENABLED=true
 
 # UI Authentication
-export SSUI_USERNAME="admin"
-export SSUI_PASSWORD="secureadminpassword"
+export SSUI_AUTH_ENABLED=true
+export SSUI_USERS="admin:hashedpassword123,moderator:hashedpassword456"
+export SSUI_JWT_KEY="your-secure-jwt-key"
+
+# Update Settings
+export IS_UPDATE_ENABLED=true
+export ALLOW_PRERELEASE_UPDATES=false
 
 # Logging
 export LOG_LEVEL=10
 export CREATE_SSUI_LOGFILE=true
+export SUBSYSTEM_FILTERS="gameserver,backup,discord"
 ```
 
 ## Configuration Hierarchy Process
 
 When the server starts, it follows this process to determine the final configuration:
 
-1. First, attempt to load `config.json` from the default location (`./UIMod/config.json`)
+1. First, attempt to load `config.json` from the default location (`./UIMod/config/config.json`)
 2. For each configuration option:
-   - Check if an environment variable exists for that option
-   - If it exists, use that value regardless of what's in the JSON file
-   - If no environment variable exists, use the value from the JSON file
+   - Check if a json key exists for that option
+   - If it exists, use that value regardless of what's in env vars file
+   - If no config.json entry exists, use the value from the env var
    - If neither exists, use the default value
 
 This hierarchy allows for flexible configuration management, especially in containerized environments where environment variables are commonly used for configuration.
@@ -361,4 +384,3 @@ You can also customize your gameserver even further by adding parameters in the 
 - `ConsoleBufferSize`
 - `LegacyCpu`
 </details>
-
