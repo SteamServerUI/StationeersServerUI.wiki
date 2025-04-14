@@ -2,8 +2,8 @@
 - **[JacksonTheMaster](https://github.com/JacksonTheMaster):** Developed with ❤️ and 💧 by J. Langisch.
 
 ## Community Contributors
-_- **[Sebastian - The Novice](https://github.com/TheNoviceProspect):** Additional code, linux & docker implementation crafted with ✨ and 🛠️ by Sebastian. _
-_Departed again. Thx for your commits, Sebastian._
+- [Sebastian - The Novice](https://github.com/TheNoviceProspect): _Departed again. Thx for your commits, Sebastian._ Additional code, linux & docker implementation crafted with ✨ and 🛠️ by Sebastian.
+
 
 ## Technologies
 
