@@ -187,8 +187,8 @@ After completing the setup wizard:
 The Stationeers Server UI now supports multiple user accounts for better security and team management:
 
 - **Admin Account Creation** during first-time setup
-- **Add Additional Users** through the WebUI on the `/adduser` page
-- **User Management** for updating passwords or removing accounts is also done on the `/adduser` page
+- **Add Additional Users** through the WebUI on the `/changeuser` page
+- **User Management** for updating passwords or removing accounts is also done on the `/changeuser` page
 - **Secure Access Control** to protect your server from unauthorized access
 
 To manage users after initial setup:
