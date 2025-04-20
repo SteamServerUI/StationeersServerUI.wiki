@@ -48,9 +48,17 @@ If a configuration value is not specified in either environment variables or the
 ## Configuration Reference
 
 The following table provides a detailed breakdown of all available configuration options:
+
+
+| Field Name | Environment Variable | Type | Description | Default Value |
+|------------|---------------------|------|-------------|---------------|
+| **Example** ||||
+| gameBranch | GAME_BRANCH | string | Game branch to run (e.g., "public" or "beta") | "public" |
+| ServerName | SERVER_NAME | string | Name displayed in server list | "Stationeers Server UI" |
+| SaveInfo | SAVE_INFO | string | Save folder name, optionally with world type | "Moon Moon" |
+
 <details>
 <summary>Click to view the full table</summary>
-
 | Field Name | Environment Variable | Type | Description | Default Value |
 |------------|---------------------|------|-------------|---------------|
 | **Discord Integration** ||||
