@@ -48,17 +48,16 @@ If a configuration value is not specified in either environment variables or the
 ## Configuration Reference
 
 The following table provides a detailed breakdown of all available configuration options:
-
-
 | Field Name | Environment Variable | Type | Description | Default Value |
 |------------|---------------------|------|-------------|---------------|
-| **Example** ||||
-| gameBranch | GAME_BRANCH | string | Game branch to run (e.g., "public" or "beta") | "public" |
-| ServerName | SERVER_NAME | string | Name displayed in server list | "Stationeers Server UI" |
-| SaveInfo | SAVE_INFO | string | Save folder name, optionally with world type | "Moon Moon" |
+| **Example Values** ||||
+| discordToken | DISCORD_TOKEN | string | Bot token for Discord integration | "" |
+| controlChannelID | CONTROL_CHANNEL_ID | string | Discord channel ID for control commands | "" |
+| statusChannelID | STATUS_CHANNEL_ID | string | Channel ID for server status updates | "" |
 
 <details>
 <summary>Click to view the full table</summary>
+
 | Field Name | Environment Variable | Type | Description | Default Value |
 |------------|---------------------|------|-------------|---------------|
 | **Discord Integration** ||||
@@ -205,6 +204,9 @@ When this parameter is processed, the system automatically sets:
 
 ### Example JSON Configuration
 
+<details>
+<summary>Click to view the full example</summary>
+
 ```json
 {
   "discordToken": "",
@@ -290,6 +292,10 @@ export LOG_LEVEL=10
 export CREATE_SSUI_LOGFILE=true
 export SUBSYSTEM_FILTERS="gameserver,backup,discord"
 ```
+
+
+</details>
+
 
 ## Configuration Hierarchy Process
 
