@@ -137,6 +137,17 @@ The following table provides a detailed breakdown of all available configuration
 - **BackupCleanupInterval:** Hours between backup cleanup operations.
 - **BackupWaitTime:** Seconds to wait before copying backup groups to the Safebackups folder.
 
+Retention Policy Example:
+KeepLastN: 2 (always keep the 2 most recent backup groups).
+
+KeepDailyFor: 7 days (keep one backup per day for the last 7 days).
+
+KeepWeeklyFor: 4 weeks (keep one backup per week for the last 4 weeks).
+
+KeepMonthlyFor: 3 months (keep one backup per month for the last 3 months).
+
+
+
 #### Update Configuration
 
 - **IsUpdateEnabled:** When true, automatically checks for and downloads new executable updates from GitHub. Default: true.
