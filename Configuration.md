@@ -48,6 +48,8 @@ If a configuration value is not specified in either environment variables or the
 ## Configuration Reference
 
 The following table provides a detailed breakdown of all available configuration options:
+<details>
+<summary>Click to view the full table</summary>
 
 | Field Name | Environment Variable | Type | Description | Default Value |
 |------------|---------------------|------|-------------|---------------|
@@ -104,6 +106,7 @@ The following table provides a detailed breakdown of all available configuration
 | isUpdateEnabled | IS_UPDATE_ENABLED | bool | Enables Auto Updater | true |
 | allowPrereleaseUpdates | ALLOW_PRERELEASE_UPDATES | bool | Allows installation of prerelease updates | false |
 | allowMajorUpdates | ALLOW_MAJOR_UPDATES | bool | Allows installation of major version updates | false |
+</details>
 
 ### Field Details
 
@@ -137,14 +140,40 @@ The following table provides a detailed breakdown of all available configuration
 - **BackupCleanupInterval:** Hours between backup cleanup operations.
 - **BackupWaitTime:** Seconds to wait before copying backup groups to the Safebackups folder.
 
-Retention Policy Example:
-KeepLastN: 2 (always keep the 2 most recent backup groups).
+#### Retention Policy Example:
 
-KeepDailyFor: 7 days (keep one backup per day for the last 7 days).
+The backup system, as of April 20, 2025, deletes files in the safe backup directory based on a retention policy that keeps the two most recent backup groups, one backup per day for 7 days, one per week for 4 weeks, and one per month for 3 months. Files not meeting these criteria are removed to save disk space. The example below shows which backup groups are kept or deleted during a cleanup run on April 20, 2025, at 12:00 PM UTC.
 
-KeepWeeklyFor: 4 weeks (keep one backup per week for the last 4 weeks).
+<details>
+<summary>Click to view the the example</summary>
 
-KeepMonthlyFor: 3 months (keep one backup per month for the last 3 months).
+**Retention Policy**:
+- `KeepLastN`: 2 (keep the 2 most recent backup groups)
+- `KeepDailyFor`: 7 days (keep one backup per day for 7 days)
+- `KeepWeeklyFor`: 4 weeks (keep one backup per week for 4 weeks)
+- `KeepMonthlyFor`: 3 months (keep one backup per month for 3 months)
+
+| Backup Index | ModTime            | Reason for Keeping/Deletion                     | Files Affected                                                                 |
+|--------------|--------------------|------------------------------------------------|--------------------------------------------------------------------------------|
+| 1000         | Apr 20, 2025 10:00 | Kept: Most recent backup (KeepLastN)           | `world(1000).bin`, `world(1000).xml`, `world_meta(1000).xml`                   |
+| 999          | Apr 20, 2025 02:00 | Kept: Second most recent backup (KeepLastN)    | `world(999).bin`, `world(999).xml`, `world_meta(999).xml`                      |
+| 998          | Apr 19, 2025 10:00 | Kept: Daily backup for Apr 19                  | `world(998).bin`, `world(998).xml`, `world_meta(998).xml`                      |
+| 997          | Apr 18, 2025 10:00 | Kept: Daily backup for Apr 18                  | `world(997).bin`, `world(997).xml`, `world_meta(997).xml`                      |
+| 996          | Apr 17, 2025 10:00 | Kept: Daily backup for Apr 17                  | `world(996).bin`, `world(996).xml`, `world_meta(996).xml`                      |
+| 995          | Apr 16, 2025 10:00 | Kept: Daily backup for Apr 16                  | `world(995).bin`, `world(995).xml`, `world_meta(995).xml`                      |
+| 994          | Apr 15, 2025 10:00 | Kept: Daily backup for Apr 15                  | `world(994).bin`, `world(994).xml`, `world_meta(994).xml`                      |
+| 993          | Apr 14, 2025 10:00 | Kept: Daily backup for Apr 14                  | `world(993).bin`, `world(993).xml`, `world_meta(993).xml`                      |
+| 992          | Apr 13, 2025 10:00 | Kept: Daily backup for Apr 13, Weekly for week 15 | `world(992).bin`, `world(992).xml`, `world_meta(992).xml`                   |
+| 991          | Apr 6, 2025 10:00  | Kept: Weekly backup for week 14                | `world(991).bin`, `world(991).xml`, `world_meta(991).xml`                      |
+| 990          | Mar 30, 2025 10:00 | Kept: Weekly backup for week 13                | `world(990).bin`, `world(990).xml`, `world_meta(990).xml`                      |
+| 989          | Mar 23, 2025 10:00 | Kept: Weekly backup for week 12, Monthly for March | `world(989).bin`, `world(989).xml`, `world_meta(989).xml`                  |
+| 988          | Mar 16, 2025 10:00 | Deleted: Outside weekly period, March monthly already kept | `world(988).bin`, `world(988).xml`, `world_meta(988).xml`           |
+| 987          | Mar 1, 2025 10:00  | Deleted: Outside weekly period, March monthly already kept | `world(987).bin`, `world(987).xml`, `world_meta(987).xml`           |
+| 986          | Feb 1, 2025 10:00  | Kept: Monthly backup for February              | `world(986).bin`, `world(986).xml`, `world_meta(986).xml`                      |
+| 985          | Jan 1, 2025 10:00  | Deleted: Outside monthly period (too old)      | `world(985).bin`, `world(985).xml`, `world_meta(985).xml`                      |
+| 984          | Dec 1, 2024 10:00  | Deleted: Outside monthly period (too old)      | `world(984).bin`, `world(984).xml`, `world_meta(984).xml`                      |
+
+</details>
 
 
 
