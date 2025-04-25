@@ -88,13 +88,18 @@ To build the Docker image locally:
        restart: unless-stopped
    ```
 
-2. **Run Docker Compose**
+2. **Build the Docker Image**
+   ```sh
+   docker compose build
+   ```
+
+3. **Run Docker Compose**
 
    ```sh
    docker compose up -d
    ```
 
-3. **Check Logs (Optional)**
+4. **Check Logs (Optional)**
 
    ```sh
    docker compose logs -f
