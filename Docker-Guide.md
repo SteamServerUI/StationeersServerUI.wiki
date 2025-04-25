@@ -34,7 +34,7 @@ To build the Docker image locally:
 3. **Run the Image**
 
    ```sh
-   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016 -v ./config:/app/config -v ./saves:/app/saves stationeers-server-ui:latest
+   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016 -v ./UIMod/config:/app/UIMod/config -v ./saves:/app/saves stationeers-server-ui:latest
    ```
 
    - Check if the container is running:
@@ -76,10 +76,13 @@ To build the Docker image locally:
              memory: 4G
        ports:
          - "8443:8443"
-         - "27016:27016"
+         - "27015:27015/tcp"
+         - "27015:27015/udp"
+         - "27016:27016/tcp"
+         - "27016:27016/udp"
        volumes:
-         - ./saves:/app/saves
-         - ./config:/app/config
+         - ./saves:/app/saves:rw
+         - ./UIMod/config:/app/UIMod/config:rw
        environment:
          - STEAMCMD_DIR=/app/steamcmd
        restart: unless-stopped
