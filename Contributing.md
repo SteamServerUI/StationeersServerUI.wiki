@@ -1,3 +1,6 @@
+> [!CAUTION]
+> Section 2 of the License clearly states that forks are allowed only for non-commercial use and primarily for contributing back to the main repository via Pull Requests or Issues (Section 2.3). If your fork shows no activity or is not indicating an intent to contribute, the Licensor reserves the right to file a DCMA removal request and further action if applicable.
+
 Thanks for your interest in contributing! StationeersServerUI is a passion project that’s grown from a niche tool into something with big potential. Whether you’re a coder, designer, or just have ideas, there’s a place for you.
 
 ## Project Background & Current Status
@@ -8,34 +11,12 @@ The project is at a juncture - with proper collaborative development, it could e
 
 If you're interested in joining a project with real-world utility, visible impact, and exciting technical challenges, this is an excellent opportunity to make a difference. Even a few hours of your time could significantly move this project forward.
 
-### 🔴 UI Development Help Needed! 🔴
-
-**I urgently need UI/UX developers!** The current interface _works_ but is cobbled together with my minimal JavaScript and HTML skills plus some AI-generated CSS. While it looks _actually_ decent, the functionality and user experience could be vastly improved by someone with proper frontend development expertise.
-
-If you have experience with:
-- Modern JavaScript frameworks (React, Vue, etc.)
-- Responsive design
-- User experience design
-- Frontend optimization
-- API Based Frontends
-
-Please consider contributing! The project would benefit enormously from a thoughtful UI redesign that maintains the retro aesthetic while improving usability and performance.
-
-## Future Vision: RetroCmd
-
-<div style="text-align: center;">
-  <img src="https://github.com/user-attachments/assets/bfbb47c4-9cb2-4cff-a18f-81962f9e9ca9" width="300" height="auto" alt="RetroCmd">
-
-  What’s next? Picture this: a sleek, retro-styled tool that manages *any* SteamCMD-based game server—not just Stationeers. Think real-time control, Discord integration, and a setup so smooth it doesn’t make you want to pull your hair out. I`m calling it **RetroCmd** (working title!), and it’s on the horizon—maybe a year out while life stuff settles. Want to help shape it? Jump in now—StationeersServerUI is the foundation, and RetroCmd will build on it. Ideas, code, or feedback welcome!
-</div>
-
-Let’s make server management suck less, together!
-
 ## Official Repository
 
-This project's home is at https://github.com/JacksonTheMaster/StationeersServerUI.
+This project's home is at https://github.com/SteamServerUI/StationeersServerUI.
 
 While forks are welcome for testing, please contribute back to the main repository.
+
 
 ## Branching Strategy
 
@@ -63,7 +44,7 @@ The script updates `src/config/config.go`, builds the executable, and cleans up 
    - Provide detailed information to help reproduce the issue
 
 2. **Submit Pull Requests**
-   - Fork the repository
+   - Fork the repository only if it is **really** necesary.
    - Create a new branch from `nightly` for your changes
    - Make your changes and test them thoroughly
    - Submit a pull request with a clear description of your changes
@@ -77,13 +58,6 @@ The script updates `src/config/config.go`, builds the executable, and cleans up 
    - Test new features and report any issues
    - Verify bug fixes work as expected
    - Test on different platforms and configurations
-
-## Development Environment Setup
-
-1. Install Go 1.22.1 or later
-2. Clone the repository
-3. Run `go mod download` to install dependencies
-4. Use `go run build.go` to build the application
 
 ## Code Style Guidelines
 
