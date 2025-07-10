@@ -22,7 +22,7 @@ Setting up Stationeers Dedicated Server Control is designed to be straightforwar
 
 For Linux users, the installation process is similar:
 
-_(use some base image of your choise, Ubuntu and Debian have been tested)_
+_(use some base image of your choise, Ubuntu and Debian have been tested, Ubuntu is recommeded)_
 
 0. **Install Dependencies**
 
@@ -30,26 +30,13 @@ _(use some base image of your choise, Ubuntu and Debian have been tested)_
    sudo apt-get update && sudo apt-get install -y lib32gcc-s1
    ```
 
+`sudo apt-get update && sudo apt-get install -y lib32gcc-s1`
+`# Download and make executable (replace X.X.X with version number)`
+`wget https://github.com/jacksonthemaster/StationeersServerUI/releases/download/vX.X.X/StationeersServerControlX.X.X_release`
+`chmod +x StationeersServerControlX.X.X_release`
+`./StationeersServerControlX.X.X_release`
 
-1. **Clone the Repository**
-
-   ```sh
-   git clone https://github.com/jacksonthemaster/StationeersServerUI.git
-   cd StationeersServerUI
-   ```
-**1.1 **Or just download the latest release with wget****
-
-2. **Chmod the Executable**
-_**Your version might differ**_
-   ```sh
-   chmod +x StationeersServerControl1.2.3_release
-   ```
-
-3. **Run the Server**
-_**Your version might differ**_
-   ```sh
-   ./StationeersServerControl1.2.3_release
-   ```
+# Access the WebUI at https://[your-server-ip]:8443
 
 4. **VERY OPTIONAL If you run into weird issues, try this:**
 _**Check and Install all sorts of possible dependencies I found while experimenting**_
