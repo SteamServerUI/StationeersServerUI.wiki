@@ -31,7 +31,7 @@ _(use some base image of your choise, Ubuntu and Debian have been tested, Ubuntu
    ```
 
 `sudo apt-get update && sudo apt-get install -y lib32gcc-s1`
-`# Download and make executable (replace X.X.X with version number)`
+# Download and make executable (replace X.X.X with version number)
 `wget https://github.com/jacksonthemaster/StationeersServerUI/releases/download/vX.X.X/StationeersServerControlX.X.X_release`
 `chmod +x StationeersServerControlX.X.X_release`
 `./StationeersServerControlX.X.X_release`
