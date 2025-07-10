@@ -6,20 +6,10 @@ Securing your installation is crucial, especially if you plan to make it accessi
 
 Choose one of these methods to set secure credentials:
 
-1. **Default Fallback (Not Recommended)**
-   - The default Credentials are `admin:password`
-   - JWT key: Automatically rotated at each startup if not provided
+1. JWT key: Automatically rotated at each startup if not provided
 
 2. **JSON**
-   In the UIMod folder, edit `config.json` to add users manually.
-
-3. **Environment Variables**
-   - Use the following Environment Variables:
-   - `SSUI_USERNAME`, `SSUI_PASSWORD`, `SSUI_JWT_KEY`, `SSUI_AUTH_TOKEN_LIFETIME`
-
-4. **Mixing**
-   - If you want to provide your username from json or use the fallback default (admin) while specifying a password in an ENV Var, sure, no problem. 
-   - The hirachy is Json -> ENV -> fallback to admin:password.
+   In the UIMod folder, edit `config.json` to add users manually or use /adduser
 
 ### Network Security
 
