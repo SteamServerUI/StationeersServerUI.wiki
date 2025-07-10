@@ -33,11 +33,6 @@ docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016/tcp \
   stationeers-server-ui:latest
 ```
 
-## 🔑 Default Login
-
-- **Username:** `admin`
-- **Password:** `password`
-
 ## ⚙️ Minimal Configuration
 
 1. Click the **Config** button in the WebUI
