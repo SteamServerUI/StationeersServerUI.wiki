@@ -11,15 +11,7 @@ Choose one of these methods to set secure credentials:
    - JWT key: Automatically rotated at each startup if not provided
 
 2. **JSON**
-   In the UIMod folder, edit `config.json` to add:
-   ```json
-   {
-   "Username": "your_secure_username",
-   "Password": "your_strong_password",
-   "JwtKey": "your_random_jwt_key",
-   "AuthTokenLifetime": 1440
-   }
-   ```
+   In the UIMod folder, edit `config.json` to add users manually.
 
 3. **Environment Variables**
    - Use the following Environment Variables:
