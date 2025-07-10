@@ -1,5 +1,9 @@
 # Installation
 
+## Overall installation
+The install is supposed to be as easy as possible. No matter which plattform (Linux/Windows), you can just download the latest executable from the releases and run it. It will create all necessary files and folders for you.
+
+
 ## Windows Installation
 
 Setting up Stationeers Dedicated Server Control is designed to be straightforward. Follow these instructions to get your server up and running quickly.
@@ -31,7 +35,7 @@ _(use some base image of your choise, Ubuntu and Debian have been tested, Ubuntu
    ```
 
 `sudo apt-get update && sudo apt-get install -y lib32gcc-s1`
-# Download and make executable (replace X.X.X with version number)
+`Download and make executable (replace X.X.X with version number)`
 `wget https://github.com/jacksonthemaster/StationeersServerUI/releases/download/vX.X.X/StationeersServerControlX.X.X_release`
 `chmod +x StationeersServerControlX.X.X_release`
 `./StationeersServerControlX.X.X_release`
