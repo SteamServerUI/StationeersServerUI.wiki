@@ -10,6 +10,8 @@
 ![Last Commit](https://img.shields.io/github/last-commit/jacksonthemaster/StationeersServerUI?logo=git&logoColor=white)
 ![Stationeers](https://img.shields.io/badge/Game-Stationeers-orange?logo=steam&logoColor=white)
 
+> [!IMPORTANT]  
+> This Wiki is currently stuck between v4 and v5. If something does not make sense at all, it was likely changed. Feel free to ask away on the [SSUI Discord](https://discord.gg/xMPg7A2aDs)
 
 ## Introduction
 
