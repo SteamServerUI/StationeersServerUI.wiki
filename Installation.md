@@ -33,20 +33,29 @@ _(use some base image of your choise, Ubuntu and Debian have been tested, Ubuntu
    ```sh
    sudo apt-get update && sudo apt-get install -y lib32gcc-s1
    ```
+1. **Download and make executable** (replace X.X.X with version number)
 
-`sudo apt-get update && sudo apt-get install -y lib32gcc-s1`
+```sh
+wget https://github.com/jacksonthemaster/StationeersServerUI/releases/download/vX.X.X/StationeersServerControlX.X.X_release
+chmod +x StationeersServerControlX.X.X_release
+```
+2: **Execute**
 
-`Download and make executable (replace X.X.X with version number)`
+```sh
+./StationeersServerControlX.X.X_release
+```
 
-`wget https://github.com/jacksonthemaster/StationeersServerUI/releases/download/vX.X.X/StationeersServerControlX.X.X_release`
+3: **Access the WebUI** at https://[your-server-ip]:8443
 
-`chmod +x StationeersServerControlX.X.X_release`
+4: To run SSUI on Startup, you can use a cronjob.
+Example:
+```sh
+echo "@reboot $(whoami) $(pwd)/StationeersServerControl* >/dev/null 2>&1" | crontab -
+```
+This runs SSUI as the user you are currently logged in as at every server startup and suppresses the logs. Edit to your liking.
 
-`./StationeersServerControlX.X.X_release`
 
-# Access the WebUI at https://[your-server-ip]:8443
-
-4. **VERY OPTIONAL If you run into weird issues, try this:**
+5. **VERY OPTIONAL If you run into weird issues, try this:**
 _**Check and Install all sorts of possible dependencies I found while experimenting**_
    ```sh
    sudo dpkg --add-architecture i386; sudo apt update; sudo apt install bsdmainutils bzip2 jq lib32gcc-s1 lib32stdc++6 libsdl2-2.0-0:i386 libxml2-utils netcat pigz steamcmd unzip
