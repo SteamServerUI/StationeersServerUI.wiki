@@ -1,5 +1,7 @@
 This guide covers how to run StationeersServerUI using Docker and Docker Compose.
 
+OUTDATED; USE https://hub.docker.com/u/steamserverui
+
 ## Resource Considerations
 
 Before proceeding with Docker, consider the resource implications:
