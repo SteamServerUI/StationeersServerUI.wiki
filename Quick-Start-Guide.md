@@ -2,9 +2,7 @@ This guide provides the quickest way to get your Stationeers server up and runni
 
 ## 🚀 TL;DR FOR THE IMPATIENT
 (like me)
-Download executable from [GitHub](https://github.com/JacksonTheMaster/StationeersServerUI/releases), run it, login with `admin/password` at `https://[your-ip]:8443`, hit Start. Functioning Stationeers Moon Server on Localhost. But seriously, read a bit.. :)
-
-Or check out the [Live Preview](https://jacksonthemaster.github.io/StationeersServerUI/) without installing or running anything!
+Download executable from [GitHub](https://github.com/JacksonTheMaster/StationeersServerUI/releases), run it, follow the om-screen instructions. You will be redriected to  `https://[your-ip]:8443/setup` for a initial setup, but might as well skip it entirely to use the defaults. Then hit Start. Functioning Stationeers Server on Localhost. But seriously, read a bit.. :)
 
 ## 📋 Quick Installation
 
@@ -56,38 +54,15 @@ docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016/tcp \
 3. Watch the console for startup progress
 4. Connect via the Stationeers game client when ready
 
-## 🔐 Security Quick Fix (Recommended)
-
-Change the default credentials using one of these methods:
-
-### Option 1: Environment Variables (Recommended)
-```bash
-# Windows
-set SSUI_USERNAME=your_username
-set SSUI_PASSWORD=your_strong_password
-
-# Linux
-export SSUI_USERNAME=your_username
-export SSUI_PASSWORD=your_strong_password
-```
-
-### Option 2: Edit config.json
-```json
-{
-  "Username": "your_username",
-  "Password": "your_strong_password"
-}
-```
-
 ## 🔌 Network Setup for External Players
 
 1. Forward these ports on your router:
    - TCP `27016`: Game port
-   - TCP `27017`: Update port
+   - TCP `27015`: Update port
    - TCP `8443`: WebUI (optional, only if remote admin needed)
 
 2. Configure Windows Firewall:
-   - Add inbound rules for ports `27016`, `27017`, and `8443`
+   - Add inbound rules for ports `27016`, `27015`, and `8443`
 
 ## 🚀 Advanced Features (Optional)
 
