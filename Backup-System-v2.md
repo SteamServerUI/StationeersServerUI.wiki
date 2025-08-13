@@ -26,6 +26,10 @@ The system handles two types of backup directories:
 - **Backup Directory**: Where the game saves backups initially.
 - **Safe Backup Directory**: Where copies are stored with retention policies applied.
 
+## New Stationeers Terrain System:
+
+The Backup manager supports the new .save system since SSUI v5.5.X. It follows the same principles with backup groups generally, so all documentation for the save file trio here applies to .save files aswell
+
 ## Core Components
 
 ### BackupManager
