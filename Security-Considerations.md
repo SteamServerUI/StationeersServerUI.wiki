@@ -9,14 +9,14 @@ Choose one of these methods to set secure credentials:
 1. JWT key: Automatically rotated at each startup if not provided
 
 2. **JSON**
-   In the UIMod folder, edit `config.json` to add users manually or use /adduser
+   In the UIMod folder, edit `config.json` to add users manually (requires hashed creds as a json map) or use /adduser (or /changeuser in never versions)
 
 ### Network Security
 
 1. **Firewall Configuration**
    - Only open the necessary ports (27015, 27016 for the game server)
-   - Keep the web UI port (8443) restricted to Best Practices
-   - Use Windows Firewall or iptables (Linux) to restrict access
+   - Keep the web UI port (8443) restricted to best practices
+   - Consider using Windows Firewall or iptables (Linux) to restrict access
 
 2. **Reverse Proxy Setup**
    - If you need remote access to the web UI, set up a reverse proxy with:
