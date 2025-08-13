@@ -8,7 +8,7 @@ Before installing Stationeers Dedicated Server Control, ensure your system meets
   - Windows OS
   - Ubuntu 22.04 or higher
   - Debian TRIXIE (13) or higher (very new, do NOT use Debain 12)
-  - **_users** reported fedora to work to_
+  - _**users** reported fedora to work too_
   - _Probably, maybe, Mac OS, but I have no way nor will to test this._
  
 - **Installation Location**:
