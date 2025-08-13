@@ -20,15 +20,15 @@ Setting up Stationeers Dedicated Server Control is designed to be straightforwar
 
    - Open your web browser.
    - Navigate to `https://<IP-OF-YOUR-SERVER>:8443`.
-     - Replace `<IP-OF-YOUR-SERVER>` with the local IP address of your server. You can find this by opening Command Prompt and typing `ipconfig`.
+     - Follow the setup track
 
 ## Linux Installation
 
 For Linux users, the installation process is similar:
 
-_(use some base image of your choise, Ubuntu and Debian have been tested, Ubuntu is recommeded)_
+_(use some base image of your choise, Ubuntu and Debian 13 have been verified, if using Debian make sure you use debain 13 Trixie)_
 
-0. **Install Dependencies**
+0. **Install Dependencies, optional!!**
 
    ```sh
    sudo apt-get update && sudo apt-get install -y lib32gcc-s1
@@ -36,13 +36,13 @@ _(use some base image of your choise, Ubuntu and Debian have been tested, Ubuntu
 1. **Download and make executable** (replace X.X.X with version number)
 
 ```sh
-wget https://github.com/jacksonthemaster/StationeersServerUI/releases/download/vX.X.X/StationeersServerControlX.X.X_release
-chmod +x StationeersServerControlX.X.X_release
+wget https://github.com/jacksonthemaster/StationeersServerUI/releases/download/vX.X.X/StationeersServerControlX.X.X.xxx
+chmod +x StationeersServerControlX.X.X.xxx
 ```
 2: **Execute**
 
 ```sh
-./StationeersServerControlX.X.X_release
+./StationeersServerControlX.X.X.xxx
 ```
 
 3: **Access the WebUI** at https://[your-server-ip]:8443
