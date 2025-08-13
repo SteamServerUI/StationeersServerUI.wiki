@@ -1,6 +1,6 @@
 This document explains the various configuration options available for Stationeers Server UI. Configuration can be handled through three different methods, applied in the following order of precedence:
 
-1. Environment variables (highest priority)
+1. Environment variables (highest priority) - DISENCOURAGED, USE `config.json`
 2. `config.json` file (middle priority)
 3. Default values (lowest priority)
 
@@ -115,6 +115,8 @@ The following table provides a detailed breakdown of all available configuration
 | allowMajorUpdates | ALLOW_MAJOR_UPDATES | bool | Allows installation of major version updates | false |
 </details>
 
+This list is slightly outdated, sorry about that
+
 ### Field Details
 
 #### Logging Configuration
@@ -130,6 +132,7 @@ The following table provides a detailed breakdown of all available configuration
 - **SubsystemFilters:** Array of subsystem names to filter logs, allowing you to focus on specific parts of the application.
 
 **Note:** Gameserver logs are only saved to a file on Linux systems, where `debug.log` is written by the gameserver and are not included in the SSUI log files.
+
 #### Authentication Configuration
 
 - **Users:** Map of usernames to hashed passwords for UI authentication.
@@ -149,7 +152,7 @@ The following table provides a detailed breakdown of all available configuration
 
 #### Retention Policy Example:
 
-The backup system, as of April 20, 2025, deletes files in the safe backup directory based on a retention policy that keeps the two most recent backup groups, one backup per day for 7 days, one per week for 4 weeks, and one per month for 3 months. Files not meeting these criteria are removed to save disk space. The example below shows which backup groups are kept or deleted during a cleanup run on April 20, 2025, at 12:00 PM UTC.
+The backup system, as of April 20, 2025, deletes files in the safe backup directory based on a retention policy that (for example) keeps the two most recent backup groups, one backup per day for 7 days, one per week for 4 weeks, and one per month for 3 months. Files not meeting these criteria are removed to save disk space. The example below shows which backup groups are kept or deleted during a cleanup run on April 20, 2025, at 12:00 PM UTC.
 
 <details>
 <summary>Click to view the the example</summary>
@@ -259,8 +262,10 @@ When this parameter is processed, the system automatically sets:
   "allowMajorUpdates": false
 }
 ```
+Slightly outdated too, sorry about that
 
 ### Example Environment Variables Setup
+Using Environment Variables is disencouraged in never versions, use config.json
 
 ```bash
 # Discord Configuration
@@ -301,14 +306,7 @@ export SUBSYSTEM_FILTERS="gameserver,backup,discord"
 
 When the server starts, it follows this process to determine the final configuration:
 
-1. First, attempt to load `config.json` from the default location (`./UIMod/config/config.json`)
-2. For each configuration option:
-   - Check if a json key exists for that option
-   - If it exists, use that value regardless of what's in env vars file
-   - If no config.json entry exists, use the value from the env var
-   - If neither exists, use the default value
-
-This hierarchy allows for flexible configuration management, especially in containerized environments where environment variables are commonly used for configuration.
+_removed, use config.json_
 
 
 ## Additional Parameters (Gameserver)
