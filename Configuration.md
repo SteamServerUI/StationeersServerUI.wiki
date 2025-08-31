@@ -308,25 +308,6 @@ When the server starts, it follows this process to determine the final configura
 
 _removed, use config.json_
 
-## JXSN.dev API Key 
-_Connected players list: Show profile images and more user info_
-
-To show additional info in the connected players section, you need to request an API Key from the SSUI Discord.
-The process is really simple: 
-
-1. Join the SSUI Discord by clicking the SSUI Discord link on the bottom of the Main Page of StationeersServerUI
-2. ping @Developer or just say `Hi, im using StationeersServerUi can I get an API key?` to get verified as a User (to get the StationeersServerUI role)
-3. Once you have the role, the jxsn-dev-api channel will show for you. There you can easily request an API key with the /apikey command.
-<img width="489" height="195" alt="image" src="https://github.com/user-attachments/assets/b8689e9c-77a2-4ce3-8497-415fc1a6cf04" />
-
-_Key in screenshot is not usable, don't waste your time_
-
-4. Open the config page & paste the API key into Advanced Settings -> JXSN.dev API Key
-<img width="241" height="164" alt="image" src="https://github.com/user-attachments/assets/23a4e37f-d3d6-4106-878d-28022a5056a9" />
-
-5. Press Save
-
-
 
 ## Additional Parameters (Gameserver)
 
