@@ -3,6 +3,9 @@
 ## Overall installation
 The install is supposed to be as easy as possible. No matter which plattform (Linux/Windows), you can just download the latest executable from the releases and run it. It will create all necessary files and folders for you.
 
+> [!WARNING]  
+> For reliable backup operations, use local storage or **block-level** network storage (iSCSI, Fibre Channel). Network shares like SMB, NFS, CIFS are NOT supported and cause issues. 
+> See [Backup-System-v2/Important Notes on Filesystem Support](https://github.com/SteamServerUI/StationeersServerUI/wiki/Backup-System-v2#important-notes-on-filesystem-support) for further details if you want to use Network Storage.
 
 ## Windows Installation
 
