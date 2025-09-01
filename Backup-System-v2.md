@@ -10,8 +10,9 @@ This system is designed to manage game save backups with advanced retention poli
 3. [Backup Process](#backup-process)
 4. [Retention Policy](#retention-policy)
 5. [API Reference](#api-reference)
-6. [Integration Guide](#integration-guide)
-7. [Configuration](#configuration)
+6. [Important Notes on Filesystem Support](#important-notes-on-filesystem-support)
+7. [Integration Guide](#integration-guide)
+8. [Configuration](#configuration)
 
 ## Architecture Overview
 
@@ -46,7 +47,7 @@ type BackupManager struct {
     config  BackupConfig
     mu      sync.Mutex
     watcher *fsWatcher
-    ctx     context.Context
+    ctx     context. Context
     cancel  context.CancelFunc
 }
 ```
@@ -157,6 +158,27 @@ All API endpoints are protected by JWT Cookie authentication. Clients must:
 
 1. Authenticate using `/auth/login`
 2. Include the JWT Cookie in subsequent requests
+
+## Important Notes on Filesystem Support
+
+### Unsupported Filesystems
+ - **NFS (Network File System) mounts**
+ - **SMB/CIFS (Windows file sharing) mounts**
+
+### Technical Limitations
+ The system relies on `fsnotify` for filesystem monitoring, which cannot:
+ - Force cache refreshes on network filesystems
+ - Guarantee consistent event notifications across network storage
+ - Ensure real-time synchronization between write operations and filesystem events
+
+### Potential Issues
+ When using network filesystems:
+ 1. New backups might not be immediately detected
+ 2. File existence checks may return inconsistent results
+ 3. Users might not see backups that actually exist due to delayed filesystem event propagation
+
+### Recommendation
+ For reliable backup operations, use **local storage** or **block-level network storage** (iSCSI, Fibre Channel) that presents as a local block device to the operating system. If you require network level storage backups, we recommend using `rsync`.
 
 ## Integration Guide
 
