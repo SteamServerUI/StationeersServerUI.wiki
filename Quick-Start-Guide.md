@@ -9,7 +9,7 @@ Download executable from [GitHub](https://github.com/JacksonTheMaster/Stationeer
 ### Windows
 1. Download the latest release from [GitHub Releases](https://github.com/JacksonTheMaster/StationeersServerUI/releases)
 2. Place the executable in an empty folder of your choice 
- - (NOTE: Make sure YOU have full permission to this folder. It is recommended to NOT create this folder under the root of your `C:` drive. Your Documents Folder, ie: `C:\Users\[Your Username]\Documents\SSUI`, would be a good starting point.)
+ - (NOTE: Make sure YOU have full permission to this folder. It is recommended to NOT create this folder under the root of your `C:` drive. Your Documents Folder, ie: `%USERPROFILE%\Documents\SSUI`, would be a good starting point.)
 3. Run the executable. SSUI will download Steamcmd, Steamcmd will download Stationeers.
 4. Access the WebUI at `https://[your-server-ip]:8443`
 
