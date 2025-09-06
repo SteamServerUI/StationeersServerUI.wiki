@@ -98,7 +98,7 @@ The bot can send notifications for the following events:
 > [!NOTE]  
 > **Same Channel**: While you could use the same channel for all streams, I highly discourage you to do so.**
    
-5. **Restart SSUI** or run `rsb` from SSUICLI
+5. **Restart SSUI** or run `restartbackend ` (also has alias `rsb`) from SSUICLI
 
 ## Discord Commands
 
