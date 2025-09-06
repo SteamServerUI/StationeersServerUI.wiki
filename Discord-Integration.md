@@ -37,18 +37,30 @@ The bot can send notifications for the following events:
 
    - Head to the [Discord Developer Portal](https://discord.com/developers/applications) and log in with your Discord account.
    - Click **New Application**, give it a name (e.g., "MyStationeersBot"), and hit **Create**.
-   - Go to the **Bot** tab, click **Add Bot**, and confirm with **Yes, do it!**.
+   - Go to the **Bot** section in the sidebar
    - Customize your bot’s name or icon if you want (optional).
    - **Important**: Under **Privileged Gateway Intents**, enable **Message Content Intent** (toggle it ON and save). This is required for the bot to read legacy commands like `!start`.
 
 2. **Obtain the Bot Token**
 
-   - In the **Bot** tab, find the **Token** section and click **Copy**.
-   - Paste it somewhere secure (like a private text file)—never share this, as it’s your bot’s key to Discord.
+   - In the **Bot** tab, find the **Token** section and click **Reset Token** to obtain a new one.
+   - Paste it somewhere secure for later (like a private text file)—never share this, as it’s your bot’s key to Discord.
 
 3. **Invite the Bot to Your Server**
+   
+   3.1 (Easy):
+   - Go to the **OAuth2** sidebar section
+    - Copy the **Client ID** from _Client information_
+    - Edit the following URL to include the just copied ClientID where the URL says <CLIENTIDHERE> (remove the <> brackets)
+      `https://discord.com/oauth2/authorize?client_id=<CLIENTIDHERE>&permissions=2147568640&integration_type=0&scope=bot`
+   - Copy that URL, paste it in a browser, pick your server (you need “Manage Server” perms), and click **Authorize**.
+   - Your bot should now appear in your server’s member list (offline until you run StationeersServerUI with the token and Discord Enabled).
 
-   - Go to the **OAuth2** tab, then **URL Generator**.
+   3.2 (Advanced): If you want to setup the URL yourself in the Discord Developer portal, follow these steps:
+    > [!IMPORTANT]  
+    > If you used the Easy way (above) there is no need to do this step the Advanced way again. Skip this step and proceed with Step 4.
+
+   - Proceed in the section **OAuth2 URL Generator**.
    - Under **Scopes**, check **bot**.
    - Under **Bot Permissions**, select at least:
      - **View Channels**
@@ -59,18 +71,20 @@ The bot can send notifications for the following events:
    - Copy the generated URL, paste it in a browser, pick your server (you need “Manage Server” perms), and click **Authorize**.
    - Your bot should now appear in your server’s member list (offline until you run StationeersServerUI with the token and Discord Enabled).
 
-3. **Configure the Bot in the Server Control UI**
+4. **Configure the Bot in the Server Control UI**
 
    - In the StationeersServerUI web interface, click on the **Config** button
-   - On the **Discord *Config* page, check the **Discord Enabled** checkbox.
+   - On the **Discord *Config* page, enable the Discord integration.
    - Enter the bot's token in the **Discord Token** field
-   - Create a Discord Server if not already done
    - Create the following Discord channels:
-     - Server Control Channel (for commands)
-     - Server Status Channel
-     - Server Log Channel
-     - Control Panel Channel
-     - Error Channel
+     - Admin Control Channel (for commands)
+     - Server Status Channel (for Status messages)
+     - Server Log Channel (for ALL Server Logs)
+     - Control Panel Channel (for a neat little control panel to start/stop/restart)
+     - Error Channel (Receives gameserver errors)
+ 
+> [!TIP]
+> To get a channel's ID, enable developer mode in discord, right-click on the channel and select **Copy ID**
 
    - Input the **Channel IDs** on the Config Page:
      - **Server Control Channel ID**: For sending commands to the bot
@@ -78,14 +92,11 @@ The bot can send notifications for the following events:
      - **Server Log Channel ID**: For viewing real-time console output
      - **Control Panel Channel ID**: For the Control Panel
      - **Error Channel ID**: For the Error Channel
-     - **Same Channel**: While you could use the same channel for all streams, I highly discourage you to do so.
 
-   > **Note:** To get a channel's ID, enable developer mode in discord, right-click on the channel and select **Copy ID**
+> [!NOTE]  
+> **Same Channel**: While you could use the same channel for all streams, I highly discourage you to do so.**
    
-
-5. **Restart the Application**
-
-   - Close the application and run the executable again to enable / disable discord. (Will fix)
+5. **Restart SSUI**
 
 ## Discord Commands
 
