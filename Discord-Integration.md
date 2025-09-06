@@ -56,10 +56,10 @@ The bot can send notifications for the following events:
    - Copy that URL, paste it in a browser, pick your server (you need “Manage Server” perms), and click **Authorize**.
    - Your bot should now appear in your server’s member list (offline until you run StationeersServerUI with the token and Discord Enabled).
 
-   3.2 (Advanced): If you want to setup the URL yourself in the Discord Developer portal, follow these steps:
-    > [!IMPORTANT]  
-    > If you used the Easy way (above) there is no need to do this step the Advanced way again. Skip this step and proceed with Step 4.
+> [!IMPORTANT]  
+> If you used the Easy way (above) there is no need to do this step the Advanced way again. Skip this step and proceed with Step 4.
 
+   3.2 (Advanced): If you want to setup the URL yourself in the Discord Developer portal, follow these steps:
    - Proceed in the section **OAuth2 URL Generator**.
    - Under **Scopes**, check **bot**.
    - Under **Bot Permissions**, select at least:
