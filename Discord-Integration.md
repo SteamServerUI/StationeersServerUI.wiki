@@ -39,7 +39,9 @@ The bot can send notifications for the following events:
    - Click **New Application**, give it a name (e.g., "MyStationeersBot"), and hit **Create**.
    - Go to the **Bot** section in the sidebar
    - Customize your bot’s name or icon if you want (optional).
-   - **Important**: Under **Privileged Gateway Intents**, enable **Message Content Intent** (toggle it ON and save). This is required for the bot to read legacy commands like `!start`.
+
+> [!IMPORTANT]  
+> Under **Privileged Gateway Intents**, enable **Message Content Intent** (toggle it ON and save). This is required for the bot to read legacy commands like `!start`.
 
 2. **Obtain the Bot Token**
 
