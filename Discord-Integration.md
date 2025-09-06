@@ -41,7 +41,7 @@ The bot can send notifications for the following events:
    - Customize your bot’s name or icon if you want (optional).
 
 > [!IMPORTANT]  
-> Under **Privileged Gateway Intents**, enable **Message Content Intent** (toggle it ON and save). This is required for the bot to read legacy commands like `!start`.
+> Under **Privileged Gateway Intents**, enable **Message Content Intent** (toggle it ON and save). This is required for the bot to read legacy commands like `!start`. **Support for legacy commands will be dropped in the future.**
 
 2. **Obtain the Bot Token**
 
