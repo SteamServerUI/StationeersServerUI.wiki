@@ -40,9 +40,6 @@ The bot can send notifications for the following events:
    - Go to the **Bot** section in the sidebar
    - Customize your bot’s name or icon if you want (optional).
 
-> [!IMPORTANT]  
-> Under **Privileged Gateway Intents**, enable **Message Content Intent** (toggle it ON and save). This is required for the bot to read legacy commands like `!start`. **Support for legacy commands will be dropped in the future.**
-
 2. **Obtain the Bot Token**
 
    - In the **Bot** tab, find the **Token** section and click **Reset Token** to obtain a new one.
