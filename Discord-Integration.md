@@ -15,7 +15,8 @@ StationeersServerUI offers comprehensive Discord integration, allowing you to mo
 - Start, stop, and restart the server
 - Restore backups
 - Ban and unban players by their Steam ID
-- Update server files (currently supports the stable branch only)
+- Update server files
+- And more - see [Discord Commands](https://github.com/SteamServerUI/StationeersServerUI/wiki/Discord-Integration/#discord-commands)
 
 ### Access Control
 
@@ -104,10 +105,12 @@ The bot can send notifications for the following events:
 | `/start`                      | Starts the server                                                  |
 | `/stop`                       | Stops the server                                                   |
 | `/restore <index>`            | Restores a backup at the specified index                           |
-| `/list [limit]`          | Lists recent backups (defaults to 5 if number not specified)       |
+| `/list [limit]`               | Lists recent backups (defaults to 5 if number not specified)       |
 | `/ban <SteamID>`              | Bans a player by their SteamID                                     |
 | `/unban <SteamID>`            | Unbans a player by their SteamID                                   |
 | `/help`                       | Displays help information for the bot commands                     |
+| `/command <command>`          | Allows you to run server console commands from discord             |
+| `/update`                     | Runs Steamcmd to update the gameserver                             |
 
 ## Next Steps
 
