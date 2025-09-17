@@ -7,7 +7,7 @@ To build the Docker image locally:
 1. **Run the Image**
 
    ```sh
-   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016/udp -p 27016:27016/tcp -p 27015:27015/udp -p 27015:27015/tcp -v app-data:/app -v "./saves:/app/saves:rw" -v "./UIMod/config:/app/UIMod/config:rw" -v "./UIMod/tls:/app/UIMod/tls:rw" stationeers-server-ui:latest
+   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016/udp -p 27016:27016/tcp -p 27015:27015/udp -p 27015:27015/tcp -v app-data:/app -v "./saves:/app/saves:rw" -v "./UIMod/config:/app/UIMod/config:rw" -v "./UIMod/tls:/app/UIMod/tls:rw" ghcr.io/steamserverui/stationeersserverui:latest
    ```
 
 2. **Check if the container is running:**
@@ -36,7 +36,7 @@ To build the Docker image locally:
 services:
   stationeers-server:
     container_name: stationeers-server
-    image: stationeers-server-ui:latest
+    image: ghcr.io/steamserverui/stationeersserverui:latest
     deploy:
       resources:
         limits:
