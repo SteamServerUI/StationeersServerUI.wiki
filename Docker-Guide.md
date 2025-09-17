@@ -35,31 +35,34 @@ To build the Docker image locally:
    ```yaml
    services:
      stationeers-server:
-       container_name: stationeers-server
-       build : .
-       image: stationeers-server-ui:latest
-       deploy:
-         resources:
-           limits:
-             cpus: '4'
-             memory: 16G
-             pids: 1
-           reservations:
-             cpus: '2'
-             memory: 4G
-       ports:
+     container_name: stationeers-server
+     image: stationeers-server-ui:latest
+     deploy:
+       resources:
+         limits:
+           cpus: '8'
+           memory: 16G
+         reservations:
+           cpus: '4'
+           memory: 8G
+      ports:
          - "8443:8443"
-         - "27015:27015/tcp"
-         - "27015:27015/udp"
-         - "27016:27016/tcp"
          - "27016:27016/udp"
-       volumes:
+         - "27016:27016/tcp"
+         - "27015:27015/udp"
+         - "27015:27015/tcp"
+      volumes:
+         # Persist app data between container restarts
+         - app-data:/app
+         # Mount saves and config for easy access/editing outside the container
          - ./saves:/app/saves:rw
          - ./UIMod/config:/app/UIMod/config:rw
-       environment:
-         - STEAMCMD_DIR=/app/steamcmd
+         - ./UIMod/tls:/app/UIMod/tls:rw
        restart: unless-stopped
-   ```
+
+   volumes:
+     app-data:
+```
 
 2. **Build the Docker Image**
    ```sh
