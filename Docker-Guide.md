@@ -4,9 +4,7 @@ This guide covers how to run StationeersServerUI using Docker and Docker Compose
 > For reliable backup operations, use local storage or **block-level** network storage (iSCSI, Fibre Channel). Network shares like SMB, NFS, CIFS are NOT supported and cause issues. 
 > See [Backup-System-v2/Important Notes on Filesystem Support](https://github.com/SteamServerUI/StationeersServerUI/wiki/Backup-System-v2#important-notes-on-filesystem-support) for further details if you want to use Network Storage.
 
-## Running through docker
-
-To build the Docker image locally:
+## Running through docker cli
 
 1. **Run the Image**
 
