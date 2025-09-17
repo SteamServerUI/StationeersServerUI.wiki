@@ -1,61 +1,32 @@
 This guide covers how to run StationeersServerUI using Docker and Docker Compose.
 
-OUTDATED; USE https://hub.docker.com/u/steamserverui
-
-## Resource Considerations
-
-Before proceeding with Docker, consider the resource implications:
-
-Stationeers servers can be resource-intensive depending on:
-- Base size and complexity
-- Logic systems
-- Number of players
-- Atmosphere calculations
-
-Large setups may require 12+ CPU cores and 30GB+ of RAM. Docker adds some overhead that may impact performance for resource-intensive servers.
-
-Docker works well for lightweight setups, but bare metal or a VM might be better for larger projects.
-
-## Building Your Own Docker Image
+## Running through docker
 
 To build the Docker image locally:
 
-1. **Clone the Repository**
+1. **Run the Image**
 
    ```sh
-   git clone https://github.com/jacksonthemaster/StationeersServerUI.git
-   cd StationeersServerUI
+   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016/udp -p 27016:27016/tcp -p 27015:27015/udp -p 27015:27015/tcp -v app-data:/app -v "./saves:/app/saves:rw" -v "./UIMod/config:/app/UIMod/config:rw" -v "./UIMod/tls:/app/UIMod/tls:rw" stationeers-server-ui:latest
    ```
 
-2. **Build the Image**
+2. **Check if the container is running:**
 
    ```sh
-   docker build -t stationeers-server-ui:latest .
+   docker ps
    ```
 
-3. **Run the Image**
+3. **View logs (if debugging is needed):**
 
    ```sh
-   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016 -v ./UIMod/config:/app/UIMod/config -v ./saves:/app/saves stationeers-server-ui:latest
+   docker logs stationeers-ui
    ```
 
-   - Check if the container is running:
+4. **Stop the container:**
 
-     ```sh
-     docker ps
-     ```
-
-   - View logs (if debugging is needed):
-
-     ```sh
-     docker logs stationeers-ui
-     ```
-
-   - Stop the container:
-
-     ```sh
-     docker stop stationeers-ui
-     ```
+   ```sh
+   docker stop stationeers-ui
+   ```
 
 ## Running with Docker Compose (Own Image)
 
