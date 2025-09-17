@@ -6,10 +6,17 @@ This guide covers how to run StationeersServerUI using Docker and Docker Compose
 
 ## Running through docker cli
 
-1. **Run the Image**
+1a. **Create a named volume** *(Optional)*
+
+   `docker volume create app-data`
+
+   *(Optional)* This ensures the volume exists and can be managed separately if needed
+
+
+1b. **Run the Image**
 
    ```sh
-   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016/udp -p 27016:27016/tcp -p 27015:27015/udp -p 27015:27015/tcp -v app-data:/app -v "./saves:/app/saves:rw" -v "./UIMod/config:/app/UIMod/config:rw" -v "./UIMod/tls:/app/UIMod/tls:rw" ghcr.io/steamserverui/stationeersserverui:latest
+   docker run -d --name stationeers-ui -p 8443:8443 -p 27016:27016/udp -p 27016:27016/tcp -p 27015:27015/udp -p 27015:27015/tcp -v app-data:/app -v "$(pwd)/saves:/app/saves:rw" -v "$(pwd)/UIMod/config:/app/UIMod/config:rw" -v "$(pwd)/UIMod/tls:/app/UIMod/tls:rw" ghcr.io/steamserverui/stationeersserverui:latest
    ```
 
 2. **Check if the container is running:**
@@ -55,9 +62,9 @@ services:
       - "27015:27015/tcp"
     volumes:
       - app-data:/app
-      - ./saves:/app/saves:rw
-      - ./UIMod/config:/app/UIMod/config:rw
-      - ./UIMod/tls:/app/UIMod/tls:rw
+      - ${PWD}/saves:/app/saves:rw
+      - ${PWD}/UIMod/config:/app/UIMod/config:rw
+      - ${PWD}/UIMod/tls:/app/UIMod/tls:rw
     restart: unless-stopped
 
 volumes:
