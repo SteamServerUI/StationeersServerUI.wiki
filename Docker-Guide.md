@@ -30,7 +30,7 @@ This guide covers how to run StationeersServerUI using Docker and Docker Compose
    docker stop stationeers-ui
    ```
 
-## Running with Docker Compose (Own Image)
+## Running with Docker Compose
 
 1. **Create (or use provided) compose.yml File**
 
@@ -54,9 +54,7 @@ services:
       - "27015:27015/udp"
       - "27015:27015/tcp"
     volumes:
-      # Persist app data between container restarts
       - app-data:/app
-      # Mount saves and config for easy access/editing outside the container
       - ./saves:/app/saves:rw
       - ./UIMod/config:/app/UIMod/config:rw
       - ./UIMod/tls:/app/UIMod/tls:rw
@@ -66,19 +64,13 @@ volumes:
   app-data:
 ```
 
-
-2. **Build the Docker Image**
-   ```sh
-   docker compose build
-   ```
-
-3. **Run Docker Compose**
+2. **Run Docker Compose**
 
    ```sh
    docker compose up -d
    ```
 
-4. **Check Logs (Optional)**
+3. **Check Logs (Optional)**
 
    ```sh
    docker compose logs -f
