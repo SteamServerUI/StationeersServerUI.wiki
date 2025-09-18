@@ -169,7 +169,7 @@ All API endpoints are protected by JWT Cookie authentication. Clients must:
  - **NFS v3/v4 (Network File System) mounts**
 
 ### Recommended Filesystems
- - **any block level storage (iSCSI, Fibre channel, plain old ext4)
+ - **any block level storage (iSCSI, Fibre channel, plain old ext4)**
 
 ### Technical Limitations
  The system relies on `fsnotify` for filesystem monitoring, which cannot:
