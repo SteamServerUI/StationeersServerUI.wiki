@@ -7,8 +7,6 @@ Thanks for your interest in contributing! StationeersServerUI is a passion proje
 
 StationeersServerUI began as my seccond go project and has grown into something with significant potential. However, the reality is that maintaining and expanding this project alone has become increasingly challenging while I write new code and features. Just recently in V4, I ripped out probably 60% of the Code and rewrote it.
 
-The project is at a juncture - with proper collaborative development, it could evolve into the envisioned RetroCmd platform that serves a much broader gaming community. Without additional contributors, progress will inevitably be slower and more limited in scope.
-
 If you're interested in joining a project with real-world utility, visible impact, and exciting technical challenges, this is an excellent opportunity to make a difference. Even a few hours of your time could significantly move this project forward.
 
 ## Official Repository
