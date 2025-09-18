@@ -162,8 +162,14 @@ All API endpoints are protected by JWT Cookie authentication. Clients must:
 ## Important Notes on Filesystem Support
 
 ### Unsupported Filesystems
- - **NFS (Network File System) mounts**
+ - **NFS v1/v2 (Network File System) mounts**
  - **SMB/CIFS (Windows file sharing) mounts**
+
+### Possibly working Filesystems
+ - **NFS v3/v4 (Network File System) mounts**
+
+### Recommended Filesystems
+ - **any block level storage (iSCSI, Fibre channel, plain old ext4)
 
 ### Technical Limitations
  The system relies on `fsnotify` for filesystem monitoring, which cannot:
