@@ -65,9 +65,9 @@ services:
       - "27015:27015/tcp"
     volumes:
       - app-data:/app
-      - ${PWD}/saves:/app/saves:rw
-      - ${PWD}/UIMod/config:/app/UIMod/config:rw
-      - ${PWD}/UIMod/tls:/app/UIMod/tls:rw
+      - ./saves:/app/saves:rw
+      - ./UIMod/config:/app/UIMod/config:rw
+      - ./UIMod/tls:/app/UIMod/tls:rw
     restart: unless-stopped
 
 volumes:
