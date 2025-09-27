@@ -43,7 +43,7 @@ This guide covers how to run StationeersServerUI using Docker and Docker Compose
 
 ```yaml
 services:
-  stationeers-server:
+  stationeers-server-ui:
     container_name: stationeers-server-ui
     image: ghcr.io/steamserverui/stationeersserverui:latest
     deploy:
