@@ -204,6 +204,7 @@ To manage users after initial setup:
 - Verify the save file name matches exactly (including capitalization)
 - Ensure you have sufficient disk space, CPU power, and RAM available
 - Try deleting the UIMod folder and restarting the control software, enabling a redownload of the UIMod files.
+**The Stationeers Server on Windows** requires [The Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) on Windows wich is included in some windows versions - make sure to install it manually to be sure.
 
 ### Can't Connect to Server
 
