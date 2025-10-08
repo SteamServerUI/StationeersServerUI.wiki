@@ -17,7 +17,7 @@ Before installing Stationeers Dedicated Server Control, ensure your system meets
 ## Dependencies
 This software should be able to run **without** installing dependencies on any os. 
 
-**The Stationeers Server on Windows** requires [The Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) on Windows wich is included in Windows 11 but not in Windows Server.
+**The Stationeers Server on Windows** requires [The Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) on Windows wich is included in some windows versions - make sure to install it manually to be sure.
 
 On `Linux`, things get foggy. 
 What I _know_: Linux Glibcxx 3.4.29 & Glibc 2.34 are needed on Ubuntu 22.04 LTS. Try installing nothing and check if it runs on your distro, and if not:
