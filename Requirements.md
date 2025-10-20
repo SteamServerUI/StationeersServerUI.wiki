@@ -5,7 +5,7 @@ Before installing Stationeers Dedicated Server Control, ensure your system meets
 ## System Requirements
 
 - At **least** 4 processor cores (to run the Stationeers server)
- - SSUI runs on almost anything
+  - SSUI runs on almost anything
 
 - **Operating System**:
   - Windows OS
