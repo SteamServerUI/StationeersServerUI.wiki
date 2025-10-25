@@ -2,7 +2,15 @@
 - **[JacksonTheMaster](https://github.com/JacksonTheMaster):** Developed with ❤️ and 💧 by J. Langisch.
 
 ## Community Contributors
-- [Sebastian - The Novice](https://github.com/TheNoviceProspect): Additional code, linux & docker implementation crafted with ✨ and 🛠️ by Sebastian.
+- [Sebastian - The Novice](https://github.com/TheNoviceProspect):Added oil to the fire - leading to the initial SteamServerUI idea ("if it runs Stationeers, why can't we run other games"), made StationeersServerUi run on linux & added initial docker implementation. Without you, the project wouldn't be where it is today! ❤️
+- [Mens_rea/akrilov)(https://Github.com/akrilov)
+Backend improver & _the security guy_ - ask him, get great ideas for optimization and backend design chooses back.
+
+
+## Special thanks 
+
+- [NAM - Non Action Man](https://steamcommunity.com/profiles/76561197995322389/):
+Community Ambassador, feature Visionary and SSUI pioneer - a true SSUI poweruser!
 
 
 ## Technologies
