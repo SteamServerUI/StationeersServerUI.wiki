@@ -3,7 +3,7 @@
 
 ## Community Contributors
 - [Sebastian - The Novice](https://github.com/TheNoviceProspect):Added oil to the fire - leading to the initial SteamServerUI idea ("if it runs Stationeers, why can't we run other games"), made StationeersServerUi run on linux & added initial docker implementation. Without you, the project wouldn't be where it is today! ❤️
-- [Mens_rea/akrilov)(https://Github.com/akrilov)
+- [Mens_rea/akrilov](https://Github.com/akrilov)
 Backend improver & _the security guy_ - ask him, get great ideas for optimization and backend design chooses back.
 
 
