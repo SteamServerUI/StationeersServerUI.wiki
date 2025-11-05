@@ -41,6 +41,7 @@ Special thanks to @mitoskalandiel for adding Linux and Docker support!
 - [Configuration Guide](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration)
 - [Discord Integration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Discord-Integration)
 - [Security Considerations](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Security-Considerations)
+- [Modding](https://github.com/SteamServerUI/StationeersServerUI/wiki/Modding-with-StationeersLaunchPad)
 
 ### Community
 - [Acknowledgments](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Acknowledgments)
