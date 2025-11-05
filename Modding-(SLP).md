@@ -31,3 +31,8 @@ der that already exists and contains an SSCM folder - that's our command hook th
 - Extract the zip file into the dedicated server folder (should create modconfig.xml and a mods folder in same folder as rocketstation_DedicatedServer executable and the SSUI executable)
 - Statt the server
 - Enjoy!
+
+
+## Additional information
+
+Should you require additional help or information, visit the SSUI Discord!
