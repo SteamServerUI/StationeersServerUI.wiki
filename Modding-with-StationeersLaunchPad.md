@@ -22,7 +22,7 @@ der that already exists and contains an SSCM folder - that's our command hook th
 
 - In the game client (your local PC where you play Stationeers from), install Mods as usual
 - Start the game 
-- Click the loading window at the bottom of the startup loading screen to open the StationeersLaunchPad options UI 
+- Click the black loading window at the bottom of the startup loading screen SLP adds (gotta be fast)nto open the StationeersLaunchPad options UI 
 - enable/disable and reorder mods to match what you want installed on the server
 - on the "Launchpad Configuration" tab, click "Export Mod Package" to create a zip file containing the enabled mods and config file. This will be saved to the install location of Stationeers.
 
