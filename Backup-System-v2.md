@@ -167,7 +167,7 @@ All API endpoints are protected by JWT Cookie authentication. Clients must:
 
 ### Possibly working Filesystems
  - **NFS v3/v4 (Network File System) mounts**
- - **ZFS, might be slow with caching & make life harder but works™
+ - **ZFS, might be slow with caching & make life harder but works™**
 
 ### Recommended Filesystems
  - **any block level storage (iSCSI, Fibre channel, plain old ext4)**
