@@ -1,15 +1,47 @@
 # Security Considerations
 
-Securing your installation is crucial, especially if you plan to make it accessible beyond your local network.
+Securing your StationeersServerUI installation is crucial, especially if exposing it beyond your local network.
 
-## Credentials
+## Authentication Overview
 
-Choose one of these methods to set secure credentials:
+Authentication is fully handled at the application level by the backend (Go server). It uses:
 
-1. JWT key: Automatically rotated at each startup if not provided
+- **Password Storage**: Passwords are hashed using bcrypt (strong, salted hashing).
+- **Session Management**: JSON Web Tokens (JWT) signed with HMAC-SHA256 using a server-side secret key.
+- **Token Delivery**: JWT is stored in an HttpOnly, Secure, SameSite=Strict cookie named `AuthToken`.
+- **API Keys**: Support for long-lived API keys with configurable expiration (default 1 month).
 
-2. **JSON**
-   In the UIMod folder, edit `config.json` to add users manually (requires hashed creds as a json map) or use /adduser (or /changeuser in never versions)
+## Key security features:
+- No plaintext passwords are ever stored or transmitted.
+- A random JWT secret key is automatically generated at first startup. Could be explicitly changed to something else in the config.json.
+ - The JWT key is stored in plaintext in the config.json
+- All routes besides the login page are guarded by middleware that validates the JWT cookie.
+- First-time setup encourages enabling authentication and creating users.
+
+## Multiple users:
+- Multiple users can be added throuh the /changeuser page
+ - Each user has the same permission level - User A can change User B's password. Be aware of that. For community access, consider using the Discord integration instead.
+
+Authentication can be completely disabled, but this is **strongly discouraged** for any public facing deployment.
+
+## Setting Up Credentials
+
+During first-time setup (or manually):
+
+1. **Via Web UI Setup** (recommended for initial deployment):
+   - Access `/setup` on fresh install.
+   - Register one or more users (passwords automatically hashed).
+   - Finalize setup to enable authentication.
+
+2. **Manually via config.json**:
+   - In the `UIMod` folder, edit `config.json`.
+   - Add users to the `"users"` map with bcrypt-hashed passwords.
+   - Example:
+     ```json
+     "users": {
+       "admin": "$2a$10$examplehashedpasswordhere..."
+     }
+
 
 ### Network Security
 
