@@ -52,7 +52,7 @@ The bot can send notifications for the following events:
    - Go to the **OAuth2** sidebar section
     - Copy the **Client ID** from _Client information_
     - Edit the following URL to include the just copied ClientID where the URL says <CLIENTIDHERE> (remove the <> brackets)
-      `https://discord.com/oauth2/authorize?client_id=<CLIENTIDHERE>&permissions=2147568640&integration_type=0&scope=bot`
+      `https://discord.com/oauth2/authorize?client_id=<CLIENTIDHERE>&permissions=2147609680&integration_type=0&scope=bot`
    - Copy that URL, paste it in a browser, pick your server (you need “Manage Server” perms), and click **Authorize**.
    - Your bot should now appear in your server’s member list (offline until you run StationeersServerUI with the token and Discord Enabled).
 
@@ -71,6 +71,8 @@ The bot can send notifications for the following events:
    - Copy the generated URL, paste it in a browser, pick your server (you need “Manage Server” perms), and click **Authorize**.
    - Your bot should now appear in your server’s member list (offline until you run StationeersServerUI with the token and Discord Enabled).
 
+
+
 4. **Configure the Bot in the Server Control UI**
 
    - In the StationeersServerUI web interface, click on the **Config** button
@@ -82,7 +84,13 @@ The bot can send notifications for the following events:
      - Server Log Channel (for ALL Server Logs)
      - Control Panel Channel (for a neat little control panel to start/stop/restart)
      - Error Channel (Receives gameserver errors)
- 
+
+> [!IMPORTANT]  
+> If you add these channels as private channels, make sure to add the Bot to all the channels:
+<img width="419" height="143" alt="image" src="https://github.com/user-attachments/assets/d50f5c1a-b393-493e-b62b-6da424a19f64" />
+<img width="397" height="165" alt="image" src="https://github.com/user-attachments/assets/bc934f9d-2300-4fc1-a0e9-d2cd8b05aea5" />
+<img width="1038" height="436" alt="image" src="https://github.com/user-attachments/assets/25dfa908-44bb-4c6f-8010-b64ad856cff0" />
+
 > [!TIP]
 > To get a channel's ID, enable developer mode in discord, right-click on the channel and select **Copy ID**
 
