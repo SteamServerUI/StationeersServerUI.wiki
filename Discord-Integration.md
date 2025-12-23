@@ -63,7 +63,8 @@ The bot can send notifications for the following events:
    - Proceed in the section **OAuth2 URL Generator**.
    - Under **Scopes**, check **bot**.
    - Under **Bot Permissions**, select at least:
-<img width="2058" height="1227" alt="image" src="https://github.com/user-attachments/assets/d6c77e5b-480c-48b9-8cc7-daa6af672319" />
+<img width="750" height="450" alt="image" src="https://github.com/user-attachments/assets/d6c77e5b-480c-48b9-8cc7-daa6af672319" />
+
    - Copy the "Permissions Integer" at the bottom of the panel
    - Go to the **OAuth2** sidebar section
     - Copy the **Client ID** from _Client information_
