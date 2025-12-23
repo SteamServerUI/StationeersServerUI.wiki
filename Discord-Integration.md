@@ -63,11 +63,13 @@ The bot can send notifications for the following events:
    - Proceed in the section **OAuth2 URL Generator**.
    - Under **Scopes**, check **bot**.
    - Under **Bot Permissions**, select at least:
-     - **View Channels**
-     - **Send Messages**
-     - **Read Message History**
-     - **Embed Links**
-     - **Use Slash Commands** (for `/start`, `/stop`, etc.)
+<img width="2058" height="1227" alt="image" src="https://github.com/user-attachments/assets/d6c77e5b-480c-48b9-8cc7-daa6af672319" />
+   - Copy the "Permissions Integer" at the bottom of the panel
+   - Go to the **OAuth2** sidebar section
+    - Copy the **Client ID** from _Client information_
+    - Edit the following URL to include the just copied ClientID where the URL says <CLIENTIDHERE> and the Permisson Integer where it says <PERMISSIONSINTEGER> (remove the <> brackets)
+      `https://discord.com/oauth2/authorize?client_id=<CLIENTIDHERE>&permissions=<PERMISSIONSINTEGER>&integration_type=0&scope=bot`
+   - Copy that URL, paste it in a browser, pick your server (you need “Manage Server” perms), and click **Authorize**.
    - Copy the generated URL, paste it in a browser, pick your server (you need “Manage Server” perms), and click **Authorize**.
    - Your bot should now appear in your server’s member list (offline until you run StationeersServerUI with the token and Discord Enabled).
 
