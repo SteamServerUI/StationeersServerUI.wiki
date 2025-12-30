@@ -1,23 +1,31 @@
 # Installation
 
-## Overall installation
-The install is supposed to be as easy as possible. No matter which plattform (Linux/Windows), you can just download the latest executable from the releases and run it. It will create all necessary files and folders for you.
+The install is supposed to be as easy as possible. 
 
-> [!WARNING]  
-> For reliable backup operations, use local storage or **block-level** network storage (iSCSI, Fibre Channel). Network shares like SMB, NFS1/2, CIFS are NOT supported and cause issues. 
-> See [Backup-System-v2/Important Notes on Filesystem Support](https://github.com/SteamServerUI/StationeersServerUI/wiki/Backup-System-v2#important-notes-on-filesystem-support) for further details if you want to use Network Storage.
+**No matter which platform (Linux/Windows), you can essentially just download the latest executable and run it.**
+
+SSUI will create all necessary files and folders for you.
+
+[![Download latest Version](https://img.shields.io/badge/Open-DownloadPage%20-orange?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/)
+[![Download latest Version](https://img.shields.io/badge/Direct-Linux%20Download-%23FCC624?style=for-the-badge&logo=linux&logoColor=%23FCC624)](https://steamserverui.github.io/StationeersServerUI/?download=linux)
+[![Download latest Version](https://img.shields.io/badge/Direct-Windows%20Download-blue?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/?download=windows)
 
 ## Windows Installation
+<details>
 
-Setting up Stationeers Dedicated Server Control is designed to be straightforward. Follow these instructions to get your server up and running quickly.
+<summary>Open Section</summary>
 
-## Quick Installation Instructions
 
 1. **Download and Run the Application**
 
-   - Download the latest release executable file from the [releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases).
-   - Place it in an empty folder of your choice.
-   - Run the executable. A console window will open, displaying output. Read it and Navigate to `https://<IP-OF-YOUR-SERVER>:8443`.
+   - Download the latest release executable file from the [Download Page](https://steamserverui.github.io/StationeersServerUI) or using the Direct Download Button below.
+
+[![Download latest Version](https://img.shields.io/badge/Open-DownloadPage%20-orange?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/)
+
+[![Download latest Version](https://img.shields.io/badge/Direct-Windows%20Download-blue?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/?download=windows)
+
+   - Place it in an **empty** folder of your choice.
+   - Run the executable. A console window will open, displaying output. **Read it** and Navigate to `https://<IP-OF-YOUR-SERVER>:8443`.
 
 2. **Access the Web Interface**
 
@@ -25,32 +33,52 @@ Setting up Stationeers Dedicated Server Control is designed to be straightforwar
    - Navigate to `https://<IP-OF-YOUR-SERVER>:8443`.
      - Follow the setup track
 
+</details>
+
+
+## Linux Installation
+
+<details>
+
+<summary>Open Section</summary>
+
+
 ## Linux Installation
 
 For Linux users, the installation process is similar:
 
-_(use some base image of your choise, Ubuntu and Debian 13 have been verified, if using Debian make sure you use debain 13 Trixie)_
+_(use some base image of your choice, Ubuntu and Debian 13 have been verified, if using Debian make sure you use debain 13 Trixie). **Fedora is NOT recommended.**_
 
-0. **Install Dependencies, optional!!**
+1: Update your system
 
    ```sh
-   sudo apt-get update && sudo apt-get install -y lib32gcc-s1
+   sudo apt-get update 
    ```
-1. **Download and make executable** (replace X.X.X with version number)
+
+
+2: Visit the [Download Page](https://steamserverui.github.io/StationeersServerUI) or use the Direct Download Button below.
+
+[![Download latest Version](https://img.shields.io/badge/Open-DownloadPage%20-orange?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/)
+
+[![Download latest Version](https://img.shields.io/badge/Direct-Linux%20Download-%23FCC624?style=for-the-badge&logo=linux&logoColor=%23FCC624)](https://steamserverui.github.io/StationeersServerUI/?download=linux)
+
+> [!NOTE]  
+> Command examples for `wget`, `curl` and `Powershell` can be found on the [Download Page](https://steamserverui.github.io/StationeersServerUI)
+
+
+
+2: Execute the Downloaded file
 
 ```sh
-wget https://github.com/jacksonthemaster/StationeersServerUI/releases/download/vX.X.X/StationeersServerControlX.X.X.xxx
-chmod +x StationeersServerControlX.X.X.xxx
+./StationeersServerControlX.X.X.x86_64
 ```
-2: **Execute**
-
-```sh
-./StationeersServerControlX.X.X.xxx
-```
+**XXX should be replaced with the version you Downloaded, check the filename for that.**
 
 3: **Access the WebUI** at https://[your-server-ip]:8443
 
-4: To run SSUI on Startup, you can use a cronjob.
+## Automatically starting SSUI
+
+To run SSUI on Startup, you could use a cronjob:
 Example:
 ```sh
 echo "@reboot $(whoami) $(pwd)/StationeersServerControl* >/dev/null 2>&1" | crontab -
@@ -64,12 +92,17 @@ _**Check and Install all sorts of possible dependencies I found while experiment
    sudo dpkg --add-architecture i386; sudo apt update; sudo apt install bsdmainutils bzip2 jq lib32gcc-s1 lib32stdc++6 libsdl2-2.0-0:i386 libxml2-utils netcat pigz steamcmd unzip
    ```
 
+</details>
+
+## Storage
+> [!WARNING]  
+> For reliable backup operations, use local storage or **block-level** network storage (iSCSI, Fibre Channel). Network shares like SMB, NFS1/2, CIFS are NOT supported and cause issues. 
+> See [Backup-System-v2/Important Notes on Filesystem Support](https://github.com/SteamServerUI/StationeersServerUI/wiki/Backup-System-v2#important-notes-on-filesystem-support) for further details if you want to use Network Storage.
+
+
 ## Updating StationeersServerUI
 
-To update to the latest version, you can use the built-in update system if enabled in the configuration (see [Configuration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration) for `IsUpdateEnabled`).
-
-Alternatively, download the latest release from the [GitHub releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases) and read the release notes. 
-Generally, a MAJOR.minor.patch release with a MAJOR increase indicates breaking changes that require migration of some sort.
+To update to the latest version, you should use the built-in update system. Can be disabled in the configuration (see [Configuration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration) `IsUpdateEnabled`).
 
 
 ## Next Steps
