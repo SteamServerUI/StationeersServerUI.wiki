@@ -1,7 +1,11 @@
-# Stationeers Server UI - Backup System v2 Documentation
+# Stationeers Server UI - Backup System v3 Documentation
 
 The Backup System has been completely overhauled in version 4.x, introducing "Backup System v2", or, just "Backup system" now. This new system offers improved performance, a cleaner architecture, and enhanced features.
 This system is designed to manage game save backups with advanced retention policies and secure storage.
+
+
+> [!IMPORTANT]  
+> The Backup Manager was overhauled once again in v5, dropping support for the preterrain save trio. If you want to play an older version of Stationeers, use an older version of SSUI. Feel free to ask away on the [SSUI Discord](https://discord.gg/xMPg7A2aDs)
 
 ## Table of Contents
 
@@ -16,20 +20,15 @@ This system is designed to manage game save backups with advanced retention poli
 
 ## Architecture Overview
 
-The Backup System v2 is built with a modular architecture that separates concerns into distinct components:
+The Backup System v3 is built with a modular architecture that separates concerns into distinct components:
 
 - **BackupManager**: The central component that coordinates all backup operations.
 - **File Watcher**: Monitors backup directories for changes and triggers backup processing.
-- **Retention Manager**: Applies backup retention policies to manage disk space.
 - **HTTP API**: Provides RESTful endpoints for backup management.
 
 The system handles two types of backup directories:
 - **Backup Directory**: Where the game saves backups initially.
 - **Safe Backup Directory**: Where copies are stored with retention policies applied.
-
-## New Stationeers Terrain System:
-
-The Backup manager supports the new .save system since SSUI v5.5.X. It follows the same principles with backup groups generally, so all documentation for the save file trio here applies to .save files aswell
 
 ## Core Components
 
@@ -70,21 +69,7 @@ func (m *BackupManager) watchBackups() {
 
 ### Retention Policy
 
-For configuration details, see the [Configuration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration) page.
-
-The retention policy is highly configurable and follows industry best practices:
-
-```go
-type RetentionPolicy struct {
-    KeepLastN       int           // Keep last N backups regardless of age
-    KeepDailyFor    time.Duration // Keep daily backups for this duration
-    KeepWeeklyFor   time.Duration // Keep weekly backups for this duration
-    KeepMonthlyFor  time.Duration // Keep monthly backups for this duration
-    CleanupInterval time.Duration // How often to run cleanup
-}
-```
-
-This provides granular control over backup retention to balance disk space with recovery options.
+_This feature was removed_
 
 ## Backup Process
 
@@ -92,41 +77,7 @@ The backup process follows this workflow:
 
 1. Game creates backup files in the primary backup directory
 2. File watcher detects new backup files
-3. After a delay (default: 30 seconds), files are copied to the safe backup directory
-4. Periodic cleanup runs based on retention policy
-5. Regular backups are kept for 24 hours
-6. Safe backups are managed with the hierarchical retention policy
-
-### Backup File Grouping
-
-Backup files are grouped by their index to maintain data consistency. A complete backup consists of:
-
-- `world(N).xml` - World data
-- `world_meta(N).xml` - World metadata
-- `world(N).bin` - Binary world data
-
-The system ensures all three files are present when listing or restoring backups.
-
-## Retention Policy
-
-The retention strategy is hierarchical and intelligent:
-
-1. **Always keep** the most recent N backups (configurable)
-2. **Daily backups** are kept for a configurable period (default: 30 days)
-3. **Weekly backups** are retained for a longer period (default: 90 days)
-4. **Monthly backups** are preserved for extended periods (default: 365 days)
-
-This strategy provides a balance between immediate recovery needs and long-term archival.
-
-### Cleanup Algorithm
-
-The cleanup algorithm:
-
-1. Groups backup files by index
-2. Sorts groups by modification time (newest first)
-3. Keeps the most recent N backups
-4. Applies the daily/weekly/monthly retention logic to older backups
-5. Deletes backup groups that don't meet retention criteria
+3. After a delay of 30 seconds, the detected save file is copied to the safe backup directory
 
 ## API Reference
 
@@ -185,7 +136,7 @@ All API endpoints are protected by JWT Cookie authentication. Clients must:
  3. Users might not see backups that actually exist due to delayed filesystem event propagation
 
 ### Recommendation
- For reliable backup operations, use **local storage** or **block-level network storage** (iSCSI, Fibre Channel) that presents as a local block device to the operating system. If you require network level storage backups, we recommend using `rsync`.
+For reliable backup operations, use **local storage** or **block-level network storage** (iSCSI, Fibre Channel) that presents as a local block device to the operating system. If you require network level storage backups, we recommend using `rsync`.
 
 ## Integration Guide
 
@@ -204,7 +155,7 @@ backups, err := backupsv2.GlobalBackupManager.ListBackups(10)
 
 ### Creating Custom Backup Managers
 
-_This is not needed and not used the the current state of this Software._
+_This is not needed and not used in the current state of this Software._
 For more advanced use cases, we can create custom instances too:
 
 ```go
@@ -244,20 +195,20 @@ func GetBackupConfig() BackupConfig {
     backupDir := filepath.Join("./saves/" + config.WorldName + "/Backup")
     safeBackupDir := filepath.Join("./saves/" + config.WorldName + "/Safebackups")
 
-    return BackupConfig{
-        WorldName:     config.WorldName,
-        BackupDir:     backupDir,
-        SafeBackupDir: safeBackupDir,
-        WaitTime:      30 * time.Second,
-        RetentionPolicy: RetentionPolicy{
-            KeepLastN:       config.BackupKeepLastN,
-            KeepDailyFor:    config.BackupKeepDailyFor,
-            KeepWeeklyFor:   config.BackupKeepWeeklyFor,
-            KeepMonthlyFor:  config.BackupKeepMonthlyFor,
-            CleanupInterval: config.BackupKeepMonthlyFor,
-        },
-    }
-}
+return BackupConfig{
+		WorldName:     config.GetSaveName(),
+		BackupDir:     config.GetConfiguredBackupDir(),
+		SafeBackupDir: config.GetConfiguredSafeBackupDir(),
+		WaitTime:      30 * time.Second, // not sure why we are not using config.BackupWaitTime here, but ill not touch it in this commit (config rework)
+		RetentionPolicy: RetentionPolicy{
+			KeepLastN:       config.GetBackupKeepLastN(),
+			KeepDailyFor:    config.GetBackupKeepDailyFor(),
+			KeepWeeklyFor:   config.GetBackupKeepWeeklyFor(),
+			KeepMonthlyFor:  config.GetBackupKeepMonthlyFor(),
+			CleanupInterval: config.GetBackupCleanupInterval(),
+		},
+		Identifier: bmIdentifier,
+	}
 ```
 
 Key configuration options:
@@ -268,11 +219,6 @@ Key configuration options:
 | BackupDir | Primary backup directory | `./saves/{WorldName}/Backup` |
 | SafeBackupDir | Safe storage directory | `./saves/{WorldName}/Safebackups` |
 | WaitTime | Delay before processing new backups | 30 seconds |
-| KeepLastN | Number of recent backups to always keep | 10 |
-| KeepDailyFor | Duration to keep daily backups | 30 days |
-| KeepWeeklyFor | Duration to keep weekly backups | 90 days |
-| KeepMonthlyFor | Duration to keep monthly backups | 365 days |
-| CleanupInterval | Frequency of cleanup operations | 1 hour |
 
 ---
 
