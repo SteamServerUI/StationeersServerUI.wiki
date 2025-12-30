@@ -1,5 +1,10 @@
 ## How to generate a support package
 
+<img width="702" height="251" alt="image" src="https://github.com/user-attachments/assets/8078589f-8c3d-4446-88b0-1fce345f1854" />
+
+> [!IMPORTANT] 
+> The commands `sm` & `sp` are NOT supposed to go into the console on the WebUI
+
 1: start SSUI if not done already
 
 2: run `sm` in the **SSUICLI** (terminal console that opens when you start SSUI) 
