@@ -15,22 +15,16 @@ SSUI will create all necessary files and folders for you.
 
 <summary>Open Section</summary>
 
-
-1. **Download and Run the Application**
-
-   - Download the latest release executable file from the [Download Page](https://steamserverui.github.io/StationeersServerUI) or using the Direct Download Button below.
+  - Download the latest release executable file from the [Download Page](https://steamserverui.github.io/StationeersServerUI) or using the Direct Download Button below.
 
 [![Download latest Version](https://img.shields.io/badge/Open-DownloadPage%20-orange?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/)
-
 [![Download latest Version](https://img.shields.io/badge/Direct-Windows%20Download-blue?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/?download=windows)
 
-   - Place it in an **empty** folder of your choice.
-   - Run the executable. A console window will open, displaying output. **Read it** and Navigate to `https://<IP-OF-YOUR-SERVER>:8443`.
-
-2. **Access the Web Interface**
-
-   - Open your web browser.
-   - Navigate to `https://<IP-OF-YOUR-SERVER>:8443`.
+   - Place the executable in an **empty** folder of your choice 
+     - Make sure youhave full permission to this folder. It is recommended to not create this folder under the root of your `C:` drive. Your Documents folder, e.g: `%USERPROFILE%\Documents\SSUI`, would be a good starting point.)
+   - Run the executable. 
+     - SSUI will download Steamcmd, Steamcmd will download Stationeers. 
+   - A console window will open, displaying output. **Read it** and Navigate to `https://<IP-OF-YOUR-SERVER>:8443` in a Browser of your choice.
      - Follow the setup track
 
 </details>
