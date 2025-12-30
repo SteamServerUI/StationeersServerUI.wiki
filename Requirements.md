@@ -4,23 +4,23 @@ Before installing StationeersServerUI, ensure your system meets the following re
 
 - At **least** 4 processor cores (to run the Stationeers server)
   - SSUI runs on almost anything:
-    - 15mb RAM max
+    - around `15mb RAM`
     - `Intel Core Potato Gen1`
 
 - **Operating System**:
-  - Windows OS
+  - Windows
   - Ubuntu 22.04 or higher
-  - Debian TRIXIE (13) or higher (very new, do NOT use Debain 12)
-  - _**users** reported fedora to work too_
-  - _Probably, maybe, Mac OS, but I have no way nor will to test this._
+  - Debian TRIXIE (13) or higher
  
 - **Installation Location**:
-  - An empty folder of your choice to install the server control software
+  - An empty folder of your choice to install the software
+  - At **least** 10gb Disk space
 
 ## Dependencies
-This software should be able to run **without** installing dependencies on any os. 
+SSUI **itself** should be able to run **without** installing dependencies on any OS. 
 
-**The Stationeers Server on Windows** requires [The Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) on Windows wich is included in some windows versions - make sure to install it manually to be sure.
+**The Stationeers Server on Windows** requires [The Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) on Windows wich is -depending on your Windows version- automatically installed by the Stationeers Server. 
+`Just install it manually to be sure.` It can be Downloaded from the above link.
 
 1. **If you run into really weird issues, ask on the SSUI Discord
 
@@ -28,7 +28,7 @@ This software should be able to run **without** installing dependencies on any o
 
 Depending on the size of your base, the complexity of systems, code, and player connection handling, the Stationeers server can require significant resources:
 
-- Large setups may need 12+ CPU cores and 30GB+ of RAM for optimal performance
+- Large setups may need 8+ CPU cores and 30GB+ of RAM for optimal performance
 - Complex logic networks, high player counts, and sprawling bases with atmosphere calculations are particularly resource-intensive
 
 ## Network Requirements
