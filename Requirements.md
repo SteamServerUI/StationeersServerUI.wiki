@@ -3,7 +3,9 @@ Before installing StationeersServerUI, ensure your system meets the following re
 ## System Requirements
 
 - At **least** 4 processor cores (to run the Stationeers server)
-  - SSUI runs on almost anything
+  - SSUI runs on almost anything:
+    - 15mb RAM max
+    - `Intel Core Potato Gen1`
 
 - **Operating System**:
   - Windows OS
