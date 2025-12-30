@@ -11,7 +11,7 @@
 ![Stationeers](https://img.shields.io/badge/Game-Stationeers-orange?logo=steam&logoColor=white)
 
 > [!IMPORTANT]  
-> This Wiki is currently stuck between v4 and v5. If something does not make sense at all, it was likely changed. Feel free to ask away on the [SSUI Discord](https://discord.gg/xMPg7A2aDs)
+> If something in this Wiki does not reflect what you see on screen, it was likely changed. Feel free to ask away on the [SSUI Discord](https://discord.gg/xMPg7A2aDs)
 
 ## Introduction
 
