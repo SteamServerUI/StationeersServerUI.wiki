@@ -1,15 +1,15 @@
 ## 🚀 TL;DR for the impatient & _God tier_ Admins
 
 1. 📦 Download latest executable from the [![Download latest Version](https://img.shields.io/badge/Download-Page%20-orange?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/) or the [Github Releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases)
-2. 📁 Place in empty folder and run it (chmod +x on linux)
+2. 📁 Place in empty folder and run it (`chmod +x` on linux)
 3. 👁️ Read and follow the on-screen instructions.
 4. 🌐 Access UI at `https://<<server-ip>>:8443` for a simple initial setup track.
 5. 🎮 Configure and start your server through the web interface
-6. 🎆Functioning Stationeers Server on localhost - within 2-5 minutes (milage may vary)
+6. 🎆Functioning Stationeers Server on localhost - within 2-5 minutes (mileage may vary)
 
 <details>
 <summary>Linux considerations </summary>
-Linux dependencies for steamcmd (glibc) will be installed automatically. Might need to authenticate. SSUI is built with go, so SSUI does not have any external dependencies, you simply need the executable.
+Linux dependencies for steamcmd (glibc) will be installed automatically. Might need to authenticate. SSUI is built with [Go](https://go.dev/), so SSUI does **not** have any external dependencies, you simply need the executable.
 </details>
 
 <details>
