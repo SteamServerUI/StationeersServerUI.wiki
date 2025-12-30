@@ -15,21 +15,22 @@ _Some endpoints use GET even though other types might be more adequate. This wil
 
 ## Authentication
 
-Authentication is required for most API endpoints. Use the login endpoint to obtain an authentication token.
-
+Authentication is required for most API endpoints. To obtain an API token, it's easiest to disable auth using the config.json file, then requesting an authToken from
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/auth/login` | POST | Authenticate and obtain an access token |
+| `/api/v2/auth/setup/apikey` | GET | obtain an access token |
+| `/api/v2/auth/setup/apikey` | POST | obtain an access token with a custom duration |
+For the POST endpoint, send a body like this:
 
-### Example Request
 ```json
 {
-  "username": "admin",
-  "password": "password"
+    "durationMonths": 6
 }
 ```
 
-## Authentication
+An auth token is a JWT token, which should be included in every request as a Cookie called "AuthToken", for example:
+
+`AuthToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjcxNzYzMTQsImlkIjoiYWRtaW4iLCJpc3MiOiJTdGF0aW9uZWVyc1NlcnZlclVJIn0.kgA150QH__8lgoZgoUSLkfqG_JbahIDQbybtYRkYYTc`
 
 > [!IMPORTANT] 
 >If auth is enabled, an access token cookie is required for most API endpoints. Only the login endpoint is public. Use the >login endpoint to obtain an authentication token. If auth is disabled, the Middleware skip the cookie check and the whole API will be public.
