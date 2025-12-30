@@ -28,3 +28,4 @@
 - [Developer Overview](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Developer-Documentation)
 - [API Reference](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
 - [Backup System v2](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Backup-System-v2)
+- [Allowed-SSCM-commands](https://github.com/SteamServerUI/StationeersServerUI/wiki/Allowed-SSCM-commands)
