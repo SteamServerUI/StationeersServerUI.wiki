@@ -12,7 +12,7 @@ The Stationeers Server on Windows requires the
 
 [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) 
 
-on Windows wich is, depending on your Windows version, automatically installed by the Stationeers Server. 
+Depending on your Windows version, automatically installed by the Stationeers Server. 
 `Just install it manually to be sure.` It can be Downloaded from the above link.
 </details>
 
