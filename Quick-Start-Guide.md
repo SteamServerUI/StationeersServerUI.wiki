@@ -1,5 +1,11 @@
 ## 🚀 TL;DR for the impatient & _God tier_ Admins
-Download executable from the [![Download latest Version](https://img.shields.io/badge/Download-Page%20-orange?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/) run it, and follow the on-screen instructions. You will need to visit `https://[server-ip]:8443` for a simple initial setup track. Then hit Start. Functioning Stationeers Server on Localhost - within 2-5 minutes.
+
+1. 📦 Download latest executable from the [![Download latest Version](https://img.shields.io/badge/Download-Page%20-orange?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/) or the [Github Releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases)
+2. 📁 Place in empty folder and run it (chmod +x on linux)
+3. 👁️ Read and follow the on-screen instructions.
+4. 🌐 Access UI at `https://<<server-ip>>:8443` for a simple initial setup track.
+5. 🎮 Configure and start your server through the web interface
+6. 🎆Functioning Stationeers Server on localhost - within 2-5 minutes (milage may vary)
 
 <details>
 <summary>Linux considerations </summary>
@@ -16,9 +22,7 @@ Depending on your Windows version, automatically installed by the Stationeers Se
 `Just install it manually to be sure.` It can be Downloaded from the above link.
 </details>
 
-
-
-But seriously, read the Docs a bit.. :)
+### But seriously, read the Wiki a bit.. :)
 
 # I need more Instructions, wtf?!
 
