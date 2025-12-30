@@ -1,6 +1,4 @@
-# Requirements & Considerations
-
-Before installing Stationeers Dedicated Server Control, ensure your system meets the following requirements:
+Before installing StationeersServerUI, ensure your system meets the following requirements:
 
 ## System Requirements
 
