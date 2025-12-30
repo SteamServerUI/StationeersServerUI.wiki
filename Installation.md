@@ -36,12 +36,7 @@ SSUI will create all necessary files and folders for you.
 
 <summary>Open Section</summary>
 
-
-## Linux Installation
-
-For Linux users, the installation process is similar:
-
-_(use some base image of your choice, Ubuntu and Debian 13 have been verified, if using Debian make sure you use debain 13 Trixie). **Fedora is NOT recommended.**_
+_(use Ubuntu or Debian 13. They have been verified to work with the Stationeers Dedicated Server. If using Debian, make sure you use Debain 13 "Trixie"). **Fedora is NOT recommended.**_
 
 1: Update your system
 
@@ -88,6 +83,16 @@ _**Check and Install all sorts of possible dependencies I found while experiment
 
 </details>
 
+## Docker Installation
+
+<details>
+
+<summary>Open Section</summary>
+
+Visit the [Docker Guide](Docker-Guide)
+
+</details>
+
 ## Storage
 > [!WARNING]  
 > For reliable backup operations, use local storage or **block-level** network storage (iSCSI, Fibre Channel). Network shares like SMB, NFS1/2, CIFS are NOT supported and cause issues. 
@@ -98,6 +103,19 @@ _**Check and Install all sorts of possible dependencies I found while experiment
 
 To update to the latest version, you should use the built-in update system. Can be disabled in the configuration (see [Configuration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration) `IsUpdateEnabled`).
 
+## 🔌 Network Setup for External Players
+
+1. Forward these ports on your router:
+   - TCP `27016`: Game port
+   - TCP `27015`: Update port
+   - TCP `8443`: WebUI (optional, only if remote admin needed)
+
+2. Configure Windows Firewall:
+   - Add inbound rules for ports `27016`, `27015`, and `8443`
+
+### 🛠️ Connection Troubleshooting
+
+- **Can't Connect**: Verify port forwarding and firewall settings
 
 ## Next Steps
 
