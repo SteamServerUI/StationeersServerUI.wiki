@@ -15,38 +15,96 @@ _Some endpoints use GET even though other types might be more adequate. This wil
 
 ## Authentication
 
-Authentication is required for most API endpoints. To obtain an API token, it's easiest to disable auth using the config.json file, then requesting an authToken from
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/v2/auth/setup/apikey` | GET | obtain an access token |
-| `/api/v2/auth/setup/apikey` | POST | obtain an access token with a custom duration |
-For the POST endpoint, send a body like this:
+Authentication is required for most API endpoints. The API uses JWT tokens stored in HTTP cookies for authentication.
 
-```json
-{
-    "durationMonths": 6
-}
+### Authentication Methods
+
+There are two types of authentication tokens:
+
+1. **User Tokens**: Short-lived tokens (24 hours) obtained via login
+2. **API Keys**: Long-lived tokens (1+ months) for programmatic access
+
+### Token Lifetime
+
+- **User login tokens**: 24 hours (1440 minutes)
+- **API keys**: 1 month (default) or custom duration up to several months
+
+### Cookie-Based Authentication
+
+All authentication tokens are returned as HTTP-only cookies named `AuthToken`. The cookie must be included in subsequent requests. **There are no alternative authentication methods** - cookies are required.
+
+Example cookie format:
+```
+AuthToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjcxNzYzMTQsImlkIjoiYWRtaW4iLCJpc3MiOiJTdGF0aW9uZWVyc1NlcnZlclVJIn0.kgA150QH__8lgoZgoUSLkfqG_JbahIDQbybtYRkYYTc
 ```
 
-An auth token is a JWT token, which should be included in every request as a Cookie called "AuthToken", for example:
-
-`AuthToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjcxNzYzMTQsImlkIjoiYWRtaW4iLCJpc3MiOiJTdGF0aW9uZWVyc1NlcnZlclVJIn0.kgA150QH__8lgoZgoUSLkfqG_JbahIDQbybtYRkYYTc`
-
 > [!IMPORTANT] 
->If auth is enabled, an access token cookie is required for most API endpoints. Only the login endpoint is public. Use the >login endpoint to obtain an authentication token. If auth is disabled, the Middleware skip the cookie check and the whole API will be public.
+> If auth is enabled, an access token cookie is required for most API endpoints. Only the login endpoint and API key setup endpoints are accessible without authentication. If auth is disabled via config.json, the middleware skips the cookie check and the entire API becomes public.
+
+### Login Endpoint
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/auth/login` | POST | Authenticate and obtain an access token cookie |
+| `/auth/login` | POST | Authenticate and obtain a 24-hour access token cookie |
 
-
-### Example Request
+#### Example Request
 ```json
 {
   "username": "admin",
   "password": "password"
 }
 ```
+
+#### Response
+- **Success (200)**: Sets `AuthToken` cookie, valid for 24 hours
+- **Failure (401)**: Invalid credentials
+
+### API Key Endpoints
+
+API keys are designed for long-term programmatic access and use a special username prefix `apikey-`.
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v2/auth/setup/apikey` | GET | Generate an API key with 1 month expiration |
+| `/api/v2/auth/setup/apikey` | POST | Generate an API key with custom duration |
+
+#### GET Request
+Simply call the endpoint to receive an API key valid for 1 month:
+
+```bash
+GET /api/v2/auth/setup/apikey
+```
+
+#### POST Request
+Specify a custom duration in months:
+
+```json
+{
+  "durationMonths": 6
+}
+```
+
+#### Response
+Both endpoints return the JWT token as an `AuthToken` cookie that can be used for the specified duration.
+
+### Initial Setup
+
+To obtain your first API token when authentication is enabled:
+
+1. Temporarily disable auth in `config.json`
+2. Call `/api/v2/auth/setup/apikey` (GET or POST)
+3. Save the returned cookie/token
+4. Re-enable auth in `config.json` and restart SSUI or run `rlb` in the SSUICLI
+5. Use the saved token for all subsequent requests
+
+Alternatively, you can log in using the WebUI, and visit /api/v2/auth/setup/apikey to get a 1 month API token, then use that to POST to the apikey endpoint from curl or postman to obtain a longer lasting one.
+
+> [!NOTE] 
+> ApiKeys are not fully fleshed-out, but exist and are usable. As you see, obtaining isn't easy per-se, sorry bout that.
+
+### User Management
+
+Users are stored with bcrypt-hashed passwords. User credentials are managed through the configuration system. Passwords are hashed using bcrypt with default cost factor (10).
 
 ## Server Management
 
@@ -67,13 +125,13 @@ Manage server configuration settings through this API.
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/setup` | Access the setup wizard HTML interface |
-| `/saveconfigasjson` | POST form data | (Legacy) Update and save server configuration |
-| `/api/v2/saveconfig` | POST JSON| Update and save server configuration |
-| `none` | none| There is NO endpoint to GET the current config |
+| `/setup` | GET | Access the setup wizard HTML interface |
+| `/saveconfigasjson` | POST | (Legacy) Update and save server configuration (form data) |
+| `/api/v2/saveconfig` | POST | Update and save server configuration (JSON) |
+| `none` | none | There is NO endpoint to GET the current config |
 
 > [!IMPORTANT]  
-> _The /saveconfigasjson endpoint only allows config values present on the config page. (Technically it allows any sting value, but just use the /api/v2/saveconfig endpoint please_
+> The `/saveconfigasjson` endpoint only allows config values present on the config page. Use the `/api/v2/saveconfig` endpoint for full configuration management.
 
 ### Configuration Parameters
 
@@ -87,7 +145,7 @@ Manage server backups with these endpoints.
 |----------|--------|-------------|
 | `/api/v2/backups` | GET | Get a list of all available backups |
 | `/api/v2/backups/restore` | GET | Restore a specific backup |
-| `/backups` | GET | (Legacy)  Get a list of all available backups |
+| `/backups` | GET | (Legacy) Get a list of all available backups |
 | `/backups/restore` | GET | (Legacy) Restore a specific backup |
 
 ### Restore Backup URL Parameters
@@ -162,12 +220,14 @@ Monitor server events in real-time using Server-Sent Events.
 | 500 | Internal Server Error |
 
 ## Postman
+
 Here you can download Postman collections for all API Endpoints.
 
-## V5
+### V5
 
+_(Collections to be added)_
 
-## V4
+### V4
 
 [1- Login](https://github.com/user-attachments/files/19542755/1-.Login.postman_collection.json)
 
@@ -183,10 +243,12 @@ Here you can download Postman collections for all API Endpoints.
 
 [7- SSE](https://github.com/user-attachments/files/19542754/7-.SSE.postman_collection.json)
 
-
 ## Additional Notes
 
-- All endpoints require an authentication Cookie obtained through the login endpoint
+- All authenticated endpoints require an `AuthToken` cookie obtained through the login or API key endpoints
+- Cookies are the only supported authentication method - Bearer tokens and other methods are not supported
 - The server can be managed both through the API and the web interface
 - Custom detections support both simple keyword matching and complex regex patterns
 - Real-time monitoring is available through SSE endpoints
+- JWT tokens are signed using HS256 algorithm with a secret key configured in the server settings
+- All passwords are hashed using bcrypt before storage
