@@ -174,7 +174,7 @@ After completing the setup wizard:
      - Click on **Advanced settings**.
      - Select **Inbound Rules** and click on **New Rule...**.
      - Choose **Port** and click **Next**.
-     - For the gameserver, select **TCP** and enter `27016, 27017` or the ports you configured in the **Specific local ports** field.
+     - For the gameserver, select **TCP** and enter `27015, 27016` or the ports you configured in the **Specific local ports** field.
      - For the WebUI (This Software), select **TCP** and enter `8443` in the **Specific local ports** field.
      - Click **Next**.
      - Choose **Allow the connection** and click **Next**.
