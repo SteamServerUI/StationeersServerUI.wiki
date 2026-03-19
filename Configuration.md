@@ -17,15 +17,45 @@ The server's user interface (UI) provides an intuitive way to adjust settings wi
 For detailed explanations of each parameter, refer to the **Configuration Reference** section below. If you're unsure about a setting, the UI includes tooltips or descriptions for most fields.
 
 ## Recommended Server Parameters
+### WebUI
 
 For a typical multiplayer server, consider the following parameters:
 
-- `ServerName`: Set your server's name
-- `Save Info`: Your Save Name, optionally with a World name to generate
-- `ServerPassword`: Set a password if you want a private server
-- `ServerMaxPlayers`: Set the maximum number of concurrent players
-- `AutoSave`: Enable automatic saving
-- `SaveInterval`: Set the interval between automatic saves, e.g. 300 seconds
+**Basic Settings**
+- `Server Name`: Set your server's name.
+- `Save Name`: Your save name, call it what ever you want.
+- `Max Players`: Set the maximum number of concurrent players.
+- `Server Password`: Set a password if you want a private server. If using the Rotating Server Password feature you can leave this empty.
+- `Server Auth Secret`: Put a different password here to restrict console use.
+- `Auto Save`: Set to TRUE to enable automatic saving
+- `Save Interval`: Set the interval between automatic saves, e.g. 300 seconds
+- `Auto Pause Server`: Set to TRUE to automatically pause the server when no players are connected. 
+
+**World Generation**
+- `World ID`: This is the world to use. The name is specific to the map, check the [Stationeers wiki](https://stationeers-wiki.com/Dedicated_Server_Guide) for world names. Mod worlds will have thier custom name.
+- `Difficulty`: This sets the game difficulty, with the options of: Creative, Easy, Normal, Stationeer. Capitalization is important, SSUI will provide feedback.
+- `Start Condition`: This sets the starting difficulty. It is world dependent, check the [Stationeers wiki](https://stationeers-wiki.com/Dedicated_Server_Guide) for the correct names. SSUI will provide feedback.
+- `Start Location`: This is a world specific location, check the [Stationeers wiki](https://stationeers-wiki.com/Dedicated_Server_Guide) for vanilla worlds. For mod worlds, check with the mod author.
+
+**Network Settings**
+- `Game Port`: This is the port your clients will connect to, default 27016.
+- `Update Port`: This is the Steam Update port, default is 27015.
+- `UPNP Enabled`: Setting this to TRUE will enable UPNP automatic port forwarding. Note: It is recommended to set this to FALSE.
+- `Local IP Address`: The bind address for the server to use. Usually setting to 0.0.0.0 is what you want.
+- `Server Visibile`: Setting this to TRUE will advertise your server in the game server list.
+- `Use Steam P2P`: This setting is to allow clients to connect through the SteamP2P system, it is recommended to set this to FALSE.
+
+**Advacned Features**
+- `Scheduled Gameserver Restart`: This is a multi-format setting. 0 = Disabled. For an absolute time of day restart, use a time in either 12 or 24 hour format (e.g. 10:26PM or 22:26). For a releative restart schedule, put a value in minutes. 720 would restart the server every 12 hours. Note: this will be from the time of config save or last server restart.
+- `Auto Start Server on Startup`: Setting this to TRUE will start the game server once SSUI has started.
+- `Enable Auto Game Server Updates`: Setting this to TRUE will query for new updates and install them automatically. Note: the game server will restart to run the new version.
+- `Create SSUI Log Files`: Default FALSE. Setting this to TRUE will create log files in /UIMod/logs.
+- `Create Game Server Log File`: Default FALSE. Setting this to TRUE will create a new log file for each server start.
+- `Game Branch`: Set the game branch you want to use. Usually this is `public`, but other options `beta` or `preterrain`.
+- `Server Executable Path`: Shows the executable path. Its not editble in the UI for security reasons, but can be changed in the config.json file.
+- `Admin Password`: Depreciated but available for legacy. Usually you should leave this empty.
+- `Additional Parameters`: Advanced feature, only use if you know what you're doing!
+- `Show Expert Settings`: Defaults to FALSE. Setting to TRUE will show more settings that are for advacned users. More info below.
 
 ## Configuration Methods
 
