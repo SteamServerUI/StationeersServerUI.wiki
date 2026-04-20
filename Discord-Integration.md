@@ -7,7 +7,7 @@ StationeersServerUI offers comprehensive Discord integration, allowing you to mo
 - View server status and console output directly in Discord
 - Receive notifications for server events such as:
   - Player connections/disconnections
-  - Current join passcode
+  - Current join password
   - Server status changes
   - Version info
 
@@ -28,11 +28,11 @@ StationeersServerUI offers comprehensive Discord integration, allowing you to mo
 
 The bot can send notifications for the following events:
 
-- **Server Ready**: Notifies when the server status changes to ready
-- **Player Connection/Disconnection**: Alerts when a player connects or disconnects
-- **Player List**: Provides a table of connected players and their Steam IDs
-- **Request for Server Passcode**: The bot will retrieve and display the current server passcode
-- **Server Version**: The bot will retrieve the current game version installed
+- **Server Ready**: Notifies when the server status changes to ready.
+- **Player Connection/Disconnection**: Alerts when a player connects or disconnects.
+- **Player List**: Provides a table of connected players and their Steam IDs.
+- **Request for Server Password**: The bot will retrieve and display the current server password.
+- **Server Version**: The bot will retrieve the current game version installed.
 - **Time Until Restart**: The bot will retrieve the time remaining until the next auto restart, if enabled.
 
 ## Setup Instructions
@@ -82,10 +82,10 @@ The bot can send notifications for the following events:
 4. **Configure the Bot in the Server Control UI**
 
    - In the StationeersServerUI web interface, click on the **Config** button
-   - On the **Discord *Config* page, enable the Discord integration.
+   - On the **Discord Config** page, enable the Discord integration.
    - Enter the bot's token in the **Discord Token** field
    - Create the following Discord channels:
-     - Admin Control Channel (for commands)
+     - Admin Control Channel (for `/` commands - Restrict this to admin roles)
      - Server Status Channel (for Status messages)
      - Server Log Channel (for ALL Server Logs)
      - Control Panel Channel (for a neat little control panel to start/stop/restart)
@@ -102,16 +102,16 @@ The bot can send notifications for the following events:
 > Alternatively, right click on the channel then select 'Copy Link' and the last string of numbers in the URL is the ChannelID
 
    - Input the **Channel IDs** from the Discord channels into the Config Page:
-     - **Admin Command Channel**: This allows for using '/' commands to interact with SSUI (see below). 
-     - **Control Panel Channel**: The bot will show a panel of quick commands activated by emoji reactions
-     - **Game Event Log Channel**: For viewing real-time console output
-     - **Server Status Panel Channel**: This will display currently connected players, a button to retrieve server password, server version info and time to next auto restart
-     - **Log Channel**: The backend SSUI logs will be sent here                                 
+     - **Admin Command Channel**: This allows for using `/` commands to interact with SSUI (see below). 
+     - **Control Panel Channel**: The bot will show a panel of quick commands activated by clicking on the emoji reactions below the panel.
+     - **Game Event Log Channel**: For viewing real-time console output.
+     - **Server Status Panel Channel**: This will display currently connected players, a button to retrieve server password, server version info and time to next auto restart.
+     - **Log Channel**: The backend SSUI logs will be sent here.                                 
    
      
 
 > [!NOTE]  
-> **Same Channel**: While you could use the same channel for all streams, I highly discourage you to do so.**
+> **Same Channel**: While you could use the same channel for all streams, I highly discourage you to do so.
    
 5. **Restart SSUI** or run `restartbackend ` (also has alias `rsb`) from SSUICLI
 
