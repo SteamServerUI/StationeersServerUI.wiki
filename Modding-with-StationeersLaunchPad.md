@@ -12,6 +12,8 @@ SSUI already comes with BepInEx by default.
   - A second popup will inform you its installed.
 - Head back into `Launchpad Mods` and drag and drop your `modpkg<date and time>.zip` file. See below on where to get your mod package file from.
 - Click the `Upload Mod Package` button.
+<img width="800" height="700" alt="image" src="https://github.com/user-attachments/assets/7e406d4b-5334-48f1-a2b7-39e86b0fe341" />
+
 - SSUI will inform you its getting the file and when its done uploading.
   - Click `Close`  and refresh.
 ### Congratualtions, you've just installed mods on the server!
