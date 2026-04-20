@@ -1,20 +1,20 @@
-This document explains the various configuration options available for Stationeers Server UI. Configuration can be handled through three different methods, applied in the following order of precedence:
+This document explains the various configuration options available for Stationeers Server UI. Configuration can be handled through different methods, applied in the following order of preference:
 
-1. Environment variables (highest priority) - DISENCOURAGED, USE `config.json`
+1. Web interface (highest priority)
 2. `config.json` file (middle priority)
 3. Default values (lowest priority)
+4. Environment variables (deprecated)
 
-## Configuration UI
 
 ### Configuring the Interface & Gameserver
 
-The server's user interface (UI) provides an intuitive way to adjust settings without directly editing the configuration file. To access it:
+SSUI server's user web interface (UI) provides an intuitive way to adjust settings without directly editing the configuration file. To access it:
 
 1. Launch the server application.
-2. Locate and click the **Config** button on the main screen.
-3. A configuration window will appear, allowing you to modify key server parameters.
+2. Locate and click the **Edit Config** button on the main screen.
+3. A new page will open with **Server Configuration** tab selected. You'll have access to the **Configuration Wizard** button to re-run the wizard and the **Basic Settings**, **World Generation**, **Network Settings**, and **Advacned Features** buttons, explained below.
 
-For detailed explanations of each parameter, refer to the **Configuration Reference** section below. If you're unsure about a setting, the UI includes tooltips or descriptions for most fields.
+For detailed explanations of each parameter, refer to the **Recommended Server Parameters** section below. If you're unsure about a setting, the UI includes tooltips or descriptions for most fields.
 
 ## Recommended Server Parameters
 ### WebUI
@@ -23,57 +23,65 @@ For a typical multiplayer server, consider the following parameters:
 
 **Basic Settings**
 - `Server Name`: Set your server's name.
-- `Save Name`: Your save name, call it what ever you want.
-- `Max Players`: Set the maximum number of concurrent players.
-- `Server Password`: Set a password if you want a private server. If using the Rotating Server Password feature you can leave this empty.
+- `Save Name`: Your world save name. You can call it what ever you want, but its best to call it something related to the map or scenario.
+- `Max Players`: Set the maximum number of concurrent players. Depending on your server's hardware and internet connection, the maximum players your server can support will vary. If you're unsure, start with 4 and allow more if all is going smoothly.
+- `Server Password`: Set a password if you don't want an open, publicly accessable server. If using the Rotating Server Password feature you can leave this empty or put in a temporary password. The Rotating Server Password system will over write it.
 - `Server Auth Secret`: Put a different password here to restrict console use.
-- `Auto Save`: Set to TRUE to enable automatic saving
-- `Save Interval`: Set the interval between automatic saves, e.g. 300 seconds
-- `Auto Pause Server`: Set to TRUE to automatically pause the server when no players are connected. 
+- `Auto Save`: Set to TRUE to enable automatic saving. There is only a few edge cases where you'd want this not set to TRUE.
+- `Save Interval`: Set the interval between automatic saves, e.g. 300 seconds. The save files are generally fairly small, 300 seconds is a reasonable balance between save frequency and the number of files. It is common for a well played map to reach 5000+ save files if left unmanaged.
+- `Auto Pause Server`: Set to TRUE to automatically pause the server when no players are connected. There is only a few edge cases where you'd want this not set to TRUE.
 
 **World Generation**
-- `World ID`: This is the world to use. The name is specific to the map, check the [Stationeers wiki](https://stationeers-wiki.com/Dedicated_Server_Guide) for world names. Mod worlds will have thier custom name.
+- `World ID`: This is the world to use. The name is specific to the map, check the [Stationeers wiki](https://stationeers-wiki.com/Dedicated_Server_Guide) for world names. Mod worlds will have their custom name, check with the mod author.
 - `Difficulty`: This sets the game difficulty, with the options of: Creative, Easy, Normal, Stationeer. Capitalization is important, SSUI will provide feedback.
-- `Start Condition`: This sets the starting difficulty. It is world dependent, check the [Stationeers wiki](https://stationeers-wiki.com/Dedicated_Server_Guide) for the correct names. SSUI will provide feedback.
+- `Start Condition`: This sets the starting difficulty. It is world dependent, check the [Stationeers wiki](https://stationeers-wiki.com/Dedicated_Server_Guide) for the correct names. SSUI will provide feedback. Mod worlds may have their own custom start conditions, check with the mod author.
 - `Start Location`: This is a world specific location, check the [Stationeers wiki](https://stationeers-wiki.com/Dedicated_Server_Guide) for vanilla worlds. For mod worlds, check with the mod author.
 
 **Network Settings**
-- `Game Port`: This is the port your clients will connect to, default 27016.
-- `Update Port`: This is the Steam Update port, default is 27015.
-- `UPNP Enabled`: Setting this to TRUE will enable UPNP automatic port forwarding. Note: It is recommended to set this to FALSE.
+- `Game Port`: This is the port your clients will connect to, the default is `27016`. If you are deploying multiple servers, each one will need a different port.
+- `Update Port`: This is the Steam Update port, default is `27015`. 
+- `UPNP Enabled`: Setting this to TRUE will enable UPNP automatic port forwarding. Note: It is recommended to set this to FALSE and manually set up port forwarding and matching firewall rules.
 - `Local IP Address`: The bind address for the server to use. Usually setting to 0.0.0.0 is what you want.
-- `Server Visibile`: Setting this to TRUE will advertise your server in the game server list.
+- `Server Visibile`: Setting this to TRUE will advertise your server on the in-game server list.
 - `Use Steam P2P`: This setting is to allow clients to connect through the SteamP2P system, it is recommended to set this to FALSE.
 
 **Advacned Features**
-- `Scheduled Gameserver Restart`: This is a multi-format setting. 0 = Disabled. For an absolute time of day restart, use a time in either 12 or 24 hour format (e.g. 10:26PM or 22:26). For a releative restart schedule, put a value in minutes. 720 would restart the server every 12 hours. Note: this will be from the time of config save or last server restart.
+- `Scheduled Gameserver Restart`: This is a multi-format setting to enable the server to perform automatic restarts. `0` = Disabled. For an absolute time of day restart, use a time in either 12 or 24 hour format (e.g. `10:26PM` or `22:26`). For a releative restart schedule, put a value in minutes. `720` would restart the server every 12 hours. Note: the relative restart time will be from when the config was last saved or from the last server restart. This has the effect of the restart trigger time creeping.
 - `Auto Start Server on Startup`: Setting this to TRUE will start the game server once SSUI has started.
-- `Enable Auto Game Server Updates`: Setting this to TRUE will query for new updates and install them automatically. Note: the game server will restart to run the new version.
-- `Create SSUI Log Files`: Default FALSE. Setting this to TRUE will create log files in /UIMod/logs.
+- `Enable Auto Game Server Updates`: Setting this to TRUE will query for new updates and install them automatically. Note: the game server will restart to run the new version. The server will use the `say` command to inform players of the impending restart. 
+>[!TIP] The default in-game chat messages are hard to see, for QoL consider the [BetterChatUI](https://steamcommunity.com/sharedfiles/filedetails/?id=3651335734) mod.
+- `Create SSUI Log Files`: Default FALSE. Setting this to TRUE will create log files in `/UIMod/logs`.
 - `Create Game Server Log File`: Default FALSE. Setting this to TRUE will create a new log file for each server start.
-- `Game Branch`: Set the game branch you want to use. Usually this is `public`, but other options `beta` or `preterrain`.
+- `Game Branch`: Set the game branch you want to use. Usually this is `public`, but other options are available, e.g. `beta` or `preterrain`. 
 - `Server Executable Path`: Shows the executable path. Its not editble in the UI for security reasons, but can be changed in the config.json file.
 - `Admin Password`: Depreciated but available for legacy. Usually you should leave this empty.
 - `Additional Parameters`: Advanced feature, only use if you know what you're doing!
 - `Show Expert Settings`: Defaults to FALSE. Setting to TRUE will show more settings that are for advacned users. More info below.
+>[!TIP]
+>To the right of the **Server Configuration** tab there is access to **Discord Intergration**, **LaunchPad Mods**, **Detection Manager**, and **Themes**. See the respective pages for more information (work in progress!)
 
-## Configuration Methods
+## Alternate Configuration Methods
 
-### Environment Variables
+### Configuration File (config.json)
 
-All configuration options can now be set using environment variables. This is particularly useful for containerized deployments or when you want to override configuration without modifying the `config.json` file.
+The `config.json` file stores all settings in JSON format and is located at `./UIMod/config/config.json`. Changes to this file will be applied upon SSUI server restart.
+
+### Default Values
+
+If a configuration value is not specified in either environment variables or the `config.json` file, a default value will be used.
+
+<details>
+<summary>Click to read about Environment Variables example</summary>
+
+### Environment Variables - Advanced usecase - **Their use is discouraged**
+
+All configuration options can be set using environment variables. This is particularly useful for containerized deployments or when you want to override configuration without modifying the `config.json` file.
 
 Environment variable names are uppercase with underscores separating words, corresponding to their JSON counterparts. For example:
 - `discordToken` in JSON becomes `DISCORD_TOKEN` as an environment variable
 - `ServerMaxPlayers` in JSON becomes `SERVER_MAX_PLAYERS` as an environment variable
 
-### Configuration File (config.json)
-
-The `config.json` file stores all settings in JSON format and is located at `./UIMod/config/config.json`. Changes to this file will be applied upon server restart.
-
-### Default Values
-
-If a configuration value is not specified in either environment variables or the `config.json` file, a default value will be used.
+</details>
 
 ## Configuration Reference
 
@@ -113,8 +121,8 @@ The following table provides a detailed breakdown of all available configuration
 | **Game Settings** ||||
 | gameBranch | GAME_BRANCH | string | Game branch to run (e.g., "public" or "beta") | "public" |
 | ServerName | SERVER_NAME | string | Name displayed in server list | "Stationeers Server UI" |
-| SaveInfo | SAVE_INFO | string | Save folder name, optionally with world type | "Moon Moon" |
-| ServerMaxPlayers | SERVER_MAX_PLAYERS | string | Maximum number of players allowed | "6" |
+| SaveInfo | SAVE_INFO | string | Save folder name and save file name | "Luna" |
+| ServerMaxPlayers | SERVER_MAX_PLAYERS | string | Maximum number of players allowed | "8" |
 | ServerPassword | SERVER_PASSWORD | string | Password for server access | "" |
 | ServerAuthSecret | SERVER_AUTH_SECRET | string | Secret key for server authentication | "" |
 | AdminPassword | ADMIN_PASSWORD | string | Admin password | "" |
@@ -124,7 +132,7 @@ The following table provides a detailed breakdown of all available configuration
 | AutoSave | AUTO_SAVE | bool | Enables automatic saving | true |
 | SaveInterval | SAVE_INTERVAL | string | Interval between autosaves in seconds | "300" |
 | AutoPauseServer | AUTO_PAUSE_SERVER | bool | Pauses server when no players are connected | true |
-| LocalIpAddress | LOCAL_IP_ADDRESS | string | IP address to bind server to (required on Linux) | "" |
+| LocalIpAddress | LOCAL_IP_ADDRESS | string | IP address to bind server to | "" |
 | StartLocalHost | START_LOCAL_HOST | bool | Restricts server to local network | true |
 | ServerVisible | SERVER_VISIBLE | bool | Makes server visible in public listings | true |
 | UseSteamP2P | USE_STEAM_P2P | bool | Enables Steam Peer-to-Peer networking | true |
@@ -179,13 +187,10 @@ This list is slightly outdated, sorry about that
 
 ### Save Info Format
 
-The `SaveInfo` parameter has a special format that affects how the world is generated:
-- Single word (e.g., "Moon"): Uses only the save name
-- Two words (e.g., "Moon Moon"): First word is the save name, second is the world type
-
+The `SaveInfo` parameter takes a single phrase (e.g. `Moon` or `my-awesome-world`). For compatability, refrain from using spaces in the name.
 When this parameter is processed, the system automatically sets:
-- `WorldName`: The first part of SaveInfo
-- `BackupWorldName`: The second part of SaveInfo (if provided)
+- The folder name in `saves/<SaveInfo>/` 
+- The name of the game save file itself within the `saves` folder `<saveInfo>.save`. e.g. Using `my-awesome-world` will create `saves/my-awesome-world/my-awesome-world.save` along with `SafeBackups`, `autosave`, `manualsave`, and `quicksave` folders.
 
 ## Example Configuration
 
@@ -247,9 +252,17 @@ When this parameter is processed, the system automatically sets:
 }
 ```
 Slightly outdated too, sorry about that
+</details>
 
 ### Example Environment Variables Setup
-Using Environment Variables is disencouraged in never versions, use config.json
+
+>[!IMPORTANT]
+> The Environment Variables can be shown for completeness, but their use is discouraged. Use `config.json` modification instead.
+
+<details>
+<summary>Click to view the Environment Variables example</summary>
+
+Using Environment Variables is disencouraged in never versions.
 
 ```bash
 # Discord Configuration
@@ -282,20 +295,12 @@ export CREATE_SSUI_LOGFILE=true
 export SUBSYSTEM_FILTERS="gameserver,backup,discord"
 ```
 
-
 </details>
-
-
-## Configuration Hierarchy Process
-
-When the server starts, it follows this process to determine the final configuration:
-
-_removed, use config.json_
 
 
 ## Additional Parameters (Gameserver)
 
-You can also customize your gameserver even further by adding parameters in the **Additional Parameters** field, both from the Json or the UI. These parameters allow you to control even more aspects of the game, from weird graphics stuff to experimental unity server configuration.
+You can also customize your gameserver even further by adding parameters in the **Additional Parameters** field in the UI, or in the `config.json` file. These parameters allow you to control even more aspects of the game, from weird graphics stuff to experimental unity server configuration.
 
 <details>
 <summary>Click to view the full list of available parameters</summary>
