@@ -37,7 +37,7 @@ For a full list of available commands and their functions, see the table below:
 |-----------------|-----------------|-----------------------------------------------------------------------------|
 | reloadconfig    | rlc, rc         | Reloads the configuration file without restarting the backend.              |
 | reloadbackend   | rlb, rb, r      | Reloads the backend (restarts the web server without stopping the game server). |
-| restartbackend  | rsb             | Restarts the backend/web server (equivalent to reloadbackend in most cases). |
+| restartbackend  | rsb             | DESTRUCTIVE Restarts the backend/web server immediately (stops the server and SSUI then restarts SSUI). |
 | printconfig     | pc              | Prints the current configuration details to the log.                        |
 | deleteconfig    | delc, dc        | Deletes the current config file (`config.json`), forcing a fresh setup on next start. |
 
