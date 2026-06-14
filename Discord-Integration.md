@@ -101,11 +101,11 @@ The Bot can send notifications for the following events:
       - Read Message History
       - Use Application Commands
 
-> [!WARNING]  
-> **Same Channel**: While you *could* use the same channel for *all* of SSUI's streams, it is **highly discouraged** to do so.
-
 > [!CAUTION]
-> The Bot will **remove previous messages**, including any user messages. This is why it is important to have dedicated channels for the Bot.
+> SSUI Discord intergration fields: For the bot to send information to your corresponding Discord channels, SSUI is expecting a Discord **ChannelID** to be entered. A *Discord ChannelID* is a string of numbers, 18 to 19 digits long. DO NOT ENTER A CHANNEL NAME - THAT WON'T WORK!
+
+> [!TIP]
+> To get a channel's ID, enable developer mode in discord, right-click on the channel and select **Copy ID**. Alternatively, right click on the channel then select 'Copy Link' and the last string of numbers in the URL is the ChannelID
 
    - **Server Status Channel**: This will display currently connected players, a button to retrieve server password, server version info and time to next auto restart - if enabled. Your players will need to interact with this channel.
    
@@ -153,6 +153,11 @@ The Bot can send notifications for the following events:
       - View Channel
       - Read Message History (optional) 
    
+
+> [!WARNING]  
+> **Same Channel**: While you *could* use the same channel for *all* of SSUI's streams, it is **highly discouraged** to do so.
+> The Bot will **remove previous messages**, including any user messages. This is why it is important to have dedicated channels for the Bot.
+
 > [!TIP]
 > For an explanation of Discord channel permissions, there a help article [here](https://support.discord.com/hc/en-us/articles/10543994968087-Channel-Permissions-Settings-101)
 
@@ -160,8 +165,8 @@ The Bot can send notifications for the following events:
 
    Follow these simple steps to integrate your Discord Bot into SSUI:
 
-> [!IMPORTANT]
-> SSUI Discord intergration fields: For the bot to send information to your corresponding Discord channels, SSUI is expecting the Discord **ChannelID** to be entered. A *Discord ChannelID* is a string of numbers, 18 to 19 digits long.
+> [!CAUTION]
+> SSUI Discord intergration fields: For the bot to send information to your corresponding Discord channels, SSUI is expecting a Discord **ChannelID** to be entered. A *Discord ChannelID* is a string of numbers, 18 to 19 digits long. DO NOT ENTER A CHANNEL NAME - THAT WON'T WORK!
 
 > [!TIP]
 > To get a channel's ID, enable developer mode in discord, right-click on the channel and select **Copy ID**. Alternatively, right click on the channel then select 'Copy Link' and the last string of numbers in the URL is the ChannelID
