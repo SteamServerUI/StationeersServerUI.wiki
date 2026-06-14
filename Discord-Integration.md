@@ -79,9 +79,6 @@ The Bot can send notifications for the following events:
 
 
 4. **Discord channels**
-
-> [!CAUTION]
-> Channel permissions are currently not correctly documented / need investigation. If you run into issues, feel free to contact us on the SSUI Discord. Link on the bottom of the main SSUI Dashboard :)
    
    Make new channels for each of the required Bot functions. While you *can* name the channels whatever you like, descriptive names are always a good idea.
    For Disord's help on making channels, look [here](https://support.discord.com/hc/en-us/articles/6208479917079-Forum-Channels-FAQ)
@@ -162,6 +159,9 @@ The Bot can send notifications for the following events:
 5. **Configure the Bot in the Server Control UI**
 
    Follow these simple steps to integrate your Discord Bot into SSUI:
+
+> [!IMPORTANT]
+> SSUI Discord intergration fields: For the bot to send information to your corresponding Discord channels, SSUI is expecting the Discord **ChannelID** to be entered. A *Discord ChannelID* is a string of numbers, 18 to 19 digits long.
 
 > [!TIP]
 > To get a channel's ID, enable developer mode in discord, right-click on the channel and select **Copy ID**. Alternatively, right click on the channel then select 'Copy Link' and the last string of numbers in the URL is the ChannelID
