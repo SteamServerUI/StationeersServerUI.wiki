@@ -106,9 +106,9 @@ To update to the latest version, you should use the built-in update system. Can 
 ## 🔌 Network Setup for External Players
 
 1. Forward these ports on your router:
-   - TCP `27016`: Game port
-   - TCP `27015`: Update port
-   - TCP `8443`: WebUI (optional, only if remote admin needed)
+   - UDP `27016`: Game port
+   - UDP `27015`: Update port - unused in current game versions, no longer needed
+   - TCP `8443`: the SSUI WebUI (optional, only if remote admin needed - set a password!)
 
 2. Configure Windows Firewall:
    - Add inbound rules for ports `27016`, `27015`, and `8443`
