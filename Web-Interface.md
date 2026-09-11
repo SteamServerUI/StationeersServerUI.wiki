@@ -1,34 +1,15 @@
-StationeersServerUI provides a user-friendly web interface for managing your server. Here's how to use it effectively.
+# Web interface moved to ssui.dev
 
-## Accessing the Interface
+<p align="center"><a href="https://ssui.dev/"><img src="https://raw.githubusercontent.com/SteamServerUI/SteamServerUI/refs/heads/main/media/logo.png" alt="Stationeers Server UI" width="96"></a></p>
 
-- Open your web browser
-- Navigate to `https://<IP-OF-YOUR-SERVER>:8443`
-  - Replace `<IP-OF-YOUR-SERVER>` with the local IP address of your server
+> [!WARNING]
+> This page has moved. The maintained Stationeers Server UI documentation is on [ssui.dev](https://ssui.dev/).
 
-## Main Controls
+This page has moved to the maintained SSUI documentation. Its old instructions were intentionally removed here so search results do not surface stale setup guidance.
 
-The main page provides these core functions:
+## Continue here
 
-- **Start Server**: Launches the Stationeers server
-- **Stop Server**: Gracefully shuts down the server
-- **Console Output**: View real-time server output directly in the browser
+- **Current SSUI:** [Web interface](https://ssui.dev/Web-Interface/)
+- **SSUI v5:** [Archived v5 documentation](https://ssui.dev/legacy/v5/Web-Interface/)
 
-## Managing Configurations
-
-See [Configuration](Configuration)
-
-## Backup Management
-
-The **Backups** section provides tools for managing your server backups:
-
-- **List Backups**: View all available backups for the specified save
-- **Restore Backup**: Select and restore a specific backup
-- **Auto-Cleanup**: System automatically deletes backups older than 2 days _(more functionality here was planned, but halted. This should be optional or atleast properly documented)_
-
-
-## Next Steps
-
-- [First-Time Setup](First-Time-Setup) - Configure your server for first use
-- [Discord Integration](Discord-Integration) - Set up Discord integration for remote management
-- [Security Considerations](Security-Considerations) - Important security notes
+The current documentation covers SSUI v6. If you are still running SSUI v5, use the archived v5 copy above. For support, visit the [SSUI Discord](https://discord.gg/8n3vN92MyJ).

@@ -1,28 +1,15 @@
-## Owner
-- **[JacksonTheMaster](https://github.com/JacksonTheMaster):** Developed with ❤️ and 💧 by J. Langisch.
+# Acknowledgments moved to ssui.dev
 
-## Community Contributors
-- [Sebastian - The Novice](https://github.com/TheNoviceProspect):Added oil to the fire - leading to the initial SteamServerUI idea ("if it runs Stationeers, why can't we run other games"), made StationeersServerUi run on linux & added initial docker implementation. Without you, the project wouldn't be where it is today! ❤️
-- [Mens_rea/akirilov](https://Github.com/akirilov)
-Backend improver & _the security guy_ - ask him, get great ideas for optimization and backend design chooses back.
+<p align="center"><a href="https://ssui.dev/"><img src="https://raw.githubusercontent.com/SteamServerUI/SteamServerUI/refs/heads/main/media/logo.png" alt="Stationeers Server UI" width="96"></a></p>
 
+> [!WARNING]
+> This page has moved. The maintained Stationeers Server UI documentation is on [ssui.dev](https://ssui.dev/).
 
-## Special thanks 
+This page has moved to the maintained SSUI documentation. Its old instructions were intentionally removed here so search results do not surface stale setup guidance.
 
-- [NAM - Non Action Man](https://steamcommunity.com/profiles/76561197995322389/):
-Community Ambassador, feature Visionary and SSUI pioneer - a true SSUI poweruser!
+## Continue here
 
+- **Current SSUI:** [Acknowledgments](https://ssui.dev/Acknowledgments/)
+- **SSUI v5:** [Archived v5 documentation](https://ssui.dev/legacy/v5/Acknowledgments/)
 
-## Technologies
-
-- **[Visual Studio Code](https://code.visualstudio.com/):** Powered by ⚡ and 🖥️ by Microsoft, the silent hero behind the scenes.
-- **[Go](https://go.dev/):** Built with 🚀 and 🔧 by the Go programming language.
-- **[RocketWerkz](https://rocketwerkz.com/):** Inspired by 🌌 and 🎮 by the creators of Stationeers.
-
-## How to Contribute
-
-If you'd like to see your name on this page:
-- Check out our [Contributing](Contributing) guide
-- Submit pull requests or report issues
-- Help improve the documentation
-- Spread the word about the project
+The current documentation covers SSUI v6. If you are still running SSUI v5, use the archived v5 copy above. For support, visit the [SSUI Discord](https://discord.gg/8n3vN92MyJ).

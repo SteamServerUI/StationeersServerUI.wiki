@@ -1,45 +1,15 @@
-Before installing StationeersServerUI, ensure your system meets the following requirements:
+# Requirements moved to ssui.dev
 
-## System Requirements
+<p align="center"><a href="https://ssui.dev/"><img src="https://raw.githubusercontent.com/SteamServerUI/SteamServerUI/refs/heads/main/media/logo.png" alt="Stationeers Server UI" width="96"></a></p>
 
-- At **least** 4 processor cores (to run the Stationeers server)
-  - SSUI runs on almost anything:
-    - around `15mb RAM`
-    - `Intel Core Potato Gen1`
+> [!WARNING]
+> This page has moved. The maintained Stationeers Server UI documentation is on [ssui.dev](https://ssui.dev/).
 
-- **Operating System**:
-  - Windows
-  - Ubuntu 22.04 or higher
-  - Debian TRIXIE (13) or higher
- 
-- **Installation Location**:
-  - An empty folder of your choice to install the software
-  - At **least** 10gb Disk space
+This page has moved to the maintained SSUI documentation. Its old instructions were intentionally removed here so search results do not surface stale setup guidance.
 
-## Dependencies
-SSUI **itself** should be able to run **without** installing dependencies on any OS. 
+## Continue here
 
-**The Stationeers Server on Windows** requires [The Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) on Windows wich is -depending on your Windows version- automatically installed by the Stationeers Server. 
-`Just install it manually to be sure.` It can be Downloaded from the above link.
+- **Current SSUI:** [Requirements](https://ssui.dev/Requirements/)
+- **SSUI v5:** [Archived v5 documentation](https://ssui.dev/legacy/v5/Requirements/)
 
-1. **If you run into really weird issues, ask on the SSUI Discord
-
-## Resource Considerations
-
-Depending on the size of your base, the complexity of systems, code, and player connection handling, the Stationeers server can require significant resources:
-
-- Large setups may need 8+ CPU cores and 30GB+ of RAM for optimal performance
-- Complex logic networks, high player counts, and sprawling bases with atmosphere calculations are particularly resource-intensive
-
-## Network Requirements
-
-If you plan to host the server for others to connect:
-
-- Ability to configure port forwarding on your router (for the game server and optionally for the web UI)
-- Stable internet connection with sufficient upload bandwidth
-
-
-## Next Steps
-
-- [Installation](Installation) - Learn how to install the server control
-- [Docker Guide](Docker-Guide) - For containerized deployment options
+The current documentation covers SSUI v6. If you are still running SSUI v5, use the archived v5 copy above. For support, visit the [SSUI Discord](https://discord.gg/8n3vN92MyJ).

@@ -1,33 +1,10 @@
-## User Documentation
-- [Home](https://github.com/JacksonTheMaster/StationeersServerUI/wiki)
-- [Quick Start Guide](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Quick-Start-Guide)
-- [Features Overview](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Features)
+<p align="center"><a href="https://ssui.dev/"><img src="https://raw.githubusercontent.com/SteamServerUI/SteamServerUI/refs/heads/main/media/logo.png" alt="Stationeers Server UI" width="96"></a></p>
 
-### Getting Started
-- [Requirements](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Requirements)
-- [Installation](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Installation)
-- [Docker Guide](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Docker-Guide)
-- [First-Time Setup](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/First-Time-Setup)
+> [!WARNING]
+> The maintained Stationeers Server UI documentation is on [ssui.dev](https://ssui.dev/).
 
-### Core Features
-- [Web Interface](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Web-Interface)
-- [Log Detection System](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Log-Detection-System)
-- [Custom Detections](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Custom-Detections-&-The-Custom-Detections-Manager)
-
-### Configuration
-- [Configuration Guide](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Configuration)
-- [Discord Integration](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Discord-Integration)
-- [Security Considerations](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Security-Considerations)
-- [Modding](https://github.com/SteamServerUI/StationeersServerUI/wiki/Modding-with-StationeersLaunchPad)
-- [Command line flags](https://github.com/SteamServerUI/StationeersServerUI/wiki/Command-line-flags)
-- [SSUICLI Commands](https://github.com/SteamServerUI/StationeersServerUI/wiki/SSUICLI-Commands)
-
-### Community
-- [Acknowledgments](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Acknowledgments)
-- [Contributing](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Contributing)
-
-## Developer Documentation
-- [Developer Overview](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Developer-Documentation)
-- [API Reference](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/API)
-- [Backup System](https://github.com/JacksonTheMaster/StationeersServerUI/wiki/Backup-System)
-- [Allowed-SSCM-commands](https://github.com/SteamServerUI/StationeersServerUI/wiki/Allowed-SSCM-commands)
+- [Current SSUI documentation](https://ssui.dev/)
+- [SSUI v5 documentation](https://ssui.dev/legacy/v5/Home/)
+- [Downloads](https://ssui.dev/Downloads/)
+- [Upgrade from v5](https://ssui.dev/Upgrade-Guide/)
+- [Get help on Discord](https://discord.gg/8n3vN92MyJ)

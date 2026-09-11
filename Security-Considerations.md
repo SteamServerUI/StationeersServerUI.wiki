@@ -1,80 +1,15 @@
-# Security Considerations
+# Security considerations moved to ssui.dev
 
-Securing your StationeersServerUI installation is crucial, especially if exposing it beyond your local network.
+<p align="center"><a href="https://ssui.dev/"><img src="https://raw.githubusercontent.com/SteamServerUI/SteamServerUI/refs/heads/main/media/logo.png" alt="Stationeers Server UI" width="96"></a></p>
 
-## Authentication Overview
+> [!WARNING]
+> This page has moved. The maintained Stationeers Server UI documentation is on [ssui.dev](https://ssui.dev/).
 
-Authentication is fully handled at the application level by the backend (Go server). It uses:
+This page has moved to the maintained SSUI documentation. Its old instructions were intentionally removed here so search results do not surface stale setup guidance.
 
-- **Password Storage**: Passwords are hashed using bcrypt (strong, salted hashing).
-- **Session Management**: JSON Web Tokens (JWT) signed with HMAC-SHA256 using a server-side secret key.
-- **Token Delivery**: JWT is stored in an HttpOnly, Secure, SameSite=Strict cookie named `AuthToken`.
-- **API Keys**: Support for long-lived API keys with configurable expiration (default 1 month).
+## Continue here
 
-## Key security features:
-- No plaintext passwords are ever stored or transmitted.
-- A random JWT secret key is automatically generated at first startup. Could be explicitly changed to something else in the config.json.
- - The JWT key is stored in plaintext in the config.json
-- All routes besides the login page are guarded by middleware that validates the JWT cookie.
-- First-time setup encourages enabling authentication and creating users.
+- **Current SSUI:** [Security considerations](https://ssui.dev/Security-Considerations/)
+- **SSUI v5:** [Archived v5 documentation](https://ssui.dev/legacy/v5/Security-Considerations/)
 
-## Multiple users:
-- Multiple users can be added throuh the /changeuser page
- - Each user has the same permission level - User A can change User B's password. Be aware of that. For community access, consider using the Discord integration instead.
-
-Authentication can be completely disabled, but this is **strongly discouraged** for any public facing deployment.
-
-## Setting Up Credentials
-
-During first-time setup (or manually):
-
-1. **Via Web UI Setup** (recommended for initial deployment):
-   - Access `/setup` on fresh install.
-   - Register one or more users (passwords automatically hashed).
-   - Finalize setup to enable authentication.
-
-2. **Manually via config.json**:
-   - In the `UIMod` folder, edit `config.json`.
-   - Add users to the `"users"` map with bcrypt-hashed passwords.
-   - Example:
-     ```json
-     "users": {
-       "admin": "$2a$10$examplehashedpasswordhere..."
-     }
-
-
-### Network Security
-
-1. **Firewall Configuration**
-   - Only open the necessary ports (27015, 27016 for the game server)
-   - Keep the web UI port (8443) restricted to best practices
-   - Consider using Windows Firewall or iptables (Linux) to restrict access
-
-2. **Reverse Proxy Setup**
-   - If you need remote access to the web UI, set up a reverse proxy with:
-     - ([Traefik](https://traefik.io/) - might be worth checking out!)
-     - Rate limiting to prevent brute force attacks
-
-### Application Security
-
-2. **Discord Integration**
-   - Keep your Discord bot token secure
-   - Use Discord's role-based permissions to restrict command access
-   - Only give administrative command access to trusted users
-
-
-### Docker Security
-
-If using Docker:
-
-1. **Container Isolation**
-   - Don't run containers with `--privileged` flag
-   - Use volume mounts instead of bind mounts where possible
-
-3. **Network Configuration**
-   - Use Docker's network controls to limit container access
-
-## Next Steps
-
-- [Configuration](Configuration) - Review proper Configuration procedures
-- [Docker Guide](Docker-Guide) - Secure containerized deployment
+The current documentation covers SSUI v6. If you are still running SSUI v5, use the archived v5 copy above. For support, visit the [SSUI Discord](https://discord.gg/8n3vN92MyJ).

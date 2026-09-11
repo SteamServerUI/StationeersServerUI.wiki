@@ -1,12 +1,15 @@
-The SSUI executable can be started with several command line flags:
+# Command-line flags moved to ssui.dev
 
-| Flag                  | Alias    | Type    | Description                                                                                                                             |
-|-----------------------|----------|---------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| AdvertiserOverride    |          | string  | Override the advertised server IP. For this, the ServerVisible setting must be set to false. Use "auto" for automatic public IP detection, an IPv4 address, or a DNS hostname (to allow server advertisement if you are behind a reverse proxy) |
-| BackendEndpointPort   | -p       | string  | Override the backend endpoint port (e.g., 8080)                                                                                          |
-| GameBranch            | -b       | string  | Override the game branch (e.g., beta)                                                                                                    |
-| LogLevel              | -ll      | int     | Override the log level (e.g., 10)                                                                                                        |
-| LogToFiles            | -lf      |         | Create log files for SSUI                                                                                                               |
-| NoSanityCheck         |          |         | Skips the sanity check. Not recommended.                                                                                                |
-| NoSteamCMD            |          |         | Skips SteamCMD installation                                                                                                             |
-| RecoveryPassword      | -r       | string  | Adds a 'recovery' user (expects password as argument)                                                                                   |                                                           |
+<p align="center"><a href="https://ssui.dev/"><img src="https://raw.githubusercontent.com/SteamServerUI/SteamServerUI/refs/heads/main/media/logo.png" alt="Stationeers Server UI" width="96"></a></p>
+
+> [!WARNING]
+> This page has moved. The maintained Stationeers Server UI documentation is on [ssui.dev](https://ssui.dev/).
+
+This page has moved to the maintained SSUI documentation. Its old instructions were intentionally removed here so search results do not surface stale setup guidance.
+
+## Continue here
+
+- **Current SSUI:** [Command-line flags](https://ssui.dev/Command-line-flags/)
+- **SSUI v5:** [Archived v5 documentation](https://ssui.dev/legacy/v5/Command-line-flags/)
+
+The current documentation covers SSUI v6. If you are still running SSUI v5, use the archived v5 copy above. For support, visit the [SSUI Discord](https://discord.gg/8n3vN92MyJ).

@@ -1,35 +1,15 @@
-## 🚀 TL;DR for the impatient & _God tier_ Admins
+# Quick start guide moved to ssui.dev
 
-1. 📦 Download latest executable from the [![Download latest Version](https://img.shields.io/badge/Download-Page%20-orange?style=for-the-badge)](https://steamserverui.github.io/StationeersServerUI/) or the [Github Releases page](https://github.com/JacksonTheMaster/StationeersServerUI/releases)
-2. 📁 Place in empty folder and run it (`chmod +x` on linux)
-3. 👁️ Read and follow the on-screen instructions.
-4. 🌐 Access UI at `https://<<server-ip>>:8443` for a simple initial setup track.
-5. 🎮 Configure and start your server through the web interface
-6. 🎆Functioning Stationeers Server on localhost - within 2-5 minutes (mileage may vary)
+<p align="center"><a href="https://ssui.dev/"><img src="https://raw.githubusercontent.com/SteamServerUI/SteamServerUI/refs/heads/main/media/logo.png" alt="Stationeers Server UI" width="96"></a></p>
 
-<details>
-<summary>Linux considerations </summary>
-Linux dependencies for steamcmd (glibc) will be installed automatically. Might need to authenticate. SSUI is built with [Go](https://go.dev/), so SSUI does **not** have any external dependencies, you simply need the executable.
-</details>
+> [!WARNING]
+> This page has moved. The maintained Stationeers Server UI documentation is on [ssui.dev](https://ssui.dev/).
 
-<details>
-<summary>Windows considerations</summary>
-The Stationeers Server on Windows requires the 
+This page has moved to the maintained SSUI documentation. Its old instructions were intentionally removed here so search results do not surface stale setup guidance.
 
-[Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) 
+## Continue here
 
-Depending on your Windows version, automatically installed by the Stationeers Server. 
-`Just install it manually to be sure.` It can be Downloaded from the above link.
-</details>
+- **Current SSUI:** [Quick start guide](https://ssui.dev/Quick-Start-Guide/)
+- **SSUI v5:** [Archived v5 documentation](https://ssui.dev/legacy/v5/Quick-Start-Guide/)
 
-### But seriously, read the Wiki a bit.. :)
-
-# I need more Instructions, wtf?!
-
-No worries, we got you:
-
-⬇️⬇️⬇️⬇️⬇️⬇️⬇️⬇️
-
-📚 [Full Installation Guide](Installation)
-
-⬆️⬆️⬆️⬆️⬆️⬆️⬆️⬆️
+The current documentation covers SSUI v6. If you are still running SSUI v5, use the archived v5 copy above. For support, visit the [SSUI Discord](https://discord.gg/8n3vN92MyJ).
